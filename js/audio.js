@@ -187,9 +187,25 @@
     ringTimer = setInterval(once, 1500);
   }
 
+  /* -------- the opening call: a soft, insistent rising pattern (original), loops until stopped -------- */
+  let introTimer = null;
+  function ringIntro(on) {
+    if (!on) { if (introTimer) clearInterval(introTimer); introTimer = null; return; }
+    if (introTimer || !ac || muted) return;
+    const once = () => {
+      [[69, 0], [76, 0.11], [81, 0.22], [76, 0.62], [81, 0.73], [88, 0.84]].forEach(([n, d], i) => {
+        tone(mtof(n), i % 3 === 2 ? 0.32 : 0.14, { vol: 0.09, type: 'triangle', delay: d });
+        tone(mtof(n + 12), 0.08, { vol: 0.025, type: 'sine', delay: d });
+      });
+    };
+    once();
+    introTimer = setInterval(once, 2000);
+  }
+
   TLC.Audio = {
     unlock,
     ring,
+    ringIntro,
     sfx,
     music,
     stopMusic,

@@ -226,6 +226,19 @@ window.GAME_CONFIG = {
     }
   },
 
+  /* ---------------- Opening call (before level 1) ---------------- */
+  intro: {
+    caller: "ZOMBIE MANAGER",
+    calling: "is calling you",
+    labels: ["VIDEO", "ANSWER", "DECLINE"],
+    hintKeys: "SPACE answer · ← → choose",
+    hintTouch: "TAP A BUTTON",
+    answered: "\"QUICK SYNC? BRAAAINS.\"",
+    auto: "TOO SLOW. HE JOINED ANYWAY.",
+    missed: "MISSED CALL ({n})",
+    gone: "HE'LL FIND YOU."
+  },
+
   /* ---------------- The rescue team (ending) ---------------- */
   // Up to 4 colleagues arrive with the van. "name" is optional:
   // if you fill the names they are shown in the final credits.

@@ -32,7 +32,7 @@
         }
       });
       if (this.t >= this.done && !this.buttons.length) {
-        this.buttons = [TLC.UI.button(TLC.config.text.readyButton, 152, () => { TLC.newRun(); TLC.go('levelintro', { level: 0 }); })];
+        this.buttons = [TLC.UI.button(TLC.config.text.readyButton, 152, () => { TLC.newRun(); TLC.go('zombiecall'); })];
         this.onLayout();
         TLC.Audio.sfx.alarm();
       }

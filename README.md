@@ -22,6 +22,8 @@ No frameworks, no build step, no backend, no external services, no data sent any
 
 ## Levels
 
+0. **The call** · before level 1 the *Zombie Manager* calls you on the laptop (generic call screen, original ringtone). Answer, or decline: he calls again.
+
 1. **Open Space** · starts at reception (logo, yellow sofa, elevator *out of service*). Find your badge to open the door. *Mandatory meeting at 09:00*, *printer malfunction*.
 2. **Meeting Room** · get out. *Incoming call* (accept = you freeze, ignore = the ringtone attracts zombies), *urgent feedback request*.
 3. **Office Kitchen** · grab 3 emergency supplies. *Broken coffee machine* (hit it with `E`), *laptop battery at 1%*.
@@ -41,6 +43,7 @@ Everything is in one file:
 | Level names, taglines, objectives | `levels` |
 | Office events (titles, messages, choices, jokes) | `events` |
 | Jokes while playing | `quips`, `hitQuips` |
+| Opening call (caller name, lines) | `intro` |
 | Office texts, easter eggs | `office` (sofa, elevator, coffee machine, `fridgeItems`, `eggs`) |
 | Rescue team | `rescueTeam` (looks; names appear in the final credits if filled) |
 | Difficulty | `difficulty` (hearts, speed, energy drain, horde speed) |
@@ -79,7 +82,7 @@ js/ui.js              buttons, notes, warning tape, canvas text
 js/audio.js           Web Audio sound effects, ringtone, music
 js/fx.js              particles, confetti, floating texts
 js/input.js           keyboard, mouse, multi-touch pads
-js/scenes/*.js        title → profile → levelintro ⇄ play (→ gameover) → invite → transmission → rescue → ending
+js/scenes/*.js        title → profile → zombiecall → levelintro ⇄ play (→ gameover) → invite → transmission → rescue → ending
 js/main.js            loop, scene manager, arcade transitions, scaling, hi-score
 assets/fonts/         self-hosted OFL fonts (+ LICENSE.md)
 assets/brand/         the original Publicis Sapient logo, the Foorban sign (crop of a photo)
