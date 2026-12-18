@@ -42,63 +42,58 @@
     render(ctx) {
       const t = this.t;
       const P = TLC.config.player;
-      // background: dark grid with a scan line
-      ctx.fillStyle = C.night; ctx.fillRect(0, 0, 320, 180);
-      ctx.fillStyle = '#141a33';
-      for (let x = 0; x < 320; x += 16) ctx.fillRect(x, 0, 1, 180);
-      for (let y = 0; y < 180; y += 16) ctx.fillRect(0, y, 320, 1);
-      const sy = Math.floor((t * 60) % 200) - 10;
-      ctx.fillStyle = 'rgba(44,232,245,0.08)'; ctx.fillRect(0, sy, 320, 6);
+      const T = TLC.config.text;
+      const X = TLC.Text;
+      // paper background with halftone and an ink header strip
+      ctx.fillStyle = C.paper; ctx.fillRect(0, 0, 320, 180);
+      ctx.fillStyle = 'rgba(13,13,13,0.07)';
+      for (let y = 16; y < 180; y += 4) for (let x = (y / 4) % 2 ? 2 : 0; x < 320; x += 4) ctx.fillRect(x, y, 1, 1);
+      ctx.fillStyle = C.ink; ctx.fillRect(0, 0, 320, 14);
+      ctx.fillStyle = C.red; ctx.fillRect(0, 14, 320, 2);
+      X.put('p-head', T.profileHeader, { x: 8, y: 3, w: 160, size: 'xs', cls: 'mono caps paper' });
+      X.put('p-file', 'FILE #' + String(Math.floor(9000 + (P.name.length * 97) % 999)) + ' // CONFIDENTIAL', { x: 312, y: 3, w: 200, align: 'right', size: 'xs', cls: 'mono caps lime' });
 
-      TLC.Text.put('p-head', TLC.config.text.profileHeader, { x: 6, y: 2, w: 150, color: C.gray, cls: 'caps' });
-      TLC.Text.put('p-file', 'FILE #' + String(Math.floor(9000 + (P.name.length * 97) % 999)), { x: 314, y: 2, w: 100, align: 'right', color: C.gray, cls: 'caps' });
-
-      // ID card
-      TLC.UI.panel(ctx, 12, 18, 74, 118, C.cyan);
-      const portrait = TLC.Avatar.getPortrait();
-      ctx.fillStyle = C.outline; ctx.fillRect(16, 22, 66, 66);
-      ctx.drawImage(portrait, 17, 23, 64, 64);
-      if (Math.floor(t * 2) % 2) { ctx.fillStyle = 'rgba(255,0,77,0.18)'; ctx.fillRect(17, 23, 64, 64); }
-      TLC.Text.put('p-eotm', 'Employee of the month?', { x: 49, y: 92, w: 66, align: 'center', color: C.text2 });
-      TLC.Text.put('p-no', 'NO.', { x: 49, y: 120, w: 66, align: 'center', size: 'm', color: C.red });
+      // ID photo, taped
+      ctx.fillStyle = C.ink; ctx.fillRect(15, 26, 68, 68);
+      ctx.fillStyle = C.red; ctx.fillRect(13, 24, 68, 68);
+      ctx.fillStyle = C.ink; ctx.fillRect(14, 25, 66, 66);
+      ctx.drawImage(TLC.Avatar.getPortrait(), 15, 26, 64, 64);
+      ctx.fillStyle = 'rgba(198,255,26,0.8)'; ctx.save(); ctx.translate(47, 24); ctx.rotate(-0.08); ctx.fillRect(-14, -3, 28, 6); ctx.restore();
+      X.put('p-eotm', T.profileEotm, { x: 47, y: 97, w: 76, align: 'center', size: 's', cls: 'body bold' });
+      if (t > 0.4) X.put('p-no', T.profileEotmAnswer, { x: 47, y: 118, size: 'xl', cls: 'stamp', align: 'center', rot: -10 });
 
       // name + rating
-      const nameScale = TLC.Font.width(P.name, 2) <= 220 ? 2 : 1;
-      TLC.Text.put('p-player', 'PLAYER', { x: 96, y: 16, w: 100, color: C.text2, cls: 'caps' });
-      TLC.Font.draw(ctx, P.name, 96, 27, { scale: nameScale, color: C.white, outline: C.outline, shadow: C.magenta });
-      TLC.Text.put('p-rating', 'SURVIVAL RATING', { x: 96, y: 47, w: 100, color: C.text2, cls: 'caps' });
-      if (Math.floor(t * 3) % 3 !== 0) TLC.Text.put('p-rating-v', P.survivalRating, { x: 180, y: 46, w: 134, size: 'm', color: C.red, cls: 'caps' });
+      X.put('p-player', 'PLAYER', { x: 94, y: 21, w: 60, size: 'xs', cls: 'mono caps' });
+      X.put('p-name', P.name, { x: 93, y: 29, size: P.name.length > 12 ? 'xl' : 'xxl', cls: 'head fit', rot: 0 });
+      X.put('p-rating', 'SURVIVAL RATING', { x: 94, y: 62, w: 80, size: 'xs', cls: 'mono caps' });
+      if (Math.floor(t * 3) % 4 !== 0) X.put('p-rating-v', P.survivalRating, { x: 168, y: 58, size: 'l', cls: 'head fit blk on-red', rot: -2 });
 
       // stats
       this.stats.forEach((s, i) => {
-        const y = 68 + i * 14;
+        const y = 78 + i * 13;
         const p = this.progress(i);
         if (this.t < START + i * STEP - 0.15) return;
-        TLC.Text.put('p-l' + i, s.label, { x: 96, y: y - 2, w: 108, cls: 'caps' });
-        const bx = 206;
+        X.put('p-l' + i, s.label, { x: 94, y: y - 1, w: 100, size: 's', cls: 'mono caps' });
+        const bx = 196;
         if (s.text) {
-          TLC.Text.put('p-v' + i, s.text, { x: bx, y: y - 2, w: 110, color: C.yellow, chars: p * s.text.length, cls: 'caps' });
+          X.put('p-v' + i, s.text, { x: bx, y: y - 2, size: 's', cls: 'body bold fit blk on-lime', chars: p * s.text.length, rot: -1 });
           return;
         }
         const v = Math.max(0, Math.min(10, s.value || 0));
         const filled = Math.floor(p * v + 1e-6);
-        const col = v <= 2 ? C.red : v <= 4 ? C.orange : v <= 6 ? C.yellow : C.green;
         for (let k = 0; k < 10; k++) {
-          const x = bx + k * 7;
-          ctx.fillStyle = C.outline; ctx.fillRect(x, y - 1, 6, 9);
-          ctx.fillStyle = k < filled ? col : '#262b44'; ctx.fillRect(x + 1, y, 4, 7);
-          if (k < filled) { ctx.fillStyle = 'rgba(255,255,255,0.35)'; ctx.fillRect(x + 1, y, 4, 1); }
+          const x = bx + k * 8;
+          ctx.fillStyle = C.ink; ctx.fillRect(x, y, 7, 9);
+          ctx.fillStyle = k < filled ? (v <= 3 ? C.red : C.lime) : C.paper; ctx.fillRect(x + 1, y + 1, 5, 7);
         }
-        if (v === 0 && p >= 1 && Math.floor(t * 4) % 2) {
-          ctx.strokeStyle = C.red; ctx.strokeRect(bx - 1.5, y - 2.5, 72, 12);
-        }
-        if (p > 0) TLC.Text.put('p-n' + i, `${Math.round(p * v)}/10`, { x: 314, y: y - 2, w: 30, align: 'right', color: v === 0 ? C.red : C.text2 });
+        if (p > 0) X.put('p-n' + i, `${Math.round(p * v)}/10`, { x: 314, y: y - 1, w: 30, align: 'right', size: 's', cls: 'mono', color: v === 0 ? C.red : C.ink });
+        if (v === 0 && p >= 1) X.deco('p-circle' + i, TLC.Marks.circle(C.red), { x: 284, y: y - 5, w: 36, rot: -4 });
       });
 
       if (this.buttons.length) {
         TLC.UI.drawButton(ctx, this.buttons[0], t, true, TLC.UI.hit(this.buttons[0], TLC.Input.pointer));
       } else if (Math.floor(t * 2) % 2) {
-        TLC.Text.put('p-analyzing', 'Analyzing subject…', { x: 160, y: 155, w: 200, align: 'center', size: 'm', color: C.cyan });
+        X.put('p-analyzing', T.profileAnalyzing, { x: 160, y: 155, size: 's', cls: 'mono caps fit blk on-ink', align: 'center' });
       }
     }
   };

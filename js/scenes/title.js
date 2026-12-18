@@ -9,7 +9,7 @@
       const T = TLC.config.text;
       this.t = 0;
       this.chaseX = -20;
-      this.buttons = [TLC.UI.button(T.startButton, 134, () => TLC.go('profile'))];
+      this.buttons = [TLC.UI.button(T.startButton, 132, () => TLC.go('profile'), { x: 24 })];
       TLC.Audio.music('calm');
     },
 
@@ -31,22 +31,17 @@
       TLC.drawZombie(ctx, cx - 56, 128, t + 0.4, 4, { facing: 1 });
       TLC.drawZombie(ctx, cx - 75, 128, t + 0.2, 3, { facing: 1 });
 
-      TLC.UI.darken(ctx, 0.35);
+      TLC.UI.darken(ctx, 0.42);
 
-      // logo
-      const shake = Math.floor(t * 10) % 23 === 0 ? 1 : 0;
-      TLC.Font.draw(ctx, T.title1, 160, 6, { scale: 2, color: C.white, align: 'center', outline: C.outline, shadow: C.red });
-      TLC.Font.draw(ctx, T.title2, 160 + shake, 23, { scale: 3, color: C.zombie, align: 'center', outline: C.outline, shadow: C.zombieDark });
-      // dripping pixels under the logo
-      const lw = TLC.Font.width(T.title2, 3), lx = 160 - lw / 2;
-      for (let i = 0; i < 9; i++) {
-        const dx = lx + 8 + i * (lw - 16) / 8;
-        const len = 2 + ((i * 7) % 5) + Math.floor(((t * 3 + i * 0.37) % 1) * 3);
-        ctx.fillStyle = C.zombieShade; ctx.fillRect(Math.round(dx), 44, 2, len);
-      }
-
-      TLC.Text.put('subtitle', T.subtitle, { x: 160, y: 52, w: 300, align: 'center', size: 's', color: C.cyan, cls: 'caps' });
-      TLC.UI.textPanel(ctx, '“' + T.intro + '”', 160, 70, 280, { border: C.magenta, size: 'm' });
+      const X = TLC.Text, M = TLC.Marks;
+      const jit = Math.floor(t * 10) % 31 === 0 ? 1 : 0;
+      X.put('ti-file', 'CASE FILE #0013 // ' + T.subtitle, { x: 10, y: 16, size: 'xs', cls: 'mono caps fit blk on-lime', rot: -1 });
+      X.put('ti-1', T.title1, { x: 16, y: 29, size: 'xl', cls: 'head fit blk on-paper shadow', rot: -3 });
+      X.put('ti-2', T.title2, { x: 12 + jit, y: 50, size: 'mega', cls: 'head fit blk on-red shadow', rot: 1.5 });
+      X.put('ti-stamp', T.titleStamp, { x: 92, y: 98, size: 'm', cls: 'stamp', color: C.lime, rot: -6 });
+      TLC.UI.textPanel(ctx, T.intro, 252, 32, 124, { key: 'intro', size: 's', rot: 2, border: C.red });
+      X.deco('ti-arrow', M.arrowDownLeft(C.lime), { x: 184, y: 104, w: 52, rot: 10 });
+      X.put('ti-sticker', T.titleSticker, { x: 262, y: 124, w: 46, size: 's', cls: 'sticker', rot: 12 });
 
       TLC.UI.drawButton(ctx, this.buttons[0], t, true, TLC.UI.hit(this.buttons[0], TLC.Input.pointer));
     }

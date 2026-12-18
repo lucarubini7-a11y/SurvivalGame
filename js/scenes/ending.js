@@ -8,12 +8,11 @@
       const T = TLC.config.text;
       this.t = 0;
       this.buttons = [];
-      this.stars = Array.from({ length: 40 }, (_, i) => [(i * 73) % 320, (i * 37) % 100, i % 3]);
       TLC.FX.clear();
       TLC.FX.confetti(160, 40, 60);
       TLC.Audio.sfx.fanfare();
       this.musicAt = 2.6;
-      const w1 = TLC.Font.width(T.playAgain) + 22, w2 = TLC.Font.width(T.startOver) + 22;
+      const w1 = TLC.UI.buttonWidth(T.playAgain), w2 = TLC.UI.buttonWidth(T.startOver);
       const x1 = Math.round(160 - (w1 + 14 + w2) / 2);
       this.btns = [
         TLC.UI.button(T.playAgain, 158, () => TLC.go('run'), { x: x1 }),
@@ -34,39 +33,43 @@
     render(ctx) {
       const t = this.t;
       const T = TLC.config.text;
-      // synthwave sky
-      const bands = ['#0b0f1e', '#140f2e', '#1f1240', '#2d1450', '#3e1758', '#55195c', '#701a5c'];
-      bands.forEach((c, i) => { ctx.fillStyle = c; ctx.fillRect(0, i * 16, 320, 16); });
-      this.stars.forEach(([x, y, k]) => {
-        if ((Math.floor(t * 2) + k) % 3) { ctx.fillStyle = k ? '#c0cbdc' : C.cyan; ctx.fillRect(x, y, 1, 1); }
-      });
-      // sun
-      for (let y = 0; y < 34; y++) {
-        if (y > 14 && y % 4 === 0) continue;
-        const half = Math.floor(Math.sqrt(34 * 34 - (34 - y) * (34 - y)));
-        ctx.fillStyle = y < 12 ? C.yellow2 : y < 24 ? C.yellow : C.orange;
-        ctx.fillRect(160 - half, 78 + y, half * 2, 1);
+      // photocopied poster: paper, halftone, a lime burst and a red slash
+      ctx.fillStyle = C.paper; ctx.fillRect(0, 0, 320, 180);
+      ctx.fillStyle = 'rgba(13,13,13,0.13)';
+      for (let y = 2; y < 172; y += 5) for (let x = (y % 10) ? 2 : 4.5; x < 320; x += 5) ctx.fillRect(x, y, 1.2, 1.2);
+      ctx.save();
+      ctx.translate(160, 92);
+      ctx.rotate(t * 0.15);
+      ctx.fillStyle = C.lime;
+      ctx.beginPath();
+      for (let i = 0; i < 28; i++) {
+        const a = (i / 28) * Math.PI * 2, r = i % 2 ? 70 : 150;
+        ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r * 0.7);
       }
-      // grid floor
-      ctx.fillStyle = '#1a0b2e'; ctx.fillRect(0, 112, 320, 68);
-      ctx.fillStyle = C.magenta; ctx.fillRect(0, 112, 320, 1);
-      for (let i = 0; i < 6; i++) {
-        const k = ((i + (t * 0.8) % 1) / 6);
-        ctx.fillStyle = 'rgba(255,43,214,0.55)'; ctx.fillRect(0, Math.round(112 + k * k * 68), 320, 1);
-      }
-      ctx.strokeStyle = 'rgba(255,43,214,0.45)'; ctx.lineWidth = 1;
-      for (let i = -10; i <= 10; i++) { ctx.beginPath(); ctx.moveTo(160 + i * 10 + 0.5, 112); ctx.lineTo(160 + i * 60 + 0.5, 180); ctx.stroke(); }
+      ctx.fill();
+      ctx.restore();
+      ctx.save();
+      ctx.translate(160, 136);
+      ctx.rotate(-0.12);
+      ctx.fillStyle = C.red; ctx.fillRect(-200, -9, 400, 18);
+      ctx.fillStyle = C.ink;
+      for (let x = -200; x < 200; x += 14) ctx.fillRect(x, -9, 6, 2);
+      ctx.restore();
+      // floor
+      ctx.fillStyle = C.ink; ctx.fillRect(0, 174, 320, 6);
+      ctx.fillStyle = C.lime; ctx.fillRect(0, 174, 320, 1);
 
       // titles
+      const X = TLC.Text;
       const pop = Math.min(1, t / 0.4);
-      TLC.Font.draw(ctx, T.missionTitle, 160, Math.round(-24 + 32 * pop), { scale: 3, color: C.zombie, align: 'center', outline: C.outline, shadow: C.zombieDark });
-      if (t > 0.6) TLC.Font.draw(ctx, T.missionSubtitle, 160, 32, { scale: 2, color: C.yellow2, align: 'center', outline: C.outline, chars: (t - 0.6) * 24 });
+      X.put('end-title', T.missionTitle, { x: 160, y: Math.round(-30 + 36 * pop), size: 'xxl', align: 'center', cls: 'head fit blk on-ink shadow-red', rot: -2 });
+      if (t > 0.6) X.put('end-alone', T.missionSubtitle, { x: 160, y: 36, size: 'xl', align: 'center', cls: 'head fit blk on-red shadow', rot: 1.5, chars: (t - 0.6) * 24 });
       if (t > 1.3) {
-        TLC.UI.textPanel(ctx, '“' + T.finalMessage + '”', 160, 52, 270, { key: 'final', border: C.magenta, chars: (t - 1.3) * 45, size: 'm' });
+        TLC.UI.textPanel(ctx, '“' + T.finalMessage + '”', 160, 62, 250, { key: 'final', border: C.ink, chars: (t - 1.3) * 45, size: 'm', rot: -1 });
         if (t > 3) {
-          TLC.Text.put('end-sig', T.signature, { x: 292, y: 86, w: 200, align: 'right', size: 'm', color: C.magenta });
+          X.put('end-sig', T.signature, { x: 282, y: 104, size: 'm', align: 'right', cls: 'head fit blk on-lime', rot: -3 });
           const names = TLC.config.rescueTeam.map(m => m.name).filter(Boolean);
-          if (names.length) TLC.Text.put('end-names', 'Delivered by ' + names.join(', '), { x: 160, y: 100, w: 300, align: 'center', color: C.cyan });
+          if (names.length) X.put('end-names', 'Delivered by ' + names.join(', '), { x: 160, y: 120, size: 's', align: 'center', cls: 'mono fit blk on-ink' });
         }
       }
 
@@ -77,7 +80,7 @@
         if (i !== 1 && !m) return;
         const look = m ? m.look : TLC.playerLook();
         const hop = -Math.round(Math.abs(Math.sin(t * 6 + i * 0.9)) * 4);
-        ctx.fillStyle = 'rgba(0,0,0,0.4)'; ctx.fillRect(x + 2, 174, 11, 2);
+        
         TLC.drawPerson(ctx, x, 150 + hop, Object.assign({}, look, {
           t: t + i, facing: x < 160 ? 1 : -1, legs: 'stand', arms: 'up', eyes: 'happy', mouth: 'smile'
         }));

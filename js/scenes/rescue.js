@@ -42,7 +42,7 @@
       this.once('party3', 6.3, () => TLC.FX.confetti(230, 70, 40));
 
       if (t > 0.5 && t < 2.2 && Math.random() < dt * 25) {
-        TLC.FX.burst(this.vanX() + 4, GROUND - 2, 2, ['#8b9bb4', '#5a6988'], { angle: Math.PI, spread: 0.8, speed: 40, grav: -10, life: 0.5 });
+        TLC.FX.burst(this.vanX() + 4, GROUND - 2, 2, ['#b9b2a3', '#6b665c'], { angle: Math.PI, spread: 0.8, speed: 40, grav: -10, life: 0.5 });
       }
       this.zombies.forEach(z => { z.x += (t < 2.3 ? -8 : 120) * dt; });
       this.team.forEach(m => {
@@ -66,7 +66,7 @@
       const moving = t > 0.5 && t < 2.2;
       if (t > 0.5) {
         if (moving || Math.floor(t * 2) % 2) {
-          ctx.fillStyle = 'rgba(255,231,98,0.12)';
+          ctx.fillStyle = 'rgba(241,237,228,0.12)';
           ctx.beginPath(); ctx.moveTo(vx + 75, 138); ctx.lineTo(vx + 140, 126); ctx.lineTo(vx + 140, 152); ctx.lineTo(vx + 75, 142); ctx.fill();
         }
         TLC.drawVan(ctx, vx, GROUND - 32, t, moving, T.vanLabel);
@@ -78,7 +78,7 @@
         if (z.x > 340) return;
         const scared = t >= 2.3;
         TLC.drawZombie(ctx, z.x, GROUND - 24, t + i * 0.3, z.seed, scared ? { facing: 1, legs: 'run', arms: 'flail' } : {});
-        if (scared && t < 3.2) TLC.Font.draw(ctx, '!', z.x + 5, GROUND - 36, { color: C.yellow2, outline: C.outline });
+        if (scared && t < 3.2) TLC.ctext(ctx, '!', z.x + 5, GROUND - 38, { size: 10, color: C.lime, outline: C.ink });
       });
 
       // the team
@@ -104,14 +104,13 @@
         mouth: party ? 'smile' : turned ? 'neutral' : 'panic',
         sweat: !party
       }));
-      if (turned && !party && Math.floor(t * 3) % 2) TLC.Font.draw(ctx, '?!', 197, 114, { color: C.cyan, outline: C.outline });
+      if (turned && !party && Math.floor(t * 3) % 2) TLC.ctext(ctx, '?!', 197, 112, { size: 10, color: C.paper, outline: C.ink });
 
       TLC.FX.render(ctx);
 
-      if (t > 0.4 && t < 2.6) TLC.UI.banner(ctx, T.rescueBanner, 30, C.cyan, t);
+      if (t > 0.4 && t < 2.6) TLC.UI.banner(ctx, T.rescueBanner, 30, C.lime, t);
       if (t > 5.5) {
-        ctx.fillStyle = 'rgba(5,6,13,0.75)'; ctx.fillRect(0, 36, 320, 26);
-        TLC.Font.draw(ctx, T.missionSubtitle, 160, 42, { scale: 2, color: C.yellow2, align: 'center', outline: C.outline, chars: (t - 5.5) * 20 });
+        TLC.Text.put('rs-alone', T.missionSubtitle, { x: 160, y: 34, size: 'xxl', align: 'center', cls: 'head fit blk on-lime shadow-red', rot: -2, chars: (t - 5.5) * 20 });
       }
     }
   };

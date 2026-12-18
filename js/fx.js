@@ -27,7 +27,7 @@
     },
 
     confetti(x, y, n) {
-      FX.burst(x, y, n, ['#ff2bd6', '#2ce8f5', '#feae34', '#b6ff3b', '#ff004d', '#f4f4f4'],
+      FX.burst(x, y, n, ['#c6ff1a', '#ff2a1f', '#f1ede4', '#0d0d0d', '#c6ff1a', '#ff2a1f'],
         { speed: 110, up: 60, grav: 90, life: 2.4, size: 2, confetti: true });
     },
 
@@ -62,7 +62,7 @@
       ctx.globalAlpha = 1;
       for (const t of texts) {
         if (t.age > t.life - 0.2 && Math.floor(t.age * 20) % 2) continue;
-        TLC.Font.draw(ctx, t.str, t.x, t.y, { color: t.color, align: 'center', outline: '#1a1c2c', scale: t.scale });
+        TLC.ctext(ctx, t.str, t.x, t.y, { font: t.str.length > 2 ? 'mono' : 'head', size: 7 * t.scale, color: t.color, align: 'center', outline: '#0d0d0d', outlineWidth: 2 });
       }
     }
   };

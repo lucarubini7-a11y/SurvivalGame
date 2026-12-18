@@ -44,9 +44,10 @@
     render(ctx) {
       const t = this.t;
       const T = TLC.config.text;
+      const X = TLC.Text;
       TLC.drawOffice(ctx, 0, t, { alarm: false });
-      TLC.UI.darken(ctx, 0.74);
-      ctx.fillStyle = 'rgba(255,0,77,0.12)'; ctx.fillRect(0, 0, 320, 180);
+      TLC.UI.darken(ctx, 0.72);
+      ctx.fillStyle = 'rgba(255,42,31,0.14)'; ctx.fillRect(0, 0, 320, 180);
 
       // the fallen hero, with curious zombies
       ctx.save();
@@ -56,28 +57,28 @@
       ctx.restore();
       TLC.drawZombie(ctx, 196, 128, t, 1);
       TLC.drawZombie(ctx, 120, 128, t + 0.5, 4, { facing: 1 });
-      if (Math.floor(t * 2) % 2) TLC.Font.draw(ctx, '?', 205, 117, { color: C.zombie });
+      if (Math.floor(t * 2) % 2) TLC.ctext(ctx, '?', 208, 116, { size: 10, color: C.lime, outline: C.ink });
 
-      // GAME OVER drops in
+      // GAME OVER slams in
       const drop = Math.min(1, t / 0.45);
-      const y = Math.round(-30 + (8 + 30) * (1 - Math.pow(1 - drop, 3)));
+      const y = Math.round(-40 + (6 + 40) * (1 - Math.pow(1 - drop, 3)));
       const jx = t < 1.2 && Math.random() < 0.3 ? Math.round(rand(-2, 2)) : 0;
-      TLC.Font.draw(ctx, T.gameOverTitle, 160 + jx + 2, y, { scale: 4, color: C.magenta, align: 'center' });
-      TLC.Font.draw(ctx, T.gameOverTitle, 160 + jx, y, { scale: 4, color: C.red, align: 'center', outline: C.outline });
+      X.put('go-title', T.gameOverTitle, { x: 160 + jx, y, size: 'mega', cls: 'head fit blk on-red shadow', rot: -2, align: 'center' });
 
       if (t > 0.8) {
-        const line = T.survivalChances + ' ' + this.pct() + '%';
-        TLC.Font.draw(ctx, line, 160, 42, { scale: 2, color: this.pct() === 0 ? C.red : C.yellow2, align: 'center', outline: C.outline });
+        const pct = this.pct();
+        X.put('go-label', T.survivalChances, { x: 112, y: 52, size: 's', cls: 'mono caps fit blk on-ink', rot: 1 });
+        X.put('go-pct', pct + '%', { x: 196, y: 44, size: 'xl', cls: 'head fit blk ' + (pct === 0 ? 'on-lime shadow-red' : 'on-paper'), rot: -4 });
       }
       if (t > this.quoteStart) {
-        TLC.UI.textPanel(ctx, '“' + T.gameOverQuote + '”', 160, 62, 270,
-          { border: C.red, chars: (t - this.quoteStart) * 32 });
+        TLC.UI.textPanel(ctx, '“' + T.gameOverQuote + '”', 160, 70, 250,
+          { key: 'go-quote', border: C.lime, chars: (t - this.quoteStart) * 32, rot: -1 });
       }
       if (t > this.quoteStart + 0.4) {
         const d = this.d;
-        TLC.Text.put('go-stats', `${d.meters} m  ·  score ${d.score}  ·  ${Math.floor(d.seconds)} s`, { x: 160, y: 92, w: 300, align: 'center', size: 'm', color: C.cyan });
-        if (d.cause) TLC.Text.put('go-cause', 'Cause of death: ' + d.cause.toLowerCase(), { x: 160, y: 106, w: 300, align: 'center', color: C.text2 });
-        if (this.newBest && Math.floor(t * 3) % 2) TLC.Text.put('go-best', 'NEW PERSONAL BEST!', { x: 160, y: 160, w: 200, align: 'center', color: C.yellow2, cls: 'caps' });
+        X.put('go-stats', `${d.meters} M  ·  SCORE ${d.score}  ·  ${Math.floor(d.seconds)} S`, { x: 160, y: 104, size: 's', align: 'center', cls: 'mono fit blk on-ink' });
+        if (d.cause) X.put('go-cause', 'Cause of death: ' + d.cause.toLowerCase(), { x: 160, y: 117, size: 's', align: 'center', cls: 'body bold fit blk on-paper', rot: 0.5 });
+        if (this.newBest) X.put('go-best', 'NEW PERSONAL BEST', { x: 256, y: 150, size: 's', cls: 'stamp', color: C.lime, rot: -8 });
       }
     }
   };

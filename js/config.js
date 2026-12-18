@@ -3,9 +3,8 @@
    ---------------------------------------------------------------------
    Everything you may want to personalise lives in this file:
    name, avatar, stats, texts, jokes, items, obstacles and the ending.
-   Big titles (THE LAST COLLEAGUE, GAME OVER, ...) and the player's name
-   use the pixel font: shown in UPPERCASE, accents removed (È -> E).
-   All other texts are normal readable text: write them as you like.
+   All texts are real text (Anton / Space Grotesk / IBM Plex Mono):
+   write them as you like, accents included. Headlines are shown in caps.
    Tip: you can also override the name from the URL: index.html?name=Marco
    ===================================================================== */
 window.GAME_CONFIG = {
@@ -27,8 +26,8 @@ window.GAME_CONFIG = {
     look: {
       skin: "#f4b98a", skinShade: "#d08159",
       hair: "#5a3a22", hairStyle: "spiky",
-      shirt: "#e8f1ff", shirtShade: "#9fb3d1",
-      tie: "#e43b44", pants: "#2b3a67", shoes: "#1a1c2c",
+      shirt: "#ffffff", shirtShade: "#b9b2a3",
+      tie: "#ff2a1f", pants: "#2a2a2a", shoes: "#0d0d0d",
       glasses: false
     },
 
@@ -52,8 +51,13 @@ window.GAME_CONFIG = {
     subtitle: "ZOMBIE APOCALYPSE SURVIVAL TEST",
     intro: "The world is in chaos. Zombies have invaded the office. Your mission is simple: survive.",
     startButton: "START SURVIVAL TEST",
+    titleStamp: "CRITICALLY UNPREPARED",
+    titleSticker: "100% doomed",
 
     profileHeader: "SUBJECT PROFILE",
+    profileEotm: "Employee of the month?",
+    profileEotmAnswer: "NO.",
+    profileAnalyzing: "Analyzing subject…",
     readyButton: "I'm ready (not really)",
 
     controlsHint: "Space or tap to jump · again in the air to double jump",
@@ -133,10 +137,10 @@ window.GAME_CONFIG = {
   // Up to 4 colleagues arrive with the van. "name" is optional:
   // if you fill the names they are shown in the final credits.
   rescueTeam: [
-    { name: "", look: { skin: "#f4b98a", skinShade: "#d08159", hair: "#e4a672", hairStyle: "long",  shirt: "#ff2bd6", shirtShade: "#b4209a", pants: "#1d2b53", shoes: "#1a1c2c" } },
-    { name: "", look: { skin: "#c58a5c", skinShade: "#94603b", hair: "#1a1c2c", hairStyle: "curly", shirt: "#feae34", shirtShade: "#c27a1a", pants: "#3a4466", shoes: "#1a1c2c" } },
-    { name: "", look: { skin: "#f4b98a", skinShade: "#d08159", hair: "#8b9bb4", hairStyle: "bald",  shirt: "#2ce8f5", shirtShade: "#1a9fb0", pants: "#262b44", shoes: "#1a1c2c", glasses: true } },
-    { name: "", look: { skin: "#8f563b", skinShade: "#663931", hair: "#3e2731", hairStyle: "bun",   shirt: "#63c74d", shirtShade: "#3e8948", pants: "#1d2b53", shoes: "#1a1c2c" } }
+    { name: "", look: { skin: "#f4b98a", skinShade: "#d08159", hair: "#e4a672", hairStyle: "long",  shirt: "#ff2a1f", shirtShade: "#a8140c", pants: "#2a2a2a", shoes: "#0d0d0d" } },
+    { name: "", look: { skin: "#c58a5c", skinShade: "#94603b", hair: "#0d0d0d", hairStyle: "curly", shirt: "#c6ff1a", shirtShade: "#8fc400", pants: "#141414", shoes: "#0d0d0d" } },
+    { name: "", look: { skin: "#f4b98a", skinShade: "#d08159", hair: "#8a867d", hairStyle: "bald",  shirt: "#f1ede4", shirtShade: "#b9b2a3", pants: "#2a2a2a", shoes: "#0d0d0d", glasses: true } },
+    { name: "", look: { skin: "#8f563b", skinShade: "#663931", hair: "#3e2731", hairStyle: "bun",   shirt: "#3a3a3a", shirtShade: "#1f1f1f", pants: "#141414", shoes: "#0d0d0d" } }
   ],
 
   /* ---------------- Difficulty & pacing ---------------- */

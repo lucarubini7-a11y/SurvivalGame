@@ -27,7 +27,7 @@ Everything is in one file:
 | Rescue team | `rescueTeam` (looks; names appear in the final credits if filled) |
 | Difficulty & pacing | `difficulty` |
 
-Graphics and big titles are pixel art; every sentence, button and the HUD are normal HTML text drawn over the game (`js/text.js`), so they stay sharp and readable on any screen. Change the font for all of them with `--font` in `css/style.css`. The big titles and the player's name use the built-in pixel font (uppercase, accents removed).
+**Look:** punk / DIY zine. Characters, obstacles and items are pixel art; every title, sentence, button and the HUD are real HTML text drawn over the game (`js/text.js`), styled in `css/style.css` (palette and fonts are CSS variables at the top). Fonts are self-hosted in `assets/fonts/` (Anton for headlines, Space Grotesk for body text, IBM Plex Mono for labels and HUD; all SIL Open Font License), so nothing is loaded from external services.
 
 **About pacing:** the run is designed to always end within about 60 seconds. Speed ramps up, a zombie horde shows up at `hordeAt`, and at `allHandsAt` the unbeatable **ALL-HANDS MEETING** arrives. Set `allHandsAt: 0` to make the run endless (it then ends only when lives run out).
 
@@ -42,17 +42,17 @@ It's a static site: no build command, publish directory = repository root.
 
 ```
 index.html            page + canvas
-css/style.css         arcade frame, CRT scanlines, responsive layout
+css/style.css         zine theme: palette, fonts, notes, stamps, stickers, buttons, layout
 js/config.js          ALL the personalisation
-js/font.js            5x7 pixel font for the big titles (bitmaps in code)
-js/text.js            readable HTML text layer over the canvas
+js/text.js            HTML text layer over the canvas + hand-drawn arrows/marks
 js/gfx.js             pixel art: characters, obstacles, items, office, van, photo pixelation
 js/audio.js           Web Audio sound effects + chiptune loop
 js/fx.js              particles, confetti, floating texts
 js/input.js           keyboard, mouse, touch
-js/ui.js              buttons, panels, banners
+js/ui.js              buttons, notes, warning tape, canvas text
 js/scenes/*.js        title → profile → run → gameover → transmission → rescue → ending
 js/main.js            loop, scene manager, transitions, scaling
+assets/fonts/         self-hosted OFL fonts (+ LICENSE.md)
 ```
 
 Debug: `index.html?debug` shows hitboxes.

@@ -1,67 +1,65 @@
-/* Arcade UI helpers: buttons, panels, banners. */
+/* UI helpers: buttons, notes, warning tape, canvas text for the artwork. */
 (function () {
   const TLC = (window.TLC = window.TLC || {});
   const C = TLC.C;
 
   TLC.UI = {
-    /** Creates a centred button definition. */
+    /** Creates a centred button definition (hit area in game pixels). */
     button(label, y, action, o = {}) {
-      const w = Math.max(o.minW || 0, TLC.Font.width(label) + 22);
+      const w = Math.max(o.minW || 0, TLC.UI.buttonWidth(label));
       const x = o.x !== undefined ? o.x : Math.round(160 - w / 2);
       return { x, y, w, h: 17, label, action, style: o.style || 'primary' };
     },
+    buttonWidth(label) { return Math.round(String(label).length * 5.4 + 24); },
 
     drawButton(ctx, b, t, focused, hovered) {
-      const press = b.pressedAt && t - b.pressedAt < 0.15 ? 1 : 0;
-      const x = b.x, y = b.y + press;
-      const primary = b.style === 'primary';
-      const body = primary ? C.red : '#3a4466';
-      const light = primary ? '#ff5c8a' : '#5a6988';
-      ctx.fillStyle = C.outline; ctx.fillRect(x - 1, y - 1, b.w + 2, b.h + 2);
-      if (!press) { ctx.fillStyle = '#7a0024'; ctx.fillRect(x, y + b.h, b.w, 2); }
-      ctx.fillStyle = body; ctx.fillRect(x, y, b.w, b.h);
-      ctx.fillStyle = light; ctx.fillRect(x, y, b.w, 2);
-      ctx.fillStyle = 'rgba(0,0,0,0.25)'; ctx.fillRect(x, y + b.h - 2, b.w, 2);
-      const glow = focused || hovered;
-      if (glow) {
-        const on = Math.floor(t * 3) % 2 === 0 || hovered;
-        ctx.strokeStyle = on ? C.yellow2 : C.yellow;
-        ctx.lineWidth = 1;
-        ctx.strokeRect(x - 2.5, y - 2.5, b.w + 5, b.h + 5);
-      }
-      TLC.Text.put('btn:' + b.label, b.label, { x: x + b.w / 2, y: y + 3.2, w: b.w, align: 'center', size: 's', cls: 'btn' });
-      if (focused && Math.floor(t * 3) % 2 === 0) {
-        TLC.Font.draw(ctx, '>', x - 10, y + 5, { color: C.yellow2 });
-        TLC.Font.draw(ctx, '<', x + b.w + 5, y + 5, { color: C.yellow2 });
-      }
+      const pressed = b.pressedAt && t - b.pressedAt < 0.15;
+      const cls = 'btn' + (b.style === 'secondary' ? ' secondary' : '') + (focused ? ' focus' : '') + (hovered ? ' hover' : '') + (pressed ? ' pressed' : '');
+      TLC.Text.put('btn:' + b.label, b.label, { x: b.x, y: b.y, w: b.w, align: 'left', cls, rot: b.rot || -1 });
     },
 
     hit(b, p) {
       return p && p.x >= b.x - 4 && p.x <= b.x + b.w + 4 && p.y >= b.y - 4 && p.y <= b.y + b.h + 6;
     },
 
-    panel(ctx, x, y, w, h, border = C.cyan, fill = 'rgba(8,10,22,0.94)') {
-      ctx.fillStyle = C.outline; ctx.fillRect(x - 1, y - 1, w + 2, h + 2);
+    /** Canvas panel (frames in the artwork). */
+    panel(ctx, x, y, w, h, border = C.ink, fill = C.paper) {
+      ctx.fillStyle = C.ink; ctx.fillRect(x + 2, y + 2, w, h);
+      ctx.fillStyle = border; ctx.fillRect(x - 1, y - 1, w + 2, h + 2);
       ctx.fillStyle = fill; ctx.fillRect(x, y, w, h);
-      ctx.fillStyle = border;
-      ctx.fillRect(x, y, w, 1); ctx.fillRect(x, y + h - 1, w, 1); ctx.fillRect(x, y, 1, h); ctx.fillRect(x + w - 1, y, 1, h);
-      ctx.fillStyle = C.outline;
-      ctx.fillRect(x, y, 1, 1); ctx.fillRect(x + w - 1, y, 1, 1); ctx.fillRect(x, y + h - 1, 1, 1); ctx.fillRect(x + w - 1, y + h - 1, 1, 1);
     },
 
-    /** Readable text in an arcade panel (HTML layer). o: { key, size, border, color, chars } */
+    /** Readable text on a taped paper note. o: { key, size, border (shadow colour), cls, chars, rot, align } */
     textPanel(ctx, text, cx, y, maxW, o = {}) {
-      TLC.Text.put('panel:' + (o.key || y), text, {
+      TLC.Text.put('note:' + (o.key || y), text, {
         x: cx, y, w: maxW, align: o.align || 'center', size: o.size || 'm',
-        box: o.border || C.cyan, color: o.color, chars: o.chars
+        cls: 'note ' + (o.cls || ''), box: o.border, chars: o.chars, rot: o.rot || 0
       });
     },
 
+    /** Hazard-tape warning strip. */
     banner(ctx, text, y, color, t) {
-      if (Math.floor(t * 6) % 2) return;
-      TLC.Text.put('banner', text, { x: 160, y, w: 230, align: 'center', size: 's', box: color, cls: 'banner' });
+      if (Math.floor(t * 5) % 2) return;
+      TLC.Text.put('banner', text, { x: 160, y, w: 250, align: 'center', size: 'm', cls: 'tape', box: color, rot: -1.5 });
     },
 
-    darken(ctx, a) { ctx.fillStyle = `rgba(5,6,13,${a})`; ctx.fillRect(0, 0, 320, 180); }
+    darken(ctx, a) { ctx.fillStyle = `rgba(13,13,13,${a})`; ctx.fillRect(0, 0, 320, 180); }
+  };
+
+  /** Text drawn inside the artwork (whiteboards, van, floating points). Real fonts, crisp at any scale. */
+  TLC.ctext = function (ctx, str, x, y, o = {}) {
+    const size = o.size || 8;
+    const fam = o.font === 'mono' ? "700 SIZEpx 'IBM Plex Mono', monospace" : o.font === 'body' ? "700 SIZEpx 'Space Grotesk', sans-serif" : "SIZEpx Anton, Impact, sans-serif";
+    ctx.font = fam.replace('SIZE', size);
+    ctx.textAlign = o.align || 'left';
+    ctx.textBaseline = 'top';
+    if (o.outline) {
+      ctx.lineJoin = 'round';
+      ctx.lineWidth = o.outlineWidth || 2;
+      ctx.strokeStyle = o.outline;
+      ctx.strokeText(str, x, y);
+    }
+    ctx.fillStyle = o.color || C.ink;
+    ctx.fillText(str, x, y);
   };
 })();

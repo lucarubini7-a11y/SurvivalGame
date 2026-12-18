@@ -22,6 +22,11 @@
   const ctx = canvas.getContext('2d');
   ctx.imageSmoothingEnabled = false;
   TLC.buildOffice();
+  // the posters in the background use the real fonts: redraw once they are ready
+  if (document.fonts && document.fonts.load) {
+    Promise.all(["20px Anton", "700 10px 'IBM Plex Mono'", "700 10px 'Space Grotesk'"].map(f => document.fonts.load(f)))
+      .then(() => TLC.buildOffice()).catch(() => {});
+  }
   TLC.Text.init(document.getElementById('stage'));
 
   /* ---------------- scenes & transitions ---------------- */
@@ -137,7 +142,7 @@
     if (TLC.debug && currentName === 'run') drawHitboxes();
     if (TLC.paused) {
       TLC.UI.darken(ctx, 0.6);
-      TLC.Text.put('paused', TLC.config.text.paused, { x: 160, y: 82, w: 240, align: 'center', size: 'l', box: C.yellow });
+      TLC.Text.put('paused', TLC.config.text.paused, { x: 160, y: 80, align: 'center', size: 'l', cls: 'head fit blk on-lime shadow-red', rot: -2 });
     }
     TLC.drawSpeaker(ctx, MUTE_BOX.x + 4, MUTE_BOX.y + 3, TLC.Audio.muted);
     let veil = 0;

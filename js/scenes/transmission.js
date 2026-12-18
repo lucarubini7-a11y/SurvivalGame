@@ -42,7 +42,7 @@
       const img = noiseG.createImageData(80, 45);
       for (let i = 0; i < img.data.length; i += 4) {
         const v = Math.random() * 255 * strength;
-        img.data[i] = v * 0.6; img.data[i + 1] = v; img.data[i + 2] = v * 0.7; img.data[i + 3] = 255;
+        img.data[i] = v; img.data[i + 1] = v * 0.97; img.data[i + 2] = v * 0.9; img.data[i + 3] = 255;
       }
       noiseG.putImageData(img, 0, 0);
       ctx.drawImage(noiseC, 0, 0, 320, 180);
@@ -52,24 +52,25 @@
 
       if (t < 1.2) {
         if (Math.floor(t * 5) % 2 === 0) {
-          TLC.Font.draw(ctx, T.transmissionWait, 160, 72, { scale: 4, color: C.white, align: 'center', outline: C.outline });
+          TLC.Text.put('tr-wait', T.transmissionWait, { x: 160, y: 62, size: 'mega', align: 'center', cls: 'head fit blk on-lime shadow-red', rot: -3 });
         }
         return;
       }
 
       // terminal
-      TLC.UI.panel(ctx, 18, 22, 284, 138, C.zombie, 'rgba(5,12,8,0.92)');
+      TLC.UI.panel(ctx, 18, 22, 284, 138, C.lime, 'rgba(8,8,8,0.94)');
+      ctx.fillStyle = C.red; ctx.fillRect(18, 22, 284, 3);
       const on = Math.floor(t * 3) % 2 === 0;
-      ctx.fillStyle = on ? C.red : '#5a0020'; ctx.fillRect(28, 32, 6, 6);
+      ctx.fillStyle = on ? C.red : '#4a0d09'; ctx.fillRect(28, 32, 6, 6);
       TLC.Text.put('tr-title', T.transmissionTitle, { x: 166, y: 28.5, w: 220, align: 'center', color: C.lime, cls: 'mono caps', chars: Math.max(0, (t - 1.2) * 40) });
       // signal bars
       for (let i = 0; i < 4; i++) {
         const lit = i < 1 + Math.floor(((t * 3) % 4));
-        ctx.fillStyle = lit ? C.zombie : '#1f3a20';
+        ctx.fillStyle = lit ? C.lime : '#2a2a2a';
         ctx.fillRect(280 + i * 4, 38 - (i + 1) * 2, 3, (i + 1) * 2);
       }
-      ctx.fillStyle = C.zombieDark; ctx.fillRect(26, 44, 268, 1);
-      TLC.Text.put('tr-from', 'FROM: THE TEAM    TO: ' + TLC.config.player.name, { x: 28, y: 47.5, w: 260, color: C.zombieShade, cls: 'mono caps' });
+      ctx.fillStyle = '#3a3a3a'; ctx.fillRect(26, 44, 268, 1);
+      TLC.Text.put('tr-from', 'FROM: THE TEAM    TO: ' + TLC.config.player.name, { x: 28, y: 47.5, w: 260, size: 'xs', color: C.paper2, cls: 'mono caps' });
 
       // typewriter: every line starts at its own time
       let body = '', chars = 0;
@@ -82,7 +83,7 @@
       });
       TLC.Text.put('tr-body', body, { x: 28, y: 62, w: 264, size: 'm', color: C.lime, cls: 'mono', chars });
       if (t > this.endAt && Math.floor(t * 2) % 2) {
-        TLC.Text.put('tr-standby', 'STAND BY…', { x: 290, y: 143, w: 100, align: 'right', color: C.zombie, cls: 'mono' });
+        TLC.Text.put('tr-standby', 'STAND BY…', { x: 290, y: 142, size: 'xs', align: 'right', cls: 'mono fit blk on-red' });
       }
     }
   };

@@ -71,11 +71,11 @@
       if (p.onGround) {
         p.vy = -JUMP_V; p.onGround = false; p.jumps = 1;
         TLC.Audio.sfx.jump();
-        TLC.FX.burst(p.x + 7, GROUND, 5, ['#8b9bb4', '#c0cbdc'], { speed: 30, up: 10, grav: 60, life: 0.35 });
+        TLC.FX.burst(p.x + 7, GROUND, 5, ['#b9b2a3', '#f1ede4'], { speed: 30, up: 10, grav: 60, life: 0.35 });
       } else if (p.jumps < 2 && TLC.config.difficulty.doubleJump) {
         p.vy = -JUMP2_V; p.jumps = 2;
         TLC.Audio.sfx.djump();
-        TLC.FX.burst(p.x + 7, p.y - 2, 8, [C.cyan, C.white], { speed: 50, grav: 0, life: 0.3 });
+        TLC.FX.burst(p.x + 7, p.y - 2, 8, [C.lime, C.paper], { speed: 50, grav: 0, life: 0.3 });
       }
     },
     onRelease() {
@@ -112,7 +112,7 @@
         extraW = 16;
       }
       if (type === 'meeting') {
-        this.showBanner(TLC.config.text.meetingBanner, C.yellow, 2);
+        this.showBanner(TLC.config.text.meetingBanner, C.lime, 2);
         this.say(TLC.config.meetingQuip, 3);
         TLC.Audio.sfx.alarm();
       }
@@ -158,7 +158,7 @@
       TLC.Audio.sfx.hit();
       TLC.shake(4, 0.3);
       TLC.flash('#ff004d', 0.15);
-      TLC.FX.burst(p.x + 7, p.y - 12, 18, [C.red, C.zombie, C.white, C.yellow], { speed: 120, life: 0.6 });
+      TLC.FX.burst(p.x + 7, p.y - 12, 18, [C.red, C.ink, C.paper, C.red], { speed: 120, life: 0.6 });
       if (this.lives <= 0) {
         this.phase = 'dying';
         this.dyingT = 0;
@@ -240,7 +240,7 @@
 
       // speed lines + running dust
       if (p.onGround && Math.random() < dt * 14) {
-        TLC.FX.burst(p.x + 2, GROUND - 1, 1, ['#5a6988'], { angle: Math.PI, spread: 0.6, speed: 30, grav: -20, life: 0.3 });
+        TLC.FX.burst(p.x + 2, GROUND - 1, 1, ['#6b665c'], { angle: Math.PI, spread: 0.6, speed: 30, grav: -20, life: 0.3 });
       }
     },
 
@@ -255,7 +255,7 @@
         if (p.y >= GROUND) {
           p.y = GROUND; p.vy = 0; p.onGround = true; p.jumps = 0;
           TLC.Audio.sfx.land();
-          TLC.FX.burst(p.x + 7, GROUND, 4, ['#8b9bb4'], { speed: 25, up: 15, grav: 80, life: 0.3 });
+          TLC.FX.burst(p.x + 7, GROUND, 4, ['#b9b2a3'], { speed: 25, up: 15, grav: 80, life: 0.3 });
         }
       }
     },
@@ -296,7 +296,7 @@
         if (p.shield > 0) {
           o.hit = true; o.knock = { vx: 160, vy: -220 };
           this.bonus += 5;
-          TLC.FX.text('BONK! +5', o.x + 8, o.y - 6, C.cyan);
+          TLC.FX.text('BONK! +5', o.x + 8, o.y - 6, C.lime);
           TLC.Audio.sfx.bonk();
           continue;
         }
@@ -312,12 +312,12 @@
         this.items.splice(i, 1);
         const def = I[it.type];
         this.bonus += def.points;
-        TLC.FX.text('+' + def.points, it.x + it.w / 2, it.y - 4, C.yellow2);
-        TLC.FX.burst(it.x + it.w / 2, it.y + it.h / 2, 10, [C.yellow2, C.white, C.cyan], { speed: 60, grav: 40, life: 0.45 });
+        TLC.FX.text('+' + def.points, it.x + it.w / 2, it.y - 4, C.lime);
+        TLC.FX.burst(it.x + it.w / 2, it.y + it.h / 2, 10, [C.lime, C.paper, C.ink], { speed: 60, grav: 40, life: 0.45 });
         if (it.type === 'laptop') {
           p.shield = def.shieldSeconds || 5;
           TLC.Audio.sfx.shield();
-          this.showBanner(TLC.config.text.shieldBanner, C.cyan, 2);
+          this.showBanner(TLC.config.text.shieldBanner, C.lime, 2);
         } else {
           TLC.Audio.sfx.coin(def.points);
           if (it.type === 'coffee' && Math.random() < 0.3 && !this.quip) this.say(TLC.config.coffeeQuip, 2.4);
@@ -344,9 +344,11 @@
       // items
       for (const it of this.items) {
         const bob = Math.round(Math.sin(t * 4 + it.phase) * 2);
-        if (Math.floor(t * 4 + it.phase) % 4 === 0) {
-          ctx.fillStyle = 'rgba(255,231,98,0.18)'; ctx.fillRect(Math.round(it.x) - 2, Math.round(it.y) + bob - 2, it.w + 4, it.h + 4);
-        }
+        // lime sticker behind every bonus: good stuff is always lime
+        const cx = Math.round(it.x + it.w / 2), cy = Math.round(it.y + bob + it.h / 2);
+        const rad = Math.max(it.w, it.h) / 2 + 3 + (Math.floor(t * 4 + it.phase) % 2);
+        ctx.fillStyle = C.ink; ctx.beginPath(); ctx.arc(cx + 1, cy + 1, rad + 1, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = C.lime; ctx.beginPath(); ctx.arc(cx, cy, rad, 0, Math.PI * 2); ctx.fill();
         TLC.drawItem(ctx, it.type, it.x, it.y + bob, t + it.phase);
       }
 
@@ -372,7 +374,7 @@
       if (p.shield > 0) {
         const on = p.shield > 1.2 || Math.floor(p.shield * 10) % 2;
         if (on) {
-          ctx.strokeStyle = Math.floor(t * 8) % 2 ? C.cyan : '#9ff6ff';
+          ctx.strokeStyle = Math.floor(t * 8) % 2 ? C.lime : C.paper;
           ctx.lineWidth = 1;
           ctx.beginPath(); ctx.arc(Math.round(p.x + 7) + 0.5, Math.round(p.y - 12) + 0.5, 16, 0, Math.PI * 2); ctx.stroke();
         }
@@ -385,31 +387,31 @@
       if (this.phase === 'ready') {
         const T = TLC.config.text;
         const txt = this.readyT < 0.9 ? T.ready : T.go;
-        TLC.Font.draw(ctx, txt, 160, 60, { scale: 3, color: this.readyT < 0.9 ? C.yellow2 : C.zombie, align: 'center', outline: C.outline });
+        TLC.Text.put('countdown', txt, { x: 160, y: 46, size: 'mega', align: 'center', cls: 'head fit blk shadow ' + (this.readyT < 0.9 ? 'on-paper' : 'on-red'), rot: this.readyT < 0.9 ? -3 : 3 });
       }
       if ((this.phase === 'ready' || this.hintT < 4) && Math.floor(t * 2.5) % 2 === 0) {
-        TLC.UI.textPanel(ctx, TLC.config.text.controlsHint, 160, 96, 250, { key: 'hint', border: C.yellow, color: C.yellow2, size: 's' });
+        TLC.Text.put('hint', TLC.config.text.controlsHint, { x: 160, y: 104, size: 's', align: 'center', cls: 'mono fit blk on-lime shadow', rot: -1 });
       }
     },
 
     renderHUD(ctx) {
       const D = TLC.config.difficulty;
       const t = this.anim;
-      ctx.fillStyle = 'rgba(11,15,30,0.85)'; ctx.fillRect(0, 12, 320, 14);
+      ctx.fillStyle = C.ink; ctx.fillRect(0, 12, 320, 14);
       for (let i = 0; i < D.lives; i++) TLC.drawHeart(ctx, 4 + i * 9, 15, i < this.lives);
       if (this.player.shield > 0) {
         ctx.fillStyle = C.outline; ctx.fillRect(4 + D.lives * 9 + 2, 17, 32, 4);
-        ctx.fillStyle = C.cyan; ctx.fillRect(4 + D.lives * 9 + 3, 18, Math.round(30 * this.player.shield / 5), 2);
+        ctx.fillStyle = C.lime; ctx.fillRect(4 + D.lives * 9 + 3, 18, Math.round(30 * this.player.shield / 5), 2);
       }
       const score = String(Math.floor(this.score)).padStart(5, '0');
-      TLC.Text.put('hud-score', 'SCORE ' + score, { x: 316, y: 13.5, w: 100, align: 'right', color: C.yellow2, cls: 'mono' });
-      TLC.Text.put('hud-dist', Math.floor(this.dist / PX_PER_METER) + ' m', { x: 160, y: 13.5, w: 80, align: 'center', color: C.cyan, cls: 'mono' });
+      TLC.Text.put('hud-score', 'SCORE ' + score, { x: 316, y: 14, w: 100, align: 'right', size: 's', color: C.lime, cls: 'mono' });
+      TLC.Text.put('hud-dist', Math.floor(this.dist / PX_PER_METER) + ' m', { x: 160, y: 14, w: 80, align: 'center', size: 's', color: C.paper, cls: 'mono' });
 
       if (this.banner && this.phase === 'play') TLC.UI.banner(ctx, this.banner.text, 30, this.banner.color, this.banner.t);
       if (this.quip) {
         const q = this.quip;
         const y = this.banner ? 46 : 31;
-        TLC.UI.textPanel(ctx, '“' + q.text + '”', 160, y, 270, { key: 'quip', border: C.magenta, chars: q.t * 75, size: 'm' });
+        TLC.UI.textPanel(ctx, '“' + q.text + '”', 160, y, 250, { key: 'quip', border: C.red, chars: q.t * 75, size: 'm', rot: -1 });
       }
       void t;
     }
