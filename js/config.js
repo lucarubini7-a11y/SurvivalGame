@@ -50,7 +50,7 @@ window.GAME_CONFIG = {
     tagline: "SURVIVE. OR DIE.",
     workday: "YOUR WORKDAY STARTS NOW.",
     intro: "Zombies have invaded the office. Your mission: get out of the building alive. The meetings, sadly, are still on.",
-    startButton: "INSERT COIN · START",
+    startButton: "SURVIVE",
     startHint: "PRESS SPACE OR TAP TO START",
     titleStamp: "CRITICALLY UNPREPARED",
     titleSticker: "100% DOOMED",
