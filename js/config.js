@@ -51,6 +51,7 @@ window.GAME_CONFIG = {
     subtitle: "ZOMBIE APOCALYPSE SURVIVAL TEST",
     intro: "The world is in chaos. Zombies have invaded the office. Your mission is simple: survive.",
     startButton: "START SURVIVAL TEST",
+    startHint: "Click, tap or press Space to start",
     titleStamp: "CRITICALLY UNPREPARED",
     titleSticker: "100% doomed",
 

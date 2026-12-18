@@ -9,7 +9,7 @@
       const T = TLC.config.text;
       this.t = 0;
       this.chaseX = -20;
-      this.buttons = [TLC.UI.button(T.startButton, 132, () => TLC.go('profile'), { x: 24 })];
+      this.buttons = [TLC.UI.button(T.startButton, 114, () => TLC.go('profile'), { x: 20, big: true })];
       TLC.Audio.music('calm');
     },
 
@@ -38,10 +38,12 @@
       X.put('ti-file', 'CASE FILE #0013 // ' + T.subtitle, { x: 10, y: 16, size: 'xs', cls: 'mono caps fit blk on-lime', rot: -1 });
       X.put('ti-1', T.title1, { x: 16, y: 29, size: 'xl', cls: 'head fit blk on-paper shadow', rot: -3 });
       X.put('ti-2', T.title2, { x: 12 + jit, y: 50, size: 'mega', cls: 'head fit blk on-red shadow', rot: 1.5 });
-      X.put('ti-stamp', T.titleStamp, { x: 92, y: 98, size: 'm', cls: 'stamp', color: C.lime, rot: -6 });
+      X.put('ti-stamp', T.titleStamp, { x: 200, y: 86, size: 'm', cls: 'stamp', color: C.lime, rot: -6 });
       TLC.UI.textPanel(ctx, T.intro, 252, 32, 124, { key: 'intro', size: 's', rot: 2, border: C.red });
-      X.deco('ti-arrow', M.arrowDownLeft(C.lime), { x: 184, y: 104, w: 52, rot: 10 });
-      X.put('ti-sticker', T.titleSticker, { x: 262, y: 124, w: 46, size: 's', cls: 'sticker', rot: 12 });
+      const b = this.buttons[0];
+      X.deco('ti-arrow', M.arrowDownLeft(C.lime), { x: b.x + b.w + 6, y: 100, w: 44, rot: 14 });
+      X.put('ti-hint', T.startHint, { x: b.x + 2, y: b.y + b.h + 6, size: 'xs', cls: 'mono caps fit blk on-ink' });
+      X.put('ti-sticker', T.titleSticker, { x: 262, y: 124, w: 46, size: 'xs', cls: 'sticker', rot: 12 });
 
       TLC.UI.drawButton(ctx, this.buttons[0], t, true, TLC.UI.hit(this.buttons[0], TLC.Input.pointer));
     }
