@@ -45,7 +45,7 @@
         img.data[i] = v; img.data[i + 1] = v * 0.97; img.data[i + 2] = v * 0.9; img.data[i + 3] = 255;
       }
       noiseG.putImageData(img, 0, 0);
-      ctx.drawImage(noiseC, 0, 0, 320, 180);
+      ctx.imageSmoothingEnabled = false; ctx.drawImage(noiseC, 0, 0, 320, 180); ctx.imageSmoothingEnabled = true;
       // rolling bar
       const ry = Math.floor((t * 90) % 220) - 20;
       ctx.fillStyle = 'rgba(255,255,255,0.08)'; ctx.fillRect(0, ry, 320, 14);

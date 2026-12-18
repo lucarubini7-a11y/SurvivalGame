@@ -15,19 +15,19 @@
       const w1 = TLC.UI.buttonWidth(T.playAgain), w2 = TLC.UI.buttonWidth(T.startOver);
       const x1 = Math.round(160 - (w1 + 14 + w2) / 2);
       this.btns = [
-        TLC.UI.button(T.playAgain, 158, () => TLC.go('run'), { x: x1 }),
-        TLC.UI.button(T.startOver, 158, () => TLC.go('title'), { x: x1 + w1 + 14, style: 'secondary' })
+        TLC.UI.button(T.playAgain, 152, () => { TLC.newRun(); TLC.go('levelintro', { level: 0 }); }, { x: x1 }),
+        TLC.UI.button(T.startOver, 152, () => TLC.go('title'), { x: x1 + w1 + 14, style: 'secondary' })
       ];
     },
 
-    onAction() { if (this.t < 2.2) this.t = 2.2; },
+    onAction() { if (this.t < 5) this.t = 5; },
 
     update(dt) {
       this.t += dt;
       TLC.FX.update(dt);
       if (this.musicAt && this.t > this.musicAt) { this.musicAt = 0; TLC.Audio.music('calm'); }
       if (Math.random() < dt * 1.2) TLC.FX.confetti(30 + Math.random() * 260, -4, 12);
-      if (this.t > 2.2 && !this.buttons.length) this.buttons = this.btns;
+      if (this.t > 5 && !this.buttons.length) this.buttons = this.btns;
     },
 
     render(ctx) {
@@ -62,28 +62,32 @@
       // titles
       const X = TLC.Text;
       const pop = Math.min(1, t / 0.4);
-      X.put('end-title', T.missionTitle, { x: 160, y: Math.round(-30 + 36 * pop), size: 'xxl', align: 'center', cls: 'head fit blk on-ink shadow-red', rot: -2 });
-      if (t > 0.6) X.put('end-alone', T.missionSubtitle, { x: 160, y: 36, size: 'xl', align: 'center', cls: 'head fit blk on-red shadow', rot: 1.5, chars: (t - 0.6) * 24 });
-      if (t > 1.3) {
-        TLC.UI.textPanel(ctx, '“' + T.finalMessage + '”', 160, 62, 250, { key: 'final', border: C.ink, chars: (t - 1.3) * 45, size: 'm', rot: -1 });
-        if (t > 3) {
-          X.put('end-sig', T.signature, { x: 282, y: 104, size: 'm', align: 'right', cls: 'head fit blk on-lime', rot: -3 });
-          const names = TLC.config.rescueTeam.map(m => m.name).filter(Boolean);
-          if (names.length) X.put('end-names', 'Delivered by ' + names.join(', '), { x: 160, y: 120, size: 's', align: 'center', cls: 'mono fit blk on-ink' });
-        }
+      X.put('end-title', T.missionTitle, { x: 160, y: -30 + 34 * pop, size: 'xl', align: 'center', cls: 'head fit blk on-ink shadow-red', rot: -2 });
+      const L = T.finalLines || [];
+      const styles = [['l', 'on-paper shadow', -1], ['l', 'on-red shadow', 1], ['xl', 'on-lime shadow-red', -2]];
+      L.forEach((line, i) => {
+        const at = 0.8 + i * 1.3;
+        if (t < at) return;
+        const [size, cls, rot] = styles[i % 3];
+        X.put('end-l' + i, line, { x: 160, y: 34 + i * 22, w: 300, size, align: 'center', cls: 'head blk fit ' + cls, rot, chars: (t - at) * 40 });
+      });
+      if (t > 0.8 + L.length * 1.3) {
+        X.put('end-sig', T.signature, { x: 286, y: 104, size: 'm', align: 'right', cls: 'head fit blk on-ink', rot: -3 });
+        const S = TLC.runStats || {};
+        const m = Math.floor((S.time || 0) / 60), sec = String(Math.floor((S.time || 0) % 60)).padStart(2, '0');
+        X.put('end-stats', `TIME ${m}:${sec} · COFFEES ${S.coffees || 0} · ZOMBIES BONKED ${S.stomps || 0}`, { x: 160, y: 120, size: 'xs', align: 'center', cls: 'mono fit blk on-paper' });
+        const names = TLC.config.rescueTeam.map(m => m.name).filter(Boolean);
+        if (names.length) X.put('end-names', 'Rescue team: ' + names.join(', '), { x: 160, y: 130, size: 'xs', align: 'center', cls: 'mono fit blk on-ink' });
       }
 
       // the crew, celebrating on both sides of the buttons
       const team = TLC.config.rescueTeam.slice(0, 4);
-      const crew = [[team[0], 6], [null, 27], [team[1], 48], [team[2], 252], [team[3], 273]];
+      const crew = [[team[0], 14], [null, 36], [team[1], 58], [team[2], 262], [team[3], 284]];
       crew.forEach(([m, x], i) => {
         if (i !== 1 && !m) return;
         const look = m ? m.look : TLC.playerLook();
-        const hop = -Math.round(Math.abs(Math.sin(t * 6 + i * 0.9)) * 4);
-        
-        TLC.drawPerson(ctx, x, 150 + hop, Object.assign({}, look, {
-          t: t + i, facing: x < 160 ? 1 : -1, legs: 'stand', arms: 'up', eyes: 'happy', mouth: 'smile'
-        }));
+        TLC.drawShadow(ctx, x, 174);
+        TLC.drawHuman(ctx, x, 174, Object.assign({}, look, { t: t + i * 0.4, facing: x < 160 ? 1 : -1, pose: 'celebrate', mood: 'happy' }));
       });
 
       TLC.FX.render(ctx);

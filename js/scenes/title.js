@@ -22,16 +22,15 @@
     render(ctx) {
       const T = TLC.config.text;
       const t = this.t;
-      TLC.drawOffice(ctx, t * 12, t, { alarmStrength: 0.12 });
-
+      const cam = t * 14;
+      TLC.Rooms.drawBack(ctx, 'openspace', cam, t);
       // the chase on the floor: colleague in panic, zombies behind
-      const cx = Math.round(this.chaseX);
-      TLC.drawPerson(ctx, cx, 128, Object.assign({}, TLC.playerLook(), { t, legs: 'run', arms: 'flail', eyes: 'panic', mouth: 'panic', sweat: true }));
-      TLC.drawZombie(ctx, cx - 34, 128, t, 1, { facing: 1 });
-      TLC.drawZombie(ctx, cx - 56, 128, t + 0.4, 4, { facing: 1 });
-      TLC.drawZombie(ctx, cx - 75, 128, t + 0.2, 3, { facing: 1 });
-
-      TLC.UI.darken(ctx, 0.42);
+      const cx = this.chaseX;
+      TLC.drawShadow(ctx, cx, 150);
+      TLC.drawHuman(ctx, cx, 150, Object.assign({}, TLC.playerLook(), { pose: 'panicrun', t, mood: 'panic', facing: 1 }));
+      [[34, 0, 1], [56, 0.4, 4], [76, 0.2, 3]].forEach(([dx, dt, v]) => { TLC.drawShadow(ctx, cx - dx, 150); TLC.drawZombie(ctx, cx - dx, 150, { t: t + dt, variant: v, pose: 'chase', facing: 1 }); });
+      TLC.Rooms.drawLight(ctx, 'openspace', cam, t);
+      TLC.UI.darken(ctx, 0.38);
 
       const X = TLC.Text, M = TLC.Marks;
       const jit = Math.floor(t * 10) % 31 === 0 ? 1 : 0;

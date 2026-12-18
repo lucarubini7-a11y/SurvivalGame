@@ -32,7 +32,7 @@
         }
       });
       if (this.t >= this.done && !this.buttons.length) {
-        this.buttons = [TLC.UI.button(TLC.config.text.readyButton, 152, () => TLC.go('run'))];
+        this.buttons = [TLC.UI.button(TLC.config.text.readyButton, 152, () => { TLC.newRun(); TLC.go('levelintro', { level: 0 }); })];
         TLC.Audio.sfx.alarm();
       }
     },
@@ -57,7 +57,7 @@
       ctx.fillStyle = C.ink; ctx.fillRect(15, 26, 68, 68);
       ctx.fillStyle = C.red; ctx.fillRect(13, 24, 68, 68);
       ctx.fillStyle = C.ink; ctx.fillRect(14, 25, 66, 66);
-      ctx.drawImage(TLC.Avatar.getPortrait(), 15, 26, 64, 64);
+      TLC.Avatar.drawPortrait(ctx, 15, 26, 64, 'panic');
       ctx.fillStyle = 'rgba(198,255,26,0.8)'; ctx.save(); ctx.translate(47, 24); ctx.rotate(-0.08); ctx.fillRect(-14, -3, 28, 6); ctx.restore();
       X.put('p-eotm', T.profileEotm, { x: 47, y: 97, w: 76, align: 'center', size: 's', cls: 'body bold' });
       if (t > 0.4) X.put('p-no', T.profileEotmAnswer, { x: 47, y: 118, size: 'xl', cls: 'stamp', align: 'center', rot: -10 });

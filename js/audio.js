@@ -1,4 +1,5 @@
-/* 8-bit sound effects and music, synthesised live with the Web Audio API. */
+/* Sound effects and music, all original, synthesised live with the Web Audio API
+   (no audio files, no copyrighted app sounds). */
 (function () {
   const TLC = (window.TLC = window.TLC || {});
   let ac = null, master = null, musicBus = null, noiseBuf = null;
@@ -78,6 +79,27 @@
     beep() { tone(1760, 0.08, { vol: 0.07, type: 'sine' }); },
     honk() { tone(370, 0.22, { vol: 0.12, type: 'square' }); tone(466, 0.22, { vol: 0.08, type: 'square' }); },
     pop() { tone(600 + Math.random() * 200, 0.06, { vol: 0.08, slide: 1200 }); },
+    // office life
+    whoosh() { noise(0.45, { vol: 0.14, freq: 1200, filter: 'bandpass' }); tone(180, 0.4, { vol: 0.06, type: 'sine', slide: 90 }); },
+    buzz() { for (let i = 0; i < 2; i++) tone(70, 0.22, { vol: 0.12, type: 'sawtooth', delay: i * 0.3 }); },
+    ding() { tone(1318, 0.35, { vol: 0.09, type: 'sine' }); tone(1760, 0.5, { vol: 0.07, type: 'sine', delay: 0.12 }); },
+    mail() { noise(0.25, { vol: 0.12, freq: 3000, filter: 'bandpass' }); tone(880, 0.12, { vol: 0.06, type: 'sine', slide: 1400, delay: 0.05 }); },
+    printer() { for (let i = 0; i < 6; i++) noise(0.07, { vol: 0.12, freq: 900 + (i % 2) * 600, filter: 'bandpass', delay: i * 0.09 }); tone(110, 0.5, { vol: 0.08, type: 'sawtooth' }); },
+    paper() { noise(0.12, { vol: 0.08, freq: 5000, filter: 'highpass' }); },
+    clunk() { tone(140, 0.12, { vol: 0.16, type: 'triangle', slide: 70 }); noise(0.08, { vol: 0.14, freq: 600 }); },
+    gurgle() { for (let i = 0; i < 8; i++) tone(200 + Math.random() * 160, 0.08, { vol: 0.07, type: 'sine', delay: i * 0.08 }); tone(1046, 0.2, { vol: 0.07, type: 'sine', delay: 0.7 }); },
+    battery() { [988, 784, 587].forEach((f, i) => tone(f, 0.16, { vol: 0.08, type: 'sine', delay: i * 0.18 })); },
+    knock() { [0, 0.16, 0.45].forEach(d => { tone(160, 0.06, { vol: 0.18, type: 'triangle', delay: d }); noise(0.04, { vol: 0.1, freq: 800, delay: d }); }); },
+    groan() { tone(110 + Math.random() * 30, 0.6, { vol: 0.07, type: 'sawtooth', slide: 80 }); },
+    stomp() { tone(260, 0.1, { vol: 0.14, type: 'square', slide: 120 }); noise(0.08, { vol: 0.1, freq: 900 }); },
+    trip() { noise(0.15, { vol: 0.12, freq: 700 }); tone(300, 0.15, { vol: 0.08, slide: 160, type: 'triangle' }); },
+    pickup(kind) {
+      const base = kind === 'badge' || kind === 'supplies' ? 1046 : kind === 'snack' ? 880 : 784;
+      tone(base, 0.07, { vol: 0.1, type: 'triangle' }); tone(base * 1.5, 0.14, { vol: 0.1, type: 'triangle', delay: 0.06 });
+      if (kind === 'badge' || kind === 'supplies' || kind === 'charger') tone(base * 2, 0.16, { vol: 0.08, type: 'triangle', delay: 0.12 });
+    },
+    door() { noise(0.4, { vol: 0.1, freq: 400 }); tone(220, 0.3, { vol: 0.06, type: 'triangle', slide: 330 }); },
+    denied() { tone(220, 0.12, { vol: 0.1, type: 'square' }); tone(196, 0.2, { vol: 0.1, type: 'square', delay: 0.13 }); },
     fanfare() {
       const notes = [[72, 0, 0.14], [72, 0.15, 0.14], [72, 0.3, 0.14], [77, 0.45, 0.5], [79, 0.98, 0.14], [81, 1.13, 0.14], [79, 1.28, 0.14], [84, 1.43, 0.9]];
       notes.forEach(([n, d, len]) => { tone(mtof(n), len, { vol: 0.11, delay: d }); tone(mtof(n - 12), len, { vol: 0.07, delay: d, type: 'triangle' }); });
@@ -90,6 +112,18 @@
       bpm: 150,
       bass: [45, 0, 45, 57, 45, 0, 43, 55, 41, 0, 41, 53, 40, 0, 44, 52],
       lead: [69, 0, 72, 0, 76, 0, 74, 72, 65, 0, 69, 0, 71, 0, 68, 0],
+      leadEvery: 2
+    },
+    office: {
+      bpm: 118,
+      bass: [38, 0, 38, 0, 41, 0, 38, 0, 36, 0, 36, 0, 33, 0, 36, 0],
+      lead: [0, 0, 62, 0, 0, 0, 65, 0, 0, 0, 64, 0, 0, 0, 60, 0],
+      leadEvery: 2, soft: true
+    },
+    escape: {
+      bpm: 156,
+      bass: [38, 38, 50, 38, 41, 41, 53, 41, 36, 36, 48, 36, 33, 33, 45, 40],
+      lead: [74, 0, 72, 0, 70, 0, 69, 0, 65, 0, 67, 0, 69, 0, 0, 0],
       leadEvery: 2
     },
     calm: {
@@ -107,7 +141,11 @@
       const i = step % song.bass.length;
       const b = song.bass[i];
       if (b) tone(mtof(b), spb * 0.9, { type: 'triangle', vol: 0.3, dest: musicBus, at: nextAt });
-      if (song === SONGS.run) {
+      if (song.soft) {
+        if (i % 4 === 2) noise(0.03, { vol: 0.05, freq: 8000, filter: 'highpass', dest: musicBus, at: nextAt });
+        const l = song.lead[i];
+        if (l && bar % song.leadEvery === 1) tone(mtof(l), spb * 1.6, { type: 'sine', vol: 0.07, dest: musicBus, at: nextAt });
+      } else if (song !== SONGS.calm) {
         if (i % 2 === 0) noise(0.04, { vol: 0.08, freq: 7000, filter: 'highpass', dest: musicBus, at: nextAt });
         if (i % 8 === 4) noise(0.1, { vol: 0.12, freq: 1800, dest: musicBus, at: nextAt });
         const l = song.lead[i];
@@ -128,8 +166,19 @@
   }
   function stopMusic() { if (timer) clearInterval(timer); timer = null; }
 
+  /* -------- ringtone (an original 3-note pattern), loops until stopped -------- */
+  let ringTimer = null;
+  function ring(on) {
+    if (!on) { if (ringTimer) clearInterval(ringTimer); ringTimer = null; return; }
+    if (ringTimer || !ac || muted) return;
+    const once = () => { [[76, 0], [83, 0.13], [79, 0.26], [76, 0.52], [83, 0.65], [79, 0.78]].forEach(([n, d]) => tone(mtof(n), 0.11, { vol: 0.08, type: 'sine', delay: d })); };
+    once();
+    ringTimer = setInterval(once, 1500);
+  }
+
   TLC.Audio = {
     unlock,
+    ring,
     sfx,
     music,
     stopMusic,
