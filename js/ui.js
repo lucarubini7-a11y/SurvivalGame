@@ -6,15 +6,15 @@
   TLC.UI = {
     /** Creates a centred button definition (hit area in game pixels). */
     button(label, y, action, o = {}) {
-      const w = Math.max(o.minW || 0, o.big ? Math.round(String(label).length * 7.6 + 44) : TLC.UI.buttonWidth(label));
+      const w = Math.max(o.minW || 0, o.big ? Math.round(String(label).length * 9.6 + 34) : TLC.UI.buttonWidth(label));
       const x = o.x !== undefined ? o.x : Math.round(TLC.W / 2 - w / 2);
-      return { x, y, w, h: o.big ? 24 : 17, label, action, style: o.style || 'primary', big: !!o.big };
+      return { x, y, w, h: o.big ? 24 : 17, label, action, style: o.style || 'primary', big: !!o.big, cls: o.cls };
     },
-    buttonWidth(label) { return Math.round(String(label).length * 5.4 + 24); },
+    buttonWidth(label) { return Math.round(String(label).length * 6.6 + 14); },  // Press Start 2P: square glyphs
 
     drawButton(ctx, b, t, focused, hovered) {
       const pressed = b.pressedAt && t - b.pressedAt < 0.15;
-      const cls = 'btn' + (b.big ? ' big' : '') + (b.style === 'secondary' ? ' secondary' : '') + (focused ? ' focus' : '') + (hovered ? ' hover' : '') + (pressed ? ' pressed' : '');
+      const cls = 'btn' + (b.big ? ' big' : '') + (b.style === 'secondary' ? ' secondary' : '') + (focused ? ' focus' : '') + (hovered ? ' hover' : '') + (pressed ? ' pressed' : '') + (b.cls ? ' ' + b.cls : '');
       TLC.Text.put('btn:' + b.label, b.label, { x: b.x, y: b.y, w: b.w, align: 'left', cls, rot: b.rot || -1 });
     },
 

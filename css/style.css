@@ -12,6 +12,7 @@
 @font-face { font-family: 'Anton'; src: url('../assets/fonts/anton.woff2') format('woff2'); font-weight: 400; font-display: swap; }
 @font-face { font-family: 'Space Grotesk'; src: url('../assets/fonts/space-grotesk.woff2') format('woff2'); font-weight: 300 700; font-display: swap; }
 @font-face { font-family: 'IBM Plex Mono'; src: url('../assets/fonts/plex-mono-500.woff2') format('woff2'); font-weight: 500; font-display: swap; }
+@font-face { font-family: 'Press Start 2P'; src: url('../assets/fonts/press-start-2p.woff2') format('woff2'); font-weight: 400; font-display: block; }
 @font-face { font-family: 'IBM Plex Mono'; src: url('../assets/fonts/plex-mono-700.woff2') format('woff2'); font-weight: 700; font-display: swap; }
 
 :root {
@@ -78,7 +79,8 @@ body.vhs .crt {
     radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.5) 100%),
     repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.2) 0 1px, transparent 1px 3px);
 }
-#ui .glitch { color: var(--paper); text-shadow: -0.035em 0 rgba(229, 43, 43, 0.85), 0.035em 0 rgba(90, 160, 255, 0.75); letter-spacing: 0.01em; }
+#ui .pixel { font-family: 'Press Start 2P', monospace; font-weight: 400; letter-spacing: 0; line-height: 1.15; }
+#ui .glitch { color: var(--paper); text-shadow: -0.06em 0 rgba(229, 43, 43, 0.85), 0.06em 0 rgba(90, 160, 255, 0.75); letter-spacing: 0.01em; }
 #ui .osd { color: var(--paper); text-shadow: -0.1em 0 rgba(229, 43, 43, 0.7), 0.1em 0 rgba(90, 160, 255, 0.6); letter-spacing: 0.08em; }
 
 #rotate-hint {
@@ -132,14 +134,14 @@ body.vhs .crt {
 #ui .ghost { visibility: hidden; }
 
 /* sizes (game pixels) */
-#ui .t-xxs  { font-size: calc(4.6 * var(--u)); }
-#ui .t-xs   { font-size: calc(6.5 * var(--u)); }
-#ui .t-s    { font-size: calc(7.5 * var(--u)); }
-#ui .t-m    { font-size: calc(9.5 * var(--u)); }
-#ui .t-l    { font-size: calc(12 * var(--u)); }
-#ui .t-xl   { font-size: calc(18 * var(--u)); }
-#ui .t-xxl  { font-size: calc(27 * var(--u)); }
-#ui .t-mega { font-size: calc(40 * var(--u)); }
+#ui .t-xxs  { --fs: 4.6; font-size: calc(var(--fs) * var(--u)); }
+#ui .t-xs   { --fs: 6.5; font-size: calc(var(--fs) * var(--u)); }
+#ui .t-s    { --fs: 7.5; font-size: calc(var(--fs) * var(--u)); }
+#ui .t-m    { --fs: 9.5; font-size: calc(var(--fs) * var(--u)); }
+#ui .t-l    { --fs: 12; font-size: calc(var(--fs) * var(--u)); }
+#ui .t-xl   { --fs: 18; font-size: calc(var(--fs) * var(--u)); }
+#ui .t-xxl  { --fs: 27; font-size: calc(var(--fs) * var(--u)); }
+#ui .t-mega { --fs: 40; font-size: calc(var(--fs) * var(--u)); }
 
 /* --- families --- */
 #ui .head { font-family: var(--head); font-weight: 400; text-transform: uppercase; line-height: 0.95; letter-spacing: 0.01em; }
@@ -276,3 +278,19 @@ body.vhs .crt {
 
 /* portrait (phones held upright): blocks wrap inside the 180-unit-wide screen */
 body.portrait #ui .fit { max-width: calc(172 * var(--u)); }
+
+/* =====================================================================
+   Pixel type (Press Start 2P): headlines, event titles, HUD numbers,
+   buttons and the VCR display. Long sentences keep the readable fonts.
+   Press Start glyphs are about twice as wide as Anton's, so sizes are scaled.
+   ===================================================================== */
+#ui .head, #ui .ev-title, #ui .stamp, #ui .pixel, #ui .hud-num, #ui .osd, #ui .btn {
+  font-family: 'Press Start 2P', monospace; font-weight: 400; letter-spacing: 0; line-height: 1.2;
+  font-size: calc(var(--fs, 12) * var(--pk, 0.5) * var(--u));
+}
+#ui .pixel { --pk: 1; }
+#ui .hud-num { --pk: 0.72; }
+#ui .osd { --pk: 0.8; }
+#ui .ev-title { --pk: 0.62; }
+#ui .btn { --fs: 13; --pk: 0.5; }
+#ui .btn.big { --fs: 19; font-size: calc(var(--fs) * var(--pk) * var(--u)); }

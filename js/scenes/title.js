@@ -8,7 +8,7 @@
     enter() {
       const T = TLC.config.text;
       this.t = 0;
-      this.buttons = [TLC.UI.button(T.startButton, 114, () => TLC.go('profile'), { x: 20, big: true })];
+      this.buttons = [TLC.UI.button(T.startButton, 114, () => TLC.go('profile'), { x: 20, big: true, minW: 104 })];
       this.onLayout();
       TLC.Audio.music('calm');
     },
@@ -33,15 +33,15 @@
         ctx.fillStyle = g; ctx.fillRect(0, 96, 180, 44);
         g = ctx.createLinearGradient(0, 250, 0, 320); g.addColorStop(0, 'rgba(17,17,17,0)'); g.addColorStop(1, 'rgba(17,17,17,1)');
         ctx.fillStyle = g; ctx.fillRect(0, 250, 180, 70);
-        X.put('ti-1', T.title1, { x: 90, y: 30, size: 'xl', align: 'center', cls: 'head fit glitch' });
-        X.put('ti-2', T.title2, { x: 90, y: 50, size: 'xxl', align: 'center', cls: 'head fit glitch' });
+        X.put('ti-1', T.title1, { x: 90, y: 34, size: 'l', align: 'center', cls: 'pixel fit glitch' });
+        X.put('ti-2', T.title2, { x: 90, y: 52, size: 'xl', align: 'center', cls: 'pixel fit glitch' });
       } else {
         this.drawChase(ctx, t, 1.55, -10, 176);
         // darken the right side where the title sits
         const g = ctx.createLinearGradient(110, 0, 320, 0); g.addColorStop(0, 'rgba(17,17,17,0)'); g.addColorStop(1, 'rgba(17,17,17,0.85)');
         ctx.fillStyle = g; ctx.fillRect(0, 0, 320, 180);
-        X.put('ti-1', T.title1, { x: 300, y: 22, size: 'xl', align: 'right', cls: 'head fit glitch' });
-        X.put('ti-2', T.title2, { x: 300, y: 44, size: 'mega', align: 'right', cls: 'head fit glitch' });
+        X.put('ti-1', T.title1, { x: 300, y: 34, size: 'l', align: 'right', cls: 'pixel fit glitch' });
+        X.put('ti-2', T.title2, { x: 300, y: 52, size: 'xl', align: 'right', cls: 'pixel fit glitch' });
       }
       const hi = TLC.HiScore.get();
       if (hi) X.put('ti-hi', 'HI-SCORE ' + TLC.pad(hi), { x: PT ? 90 : 300, y: PT ? 300 : 147, size: 'xs', align: PT ? 'center' : 'right', cls: 'hud-num fit' });
