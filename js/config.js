@@ -25,7 +25,7 @@ window.GAME_CONFIG = {
     look: {
       skin: "#f2b58a",
       hair: "#5a3a22", hairStyle: "spiky",
-      shirt: "#f4f2ec", tie: "#ff2a1f", pants: "#2b2f3a", shoes: "#141414",
+      shirt: "#f4f2ec", tie: "#e52b2b", pants: "#2b2f3a", shoes: "#141414",
       glasses: false
     },
 
@@ -47,11 +47,13 @@ window.GAME_CONFIG = {
     title1: "THE LAST",
     title2: "COLLEAGUE",
     subtitle: "ZOMBIE APOCALYPSE SURVIVAL TEST",
+    tagline: "SURVIVE. OR DIE.",
+    workday: "YOUR WORKDAY STARTS NOW.",
     intro: "Zombies have invaded the office. Your mission: get out of the building alive. The meetings, sadly, are still on.",
-    startButton: "START SURVIVAL TEST",
-    startHint: "Click, tap or press Space to start",
+    startButton: "INSERT COIN · START",
+    startHint: "PRESS SPACE OR TAP TO START",
     titleStamp: "CRITICALLY UNPREPARED",
-    titleSticker: "100% doomed",
+    titleSticker: "100% DOOMED",
 
     profileHeader: "SUBJECT PROFILE",
     profileEotm: "Employee of the month?",
@@ -66,8 +68,8 @@ window.GAME_CONFIG = {
     checkpoint: "CHECKPOINT SAVED",
     locked: "LOCKED",
 
-    gameOverTitle: "YOU GOT EATEN",
-    gameOverSub: "(this time)",
+    gameOverTitle: "GAME OVER.",
+    gameOverSub: "YOUR DAY COULD HAVE BEEN WORSE.",
     survivalChances: "SURVIVAL CHANCES:",
     gameOverQuotes: [
       "You didn't make it. But honestly, we saw it coming.",
@@ -112,46 +114,46 @@ window.GAME_CONFIG = {
   // Texts of the interruptions. "choices" are the buttons (keys 1 / 2).
   events: {
     call: {
-      app: "TEAM CHAT", title: "Your Manager is calling…", body: "\"Quick call? Just 2 minutes.\"",
+      app: "CALL", title: "INCOMING CALL. BAD TIMING.", body: "MANAGER: \"Quick call? Just 2 minutes.\"",
       choices: ["ACCEPT", "IGNORE"],
       acceptQuip: "You're on mute. You've been on mute the whole time.",
       acceptReward: "Great sync! +energy",
       ignoreQuip: "The ringtone is attracting them!"
     },
     meeting0900: {
-      app: "CALENDAR", title: "Mandatory meeting · 09:00", body: "Attendance is not optional. Neither is survival.",
+      app: "CALENDAR", title: "9:00 AM. NO ESCAPE.", body: "MANDATORY MEETING. ATTENDANCE NOT OPTIONAL.",
       choices: ["JOIN", "DECLINE"],
       joinQuip: "Free donuts! The meeting was worth it (for once).",
       declineQuip: "Your manager noticed. And followed you."
     },
     feedback: {
-      app: "MAIL", title: "URGENT: feedback by EOD?", body: "\"Can you review my 48-slide deck? Thx!\"",
+      app: "MAIL", title: "FEEDBACK BY EOD?", body: "\"Can you review my 48-slide deck? Thx!\"",
       choices: ["REPLY ALL", "MARK AS READ"],
       replyQuip: "You replied all. Your energy drains with shame.",
       readQuip: "They know you read it. They're coming."
     },
     printer: {
-      app: "PRINTER", title: "Printer malfunction", body: "PC LOAD LETTER. What does that even mean?!",
+      app: "SYSTEM", title: "PAPER JAM. WORLD ENDING.", body: "PRINTER ERROR 404: PAPER NOT FOUND",
       quip: "Watch out: it's printing… everything."
     },
     coffee: {
-      app: "KITCHEN", title: "Coffee machine broken", body: "Out of order. Your energy drains faster.",
+      app: "ALERT", title: "NO COFFEE. NO SURVIVAL.", body: "COFFEE MACHINE ERROR. ENERGY DRAINS FASTER",
       hint: "Hit it! [E]",
       fixedQuip: "It works if you hit it. Like everything here."
     },
     battery: {
-      app: "SYSTEM", title: "Laptop battery at 1%", body: "Screen dimming… grab a charger!",
+      app: "SYSTEM", title: "BATTERY CRITICAL.", body: "1% LEFT. SCREEN DIMMING. FIND A CHARGER",
       quip: "Found a charger. Light restored. Life restored.",
       failQuip: "Battery died. Like everyone else here."
     },
     fiveMinutes: {
-      app: "", title: "\"Do you have 5 minutes?\"", body: "A colleague is blocking the corridor.",
+      app: "ALERT", title: "UNEXPECTED VISITOR!", body: "\"DO YOU HAVE 5 MINUTES?\"",
       hint: "Say NOT NOW! [E]",
       okQuip: "\"Not now!\" (You'll never have 5 minutes.)",
       failQuip: "He had more than 5 minutes of questions."
     },
     invite: {
-      app: "CALENDAR", title: "Zombie Apocalypse Recovery — Quick Sync",
+      app: "CALENDAR", title: "ONE LAST MEETING.", subtitle: "Zombie Apocalypse Recovery — Quick Sync",
       when: "Today, 18:00", where: "Parking lot · Building B", organizer: "The Team",
       body: "Agenda: 1. Rescue you. 2. Supplies. 3. Group hug (optional).",
       choices: ["ACCEPT", "TENTATIVE", "DECLINE"],
@@ -182,9 +184,32 @@ window.GAME_CONFIG = {
     elevatorOut: "OUT OF SERVICE",
     elevatorOutQuip: "The elevator is out of service. Of course it is. Take the long way.",
     sofaPrompt: "[E] SIT ON THE YELLOW SOFA",
-    sofaSit: "Ahh, the yellow sofa. Energy restored.",
+    meetingSign: "IN MEETING",
+    sofaSit: "Ahh, the yellow sofa. +30 energy. Checkpoint saved.",
     sofaBusy: "Five more minutes...",
-    liftCalled: "Elevator called. Come on, come on, come on...",
+    sofaSleeper: "Shh. He's been on this sofa since the 2019 offsite.",
+    elevatorMarquee: "ELEVATOR OUT OF SERVICE · MEETING IN PROGRESS · FLOOR 09 — NO SURVIVORS ·",
+    liftTitle: "ESCAPE? NOT SO FAST.",
+    visitor: "UNEXPECTED VISITOR!",
+    visitorBody: "ZOMBIE INCOMING. JUMP ON ITS HEAD",
+    badgeTitle: "BADGE FOUND.",
+    badgeBody: "ACCESS GRANTED. REACH THE DOOR",
+    coffeePrompt: "[E] GRAB A COFFEE",
+    coffeeOk: "COFFEE ACQUIRED!",
+    coffeeOkBody: "+ENERGY · SPEED BOOST 4s",
+    coffeeError: "COFFEE MACHINE ERROR",
+    coffeeErrorBody: "ERR_DESCALE_REQUIRED. TRY AGAIN LATER",
+    coffeeBreak: "COFFEE BREAK INTERRUPTED.",
+    coffeeBreakBody: "THE GRINDER WOKE SOMEONE UP",
+    fridgePrompt: "[E] OPEN THE FOORBAN FRIDGE",
+    fridgeEmpty: "FRIDGE EMPTY",
+    // what comes out of the Foorban fridge: common 60% · uncommon 30% · rare 10%
+    fridgeItems: [
+      { rarity: "common",   title: "SUPPLIES DETECTED.",    label: "WATER + SNACK · +ENERGY" },
+      { rarity: "uncommon", title: "LUNCH ACQUIRED!",       label: "SANDWICH · +1 LIFE" },
+      { rarity: "rare",     title: "EMERGENCY FOOD FOUND.", label: "ENERGY DRINK · FULL ENERGY + BOOST" }
+    ],
+    liftCalled: "ELEVATOR CALLED. 9… 8… 7… COME ON",
     hordeSofa: "Even zombies can't resist the yellow sofa.",
     liftOpen: "GOING DOWN. Hold the door? NO.",
     // easter eggs: shown once, when you walk past them
@@ -193,8 +218,11 @@ window.GAME_CONFIG = {
       mug: "{name}'s mug. Nobody touches {name}'s mug. Not even zombies.",
       postits: "Post-its: 'circle back', 'follow up', 'BRAINS'.",
       camoff: "A zombie in a call. Camera off. Still on mute.",
-      fridge: "Fridge note: 'Label your food.' The zombies didn't.",
-      golden: "SECRET: the legendary golden coffee. Full hearts, full energy."
+      golden: "SECRET: the legendary golden coffee. Full hearts, full energy.",
+      laptop: "A laptop at 1%. The charger is in a meeting room. Forever.",
+      badges: "Abandoned badges. Access level: running.",
+      worker: "This one is still answering emails. Respect.",
+      meeting: "Meeting in progress since 9:00. Nobody dared to leave."
     }
   },
 
@@ -202,9 +230,9 @@ window.GAME_CONFIG = {
   // Up to 4 colleagues arrive with the van. "name" is optional:
   // if you fill the names they are shown in the final credits.
   rescueTeam: [
-    { name: "", look: { skin: "#f2b58a", hair: "#e4a672", hairStyle: "long",  shirt: "#ff2a1f", pants: "#2b2f3a", shoes: "#141414" } },
-    { name: "", look: { skin: "#c58a5c", hair: "#1a1410", hairStyle: "curly", shirt: "#c6ff1a", pants: "#1d2028", shoes: "#141414" } },
-    { name: "", look: { skin: "#f2b58a", hair: "#8a867d", hairStyle: "bald",  shirt: "#f1ede4", pants: "#2b2f3a", shoes: "#141414", glasses: true } },
+    { name: "", look: { skin: "#f2b58a", hair: "#e4a672", hairStyle: "long",  shirt: "#e52b2b", pants: "#2b2f3a", shoes: "#141414" } },
+    { name: "", look: { skin: "#c58a5c", hair: "#1a1410", hairStyle: "curly", shirt: "#f5f5f2", pants: "#1d2028", shoes: "#141414" } },
+    { name: "", look: { skin: "#f2b58a", hair: "#8a867d", hairStyle: "bald",  shirt: "#f5f5f2", pants: "#2b2f3a", shoes: "#141414", glasses: true } },
     { name: "", look: { skin: "#8f563b", hair: "#3e2731", hairStyle: "bun",   shirt: "#3a3f4b", pants: "#1d2028", shoes: "#141414" } }
   ],
 

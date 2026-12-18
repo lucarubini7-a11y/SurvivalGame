@@ -64,7 +64,7 @@
       return btns;
     },
 
-    darken(ctx, a) { ctx.fillStyle = `rgba(13,13,13,${a})`; ctx.fillRect(0, 0, TLC.W, TLC.H); }
+    darken(ctx, a) { ctx.fillStyle = `rgba(17,17,17,${a})`; ctx.fillRect(0, 0, TLC.W, TLC.H); }
   };
 
   /** Text drawn inside the artwork (whiteboards, van, floating points). Real fonts, crisp at any scale. */

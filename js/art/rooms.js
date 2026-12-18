@@ -67,7 +67,7 @@
       TLC.ctext(g, txt, 0, ly, { font: font || 'head', size, color: color || fg, align: 'center' });
     });
     // tape
-    g.fillStyle = 'rgba(241,237,228,0.5)'; g.fillRect(-3, -h / 2 - 1.5, 6, 3);
+    g.fillStyle = 'rgba(245,245,242,0.5)'; g.fillRect(-3, -h / 2 - 1.5, 6, 3);
     g.restore();
   }
 
@@ -128,10 +128,10 @@
         // glass wall with frosted band
         for (let x = 0; x < w; x += 100) {
           g.fillStyle = 'rgba(170,210,230,0.08)'; g.fillRect(x + 4, 14, 92, FLOOR - 14);
-          g.fillStyle = 'rgba(241,237,228,0.12)'; g.fillRect(x + 4, 70, 92, 10);
+          g.fillStyle = 'rgba(245,245,242,0.12)'; g.fillRect(x + 4, 70, 92, 10);
           g.fillStyle = '#3b4456'; g.fillRect(x, 14, 4, FLOOR - 14);
         }
-        TLC.ctext(g, 'MEETING ROOM 3 · "BRAINSTORM"', 52, 72, { font: 'mono', size: 4, color: 'rgba(241,237,228,0.55)', align: 'center' });
+        TLC.ctext(g, 'MEETING ROOM 3 · "BRAINSTORM"', 52, 72, { font: 'mono', size: 4, color: 'rgba(245,245,242,0.55)', align: 'center' });
         // whiteboard
         A.box(g, 250, 36, 64, 40, 1, '#f4f3ee', C.line, 1);
         TLC.ctext(g, 'AGENDA', 282, 39, { font: 'head', size: 7, color: '#2b5fb0', align: 'center' });
@@ -177,7 +177,7 @@
         g.fillStyle = '#262a33';
         for (let y = 20; y < FLOOR; y += 10) for (let x = (y / 10) % 2 ? 0 : 10; x < w; x += 20) g.fillRect(x + 0.5, y + 0.5, 19, 9);
         // red stripe
-        g.fillStyle = 'rgba(255,42,31,0.35)'; g.fillRect(0, 96, w, 5);
+        g.fillStyle = 'rgba(229,43,43,0.35)'; g.fillRect(0, 96, w, 5);
       }),
       mid: () => layer(400, (g, w) => {
         // arrows to the exit painted on the wall
@@ -186,7 +186,7 @@
           A.poly(g, [[x, 60], [x + 22, 60], [x + 22, 54], [x + 34, 64], [x + 22, 74], [x + 22, 68], [x, 68]], '#1fa85b', null);
           TLC.ctext(g, 'EXIT', x + 12, 76, { font: 'head', size: 7, color: '#1fa85b', align: 'center' });
         }
-        poster(g, 250, 30, 46, 24, '#f1ede4', [['FIRE DRILL', 6], ['TODAY 10:00', 4.4, 'mono'], ['(not a drill)', 4, 'body', C.red2]], -0.05);
+        poster(g, 250, 30, 46, 24, '#f5f5f2', [['FIRE DRILL', 6], ['TODAY 10:00', 4.4, 'mono'], ['(not a drill)', 4, 'body', C.red2]], -0.05);
         // pipes
         g.fillStyle = '#3a404d'; g.fillRect(0, 18, w, 4); g.fillRect(0, 24, w, 2);
         for (let x = 20; x < w; x += 60) { g.fillStyle = '#4a5060'; g.fillRect(x, 16, 4, 12); }
@@ -324,7 +324,7 @@
         g.fillStyle = `rgba(255,30,20,${a.toFixed(3)})`; g.fillRect(0, 0, VW, 180);
       }
       // dust motes
-      g.fillStyle = 'rgba(241,237,228,0.35)';
+      g.fillStyle = 'rgba(245,245,242,0.35)';
       for (let i = 0; i < 18; i++) {
         const x = ((rnd(i) * 360 + t * (4 + rnd(i + 9) * 6) - cam * 0.9) % (VW + 20) + VW + 20) % (VW + 20) - 10;
         const y = 20 + ((rnd(i + 3) * 130 + Math.sin(t + i) * 6) % 130);

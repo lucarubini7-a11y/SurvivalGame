@@ -50,7 +50,7 @@
       const X = TLC.Text;
       // paper background with halftone and an ink header strip
       ctx.fillStyle = C.paper; ctx.fillRect(0, 0, 320, 180);
-      ctx.fillStyle = 'rgba(13,13,13,0.07)';
+      ctx.fillStyle = 'rgba(17,17,17,0.07)';
       for (let y = 16; y < 180; y += 4) for (let x = (y / 4) % 2 ? 2 : 0; x < 320; x += 4) ctx.fillRect(x, y, 1, 1);
       ctx.fillStyle = C.ink; ctx.fillRect(0, 0, 320, 14);
       ctx.fillStyle = C.red; ctx.fillRect(0, 14, 320, 2);
@@ -62,7 +62,7 @@
       ctx.fillStyle = C.red; ctx.fillRect(13, 24, 68, 68);
       ctx.fillStyle = C.ink; ctx.fillRect(14, 25, 66, 66);
       TLC.Avatar.drawPortrait(ctx, 15, 26, 64, 'panic');
-      ctx.fillStyle = 'rgba(198,255,26,0.8)'; ctx.save(); ctx.translate(47, 24); ctx.rotate(-0.08); ctx.fillRect(-14, -3, 28, 6); ctx.restore();
+      ctx.fillStyle = 'rgba(245,245,242,0.8)'; ctx.save(); ctx.translate(47, 24); ctx.rotate(-0.08); ctx.fillRect(-14, -3, 28, 6); ctx.restore();
       X.put('p-eotm', T.profileEotm, { x: 47, y: 97, w: 76, align: 'center', size: 's', cls: 'body bold' });
       if (t > 0.4) X.put('p-no', T.profileEotmAnswer, { x: 47, y: 118, size: 'xl', cls: 'stamp', align: 'center', rot: -10 });
 
@@ -91,7 +91,6 @@
           ctx.fillStyle = k < filled ? (v <= 3 ? C.red : C.lime) : C.paper; ctx.fillRect(x + 1, y + 1, 5, 7);
         }
         if (p > 0) X.put('p-n' + i, `${Math.round(p * v)}/10`, { x: 314, y: y - 1, w: 30, align: 'right', size: 's', cls: 'mono', color: v === 0 ? C.red : C.ink });
-        if (v === 0 && p >= 1) X.deco('p-circle' + i, TLC.Marks.circle(C.red), { x: 284, y: y - 5, w: 36, rot: -4 });
       });
 
       if (this.buttons.length) {
@@ -105,7 +104,7 @@
     renderPortrait(ctx) {
       const t = this.t, P = TLC.config.player, T = TLC.config.text, X = TLC.Text;
       ctx.fillStyle = C.paper; ctx.fillRect(0, 0, 180, 320);
-      ctx.fillStyle = 'rgba(13,13,13,0.07)';
+      ctx.fillStyle = 'rgba(17,17,17,0.07)';
       for (let y = 16; y < 320; y += 4) for (let x = (y / 4) % 2 ? 2 : 0; x < 180; x += 4) ctx.fillRect(x, y, 1, 1);
       ctx.fillStyle = C.ink; ctx.fillRect(0, 0, 180, 14);
       ctx.fillStyle = C.red; ctx.fillRect(0, 14, 180, 2);
@@ -115,7 +114,7 @@
       ctx.fillStyle = C.red; ctx.fillRect(10, 24, 64, 64);
       ctx.fillStyle = C.ink; ctx.fillRect(11, 25, 62, 62);
       TLC.Avatar.drawPortrait(ctx, 12, 26, 60, 'panic');
-      ctx.fillStyle = 'rgba(198,255,26,0.8)'; ctx.save(); ctx.translate(42, 24); ctx.rotate(-0.08); ctx.fillRect(-14, -3, 28, 6); ctx.restore();
+      ctx.fillStyle = 'rgba(245,245,242,0.8)'; ctx.save(); ctx.translate(42, 24); ctx.rotate(-0.08); ctx.fillRect(-14, -3, 28, 6); ctx.restore();
       X.put('p-player', 'PLAYER', { x: 84, y: 22, w: 60, size: 'xs', cls: 'mono caps' });
       X.put('p-name', P.name, { x: 83, y: 30, size: P.name.length > 7 ? 'l' : 'xl', cls: 'head fit' });
       X.put('p-rating', 'SURVIVAL RATING', { x: 84, y: 56, w: 90, size: 'xs', cls: 'mono caps' });
@@ -140,7 +139,6 @@
           ctx.fillStyle = k < filled ? (v <= 3 ? C.red : C.lime) : C.paper; ctx.fillRect(x + 1, y + 11, 8, 7);
         }
         if (p > 0) X.put('p-n' + i, `${Math.round(p * v)}/10`, { x: 170, y: y + 10, w: 30, align: 'right', size: 's', cls: 'mono', color: v === 0 ? C.red : C.ink });
-        if (v === 0 && p >= 1) X.deco('p-circle' + i, TLC.Marks.circle(C.red), { x: 140, y: y + 4, w: 36, rot: -4 });
       });
       if (this.buttons.length) TLC.UI.drawButton(ctx, this.buttons[0], t, true, TLC.UI.hit(this.buttons[0], TLC.Input.pointer));
       else if (Math.floor(t * 2) % 2) X.put('p-analyzing', T.profileAnalyzing, { x: 90, y: 294, size: 's', cls: 'mono caps fit blk on-ink', align: 'center' });

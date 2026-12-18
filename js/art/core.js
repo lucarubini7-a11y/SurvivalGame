@@ -5,8 +5,8 @@
   const TLC = (window.TLC = window.TLC || {});
 
   const C = TLC.C = {
-    // zine UI
-    ink: '#0d0d0d', paper: '#f1ede4', paper2: '#dcd6c8', lime: '#c6ff1a', red: '#ff2a1f', red2: '#c81c12',
+    // arcade UI: off-white, alert red, carbon black (lime = the 'accent' slot, now off-white)
+    ink: '#111111', paper: '#f5f5f2', paper2: '#d9d9d4', lime: '#f5f5f2', red: '#e52b2b', red2: '#a81d1d',
     // world
     line: '#16161d',                 // illustration outline
     night: '#0b0d14',
@@ -16,10 +16,10 @@
     warm: '#ffcf7a', cold: '#bfe9ff',
     wood: '#8a5a3c', wood2: '#6b4430',
     metal: '#7d8796', metal2: '#5b6472',
-    zSkin: '#9db07a', zSkin2: '#7a8f5c', zEye: '#e9ff6b',
+    zSkin: '#9db07a', zSkin2: '#7a8f5c', zEye: '#ff5a4a', danger: '#e52b2b',
     blood: '#7d1a1a',
-    // aliases still used by the zine UI helpers
-    white: '#f1ede4', text2: '#dcd6c8', yellow: '#ffd23f', cyan: '#7fe7ff', outline: '#0d0d0d'
+    // aliases kept for the UI helpers (lime = the accent slot, now off-white)
+    white: '#f5f5f2', text2: '#dcd6c8', yellow: '#ffd23f', cyan: '#7fe7ff', outline: '#111111'
   };
 
   TLC.makeCanvas = function (w, h, opts) {

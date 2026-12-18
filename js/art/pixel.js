@@ -8,16 +8,16 @@
   const TLC = window.TLC;
 
   // ~60-colour palette: neutrals, night office blues, warm woods, skins,
-  // zombie greens, the sofa yellow, brand-ish reds, sunset tones, UI lime.
+  // zombie greens, the sofa yellow, alert reds, sunset tones, the UI off-white/red/black.
   const PALETTE = [
-    '#0b0c10', '#16161d', '#22232c', '#30323d', '#444757', '#5d6173', '#7d8296', '#a3a8b8', '#c9ccd6', '#f1ede4', '#ffffff',
+    '#0b0c10', '#111111', '#16161d', '#22232c', '#30323d', '#444757', '#5d6173', '#7d8296', '#a3a8b8', '#c9ccd6', '#d9d9d4', '#f5f5f2', '#ffffff',
     '#262b38', '#2e3546', '#353d4e', '#3b4456', '#4a5060',
     '#121a2c', '#1d2742', '#2a3658', '#3b4a72', '#56689a', '#7f95c4',
     '#2b1d16', '#4b3527', '#6b4430', '#8a5a3c', '#b98a55', '#d8b37a', '#ecd3a5',
     '#f2b58a', '#d08159', '#c58a5c', '#8f563b', '#5e3a28',
-    '#243319', '#3f5a2a', '#5f7d3e', '#7a8f5c', '#9db07a', '#c6ff1a', '#e9ff6b',
+    '#243319', '#3f5a2a', '#5f7d3e', '#7a8f5c', '#9db07a',
     '#7a5a00', '#c79a12', '#f2c230', '#ffe066',
-    '#4a0d0d', '#7d1a1a', '#c81c12', '#ff2a1f', '#fe414d', '#ff8a7a',
+    '#4a0d0d', '#7d1a1a', '#a81d1d', '#e52b2b', '#ff5a4a', '#fe414d', '#ff8a7a',
     '#3a2440', '#8a3a4a', '#ff8a4a', '#ffcf7a',
     '#1f6b45', '#1fa85b', '#2b5fb0', '#7fe7ff'
   ].map(h => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)]);

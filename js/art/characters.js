@@ -74,7 +74,7 @@
       A.circle(g, eyeR[0] + 0.5, eyeR[1] + 0.6, 0.55, '#1d2410');
       const open = 1.6 + Math.abs(sin(t * 3)) * 1.2;
       A.box(g, 0.6, 2.6, 4.2, open, 0.8, '#3a1414', C.line, 0.6);
-      g.fillStyle = '#f1ede4'; g.fillRect(1.3, 2.7, 0.9, 0.8); g.fillRect(3.2, 2.7, 0.9, 0.8);
+      g.fillStyle = '#f5f5f2'; g.fillRect(1.3, 2.7, 0.9, 0.8); g.fillRect(3.2, 2.7, 0.9, 0.8);
       return;
     }
     if (mood === 'dead') {
@@ -150,7 +150,7 @@
     }
     if (o.lanyard) {
       g.strokeStyle = o.lanyard; g.lineWidth = 0.8; g.beginPath(); g.moveTo(-2.4, -TORSO - 0.8); g.lineTo(0, -6); g.lineTo(2.6, -TORSO - 0.8); g.stroke();
-      A.box(g, -1.6, -6.2, 3.4, 4, 0.5, '#f1ede4', outline, 0.5);
+      A.box(g, -1.6, -6.2, 3.4, 4, 0.5, '#f5f5f2', outline, 0.5);
     }
     // collar
     g.fillStyle = A.shade(shirt, 0.25); g.beginPath(); g.moveTo(-2.6, -TORSO - 1); g.lineTo(0.6, -TORSO + 1.6); g.lineTo(3.6, -TORSO - 1); g.closePath(); g.fill();

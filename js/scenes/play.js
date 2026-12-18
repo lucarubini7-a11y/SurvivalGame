@@ -23,6 +23,10 @@
       this.LT = TLC.config.levels[this.index];
       this.t = 0;
       this.buttons = [];
+      const RS = TLC.runStats;
+      if (RS.levelStart !== this.index) { RS.levelStart = this.index; RS.scoreAtStart = RS.score; }
+      else RS.score = RS.scoreAtStart;            // retry: back to the score at the checkpoint
+      this.levelT = 0; this.objT = 6; this.lastObj = '';
       const sp = TLC.runStats.spawn;
       const startX = sp && sp.level === this.index ? sp.x : (this.L.start || 34);
       this.player = { x: startX, y: FLOOR, vx: 0, vy: 0, onGround: true, jumps: 0, coyote: 0, facing: 1, inv: 0, hurtT: 0, frozen: 0, frozenPose: null, stun: 0, bangT: 0, pushT: 0, runT: 0 };
@@ -32,7 +36,8 @@
       this.cam = Math.max(0, Math.min(this.L.width - this.VW, startX - this.VW * 0.375));
       this.sofa = null; this.lift = null; this.liftClosed = false; this.liftT = 0; this.finalSofa = null;
       this.dark = 0;
-      this.effects = { zombieMul: 1, drain: null, battery: false, charged: false };
+      this.effects = { zombieMul: 1, drain: null, battery: false, charged: false, boost: 0 };
+      this.note = null; this.visitorSaid = false;
       this.events = [];
       this.toastEv = null;
       this.quip = null;
@@ -98,6 +103,12 @@
     wakeZombies(radius) {
       this.zombies.forEach(z => { if (Math.abs(z.x - this.player.x) < radius) { z.aggro = true; if (z.state === 'sit') { z.state = 'rise'; z.riseT = 0.6; } } });
     },
+    /** Arcade points, with a red +N where they were earned. */
+    addScore(n, x, y) {
+      TLC.runStats.score += n;
+      if (x !== undefined) TLC.FX.text('+' + n, x, y, C.red, { life: 0.9, vy: -22 });
+      TLC.Audio.sfx.score && TLC.Audio.sfx.score();
+    },
     addEnergy(v) { this.energy = Math.max(0, Math.min(100, this.energy + v)); },
     freeze(s, pose) { this.player.frozen = s; this.player.frozenPose = pose; },
     say(text, dur = 3) { this.quip = { text, t: 0, dur: Math.max(dur, 1.8 + text.length / 18) }; this.nextQuip = TLC.config.difficulty.quipEverySeconds; },
@@ -105,6 +116,7 @@
     toast(ev, o) {
       if (this.toastEv && this.toastEv !== ev) this.closeToast(this.toastEv);
       this.toastEv = ev; ev.toast = o; ev.toastT = 0;
+      TLC.flash(C.red, 0.18);
       this.buttons = (o.choices || []).map((label, i) => {
         const b = TLC.UI.button((i + 1) + ' · ' + label, 64, () => this.choose(i), {});
         return b;
@@ -164,28 +176,88 @@
         else if (p.vy < -JUMP_CUT) p.vy = -JUMP_CUT;
       } else if (down && name === 'action') {
         for (const ev of this.events) { const E = TLC.Events[ev.id]; if (E.interact && E.interact(this, ev)) return; }
-        const s = this.nearSofa();
-        if (s && !this.sofa) this.sitDown(s);
+        const th = this.nearThing();
+        if (th && th.kind === 'sofa' && !this.sofa) this.sitDown(th.e);
+        else if (th && th.kind === 'coffee') this.useCoffee(th.e);
+        else if (th && th.kind === 'fridge') this.useFridge(th.e);
       } else if (down && name.startsWith('choice')) {
         this.choose(Number(name.slice(6)) - 1);
       }
     },
 
     /* ---------------- the yellow sofa ---------------- */
-    nearSofa() {
+    /** The interactive office object in reach: sofa, coffee machine or Foorban fridge. */
+    nearThing() {
       const p = this.player;
-      if (this.state !== 'play' || !p.onGround || p.frozen > 0) return null;
-      return this.entities.find(e => e.type === 'sofa' && !e.final && p.x > e.x + 4 && p.x < e.x + 54) || null;
+      if (this.state !== 'play' || !p.onGround || p.frozen > 0 || this.sofa) return null;
+      for (const e of this.entities) {
+        if (e.type === 'sofa' && !e.final && p.x > e.x + 4 && p.x < e.x + 54) return { kind: 'sofa', e, x: e.x + 29, y: FLOOR - 52, text: TLC.config.office.sofaPrompt };
+        if (e.type === 'coffeeMachine' && Math.abs(p.x - (e.x + 12)) < 20 && e.state !== 'broken' && e.state !== 'hit' && (e.uses || 0) < 3 && !(e.cool > this.t))
+          return { kind: 'coffee', e, x: e.x + 12, y: 100, text: TLC.config.office.coffeePrompt };
+        if (e.type === 'foorban' && Math.abs(p.x - (e.x + 18)) < 22 && (e.uses || 0) < 3 && !(e.cool > this.t))
+          return { kind: 'fridge', e, x: e.x + 18, y: FLOOR - 82, text: TLC.config.office.fridgePrompt };
+      }
+      return null;
     },
+    nearSofa() { const th = this.nearThing(); return th && th.kind === 'sofa' ? th.e : null; },
+
+    /** Arcade event banner without choices (short, readable, then gone). */
+    notify(tag, title, body, dur = 2.6, o = {}) {
+      this.note = Object.assign({ app: tag, title, body, t: 0, dur }, o);
+      TLC.Audio.sfx.notify && TLC.Audio.sfx.notify(o.sound || 'system');
+    },
+
+    useCoffee(e) {
+      const O = TLC.config.office, p = this.player;
+      e.cool = this.t + 5; e.uses = (e.uses || 0) + 1;
+      p.bangT = 0.3;
+      const r = Math.random();
+      if (r < 0.72) {
+        this.addEnergy(35); this.effects.boost = 4; TLC.runStats.coffees++;
+        this.addScore(100, e.x + 12, 100);
+        TLC.Audio.sfx.pour && TLC.Audio.sfx.pour();
+        this.notify('COFFEE', O.coffeeOk, O.coffeeOkBody, 2.2, { sound: 'good' });
+        TLC.FX.burst(e.x + 12, 112, 8, ['#8a5a3c', C.paper], { speed: 40, life: 0.4, grav: 60 });
+      } else if (r < 0.88) {
+        TLC.Audio.sfx.denied();
+        this.notify('ERROR', O.coffeeError, O.coffeeErrorBody, 2.4);
+      } else {
+        TLC.Audio.sfx.denied();
+        this.notify('ALERT', O.coffeeBreak, O.coffeeBreakBody, 2.4);
+        this.spawnZombie(this.cam - 24, { chase: true, variant: 2 });
+        TLC.shake(2, 0.2);
+      }
+    },
+
+    useFridge(e) {
+      const O = TLC.config.office, D = TLC.config.difficulty;
+      e.uses = (e.uses || 0) + 1; e.cool = this.t + 3; e.openT = this.t;
+      TLC.Audio.sfx.fridge && TLC.Audio.sfx.fridge();
+      // one roll, three rarities
+      const r = Math.random();
+      const item = r < 0.6 ? O.fridgeItems[0] : r < 0.9 ? O.fridgeItems[1] : O.fridgeItems[2];
+      if (item.rarity === 'rare') { this.energy = 100; this.effects.boost = 5; }
+      else if (item.rarity === 'uncommon') { if (this.hearts < D.hearts) this.hearts++; else this.addEnergy(30); }
+      else this.addEnergy(20);
+      TLC.runStats.items++;
+      this.addScore(item.rarity === 'rare' ? 500 : item.rarity === 'uncommon' ? 250 : 150, e.x + 18, FLOOR - 78);
+      // the first opening also counts as an emergency supply (level 3)
+      let body = item.label + ' · ' + item.rarity.toUpperCase();
+      if (e.uses === 1 && this.door.needs === 'supplies') { this.supplies++; body += ' · SUPPLY ' + this.supplies + '/3'; }
+      if (e.uses >= 3) body += ' · ' + O.fridgeEmpty;
+      this.notify(item.rarity === 'common' ? 'FOORBAN' : 'FOORBAN · ' + item.rarity.toUpperCase(), item.title, body, 2.6, { sound: item.rarity === 'rare' ? 'rare' : 'good' });
+      TLC.FX.burst(e.x + 18, FLOOR - 40, 10, [C.paper, '#1fa85b', C.red], { speed: 55, life: 0.45, grav: 80 });
+    },
+
     sitDown(s) {
       const p = this.player, O = TLC.config.office;
       this.sofa = { e: s, t: 0 };
       p.x = s.x + 22; p.vx = 0; p.facing = 1;
-      this.energy = 100;
+      if (!s.used) { this.addEnergy(30); s.used = true; }
       TLC.runStats.spawn = { level: this.index, x: s.x + 29 };
       TLC.Audio.sfx.pickup('coffee');
       this.float(TLC.config.text.checkpoint, s.x + 29, FLOOR - 48, C.lime);
-      this.say(O.sofaSit, 2.6);
+      this.say(s.sleeper ? O.sofaSleeper : O.sofaSit, 2.8);
     },
     standUp() { this.sofa = null; this.player.vx = 0; },
 
@@ -195,6 +267,7 @@
       const p = this.player, H = TLC.Input.held;
       this.t += dt;
       TLC.runStats.time += dt;
+      this.levelT += dt; this.objT -= dt;
       TLC.FX.update(dt);
 
       if (this.state === 'dead') {
@@ -231,7 +304,6 @@
       let dir = 0;
       if (this.sofa) {
         this.sofa.t += dt;
-        this.energy = 100;
         if (this.sofa.t > 0.35 && (H.left || H.right || this.jumpBuf > 0)) this.standUp();
         else if (this.sofa.t > 6 && !this.sofa.said) { this.sofa.said = true; this.say(TLC.config.office.sofaBusy, 2); }
         this.jumpBuf = 0;
@@ -239,14 +311,16 @@
       if (this.sofa) { /* sitting */ }
       else if (p.frozen > 0) { p.frozen -= dt; this.jumpBuf = 0; }
       else if (p.stun <= 0) dir = (H.right ? 1 : 0) - (H.left ? 1 : 0);
-      const speed = D.moveSpeed * (this.energy <= 0 ? D.tiredSpeed : 1);
+      this.effects.boost = Math.max(0, this.effects.boost - dt);
+      if (this.note) { this.note.t += dt; if (this.note.t > this.note.dur) this.note = null; }
+      const speed = D.moveSpeed * (this.energy <= 0 ? D.tiredSpeed : 1) * (this.effects.boost > 0 ? 1.35 : 1);
       const accel = p.onGround ? 900 : 620;
       const target = dir * speed;
       if (p.vx < target) p.vx = Math.min(target, p.vx + accel * dt); else if (p.vx > target) p.vx = Math.max(target, p.vx - accel * dt);
       if (dir) p.facing = dir;
       if (this.jumpBuf > 0 && p.frozen <= 0) {
         if (p.onGround || p.coyote > 0) { p.vy = -JUMP; p.jumps = 1; p.onGround = false; p.coyote = 0; this.jumpBuf = 0; TLC.Audio.sfx.jump(); }
-        else if (p.jumps < 2) { p.vy = -JUMP2; p.jumps = 2; this.jumpBuf = 0; TLC.Audio.sfx.djump(); TLC.FX.burst(p.x, p.y, 6, ['#f1ede4', '#9aa3b1'], { speed: 40, life: 0.3, grav: 40 }); }
+        else if (p.jumps < 2) { p.vy = -JUMP2; p.jumps = 2; this.jumpBuf = 0; TLC.Audio.sfx.djump(); TLC.FX.burst(p.x, p.y, 6, ['#f5f5f2', '#9aa3b1'], { speed: 40, life: 0.3, grav: 40 }); }
       }
       p.vy += GRAV * dt;
       // horizontal move + solids
@@ -283,7 +357,9 @@
         if (z.state === 'rise') { z.riseT -= dt; if (z.riseT <= 0) { z.state = 'walk'; z.aggro = true; } continue; }
         if (z.state === 'stun') { z.stunT -= dt; if (z.stunT <= 0) z.state = 'walk'; continue; }
         let mv = 0;
-        if (z.aggro || Math.abs(dx) < 110) { z.dir = Math.sign(dx) || z.dir; mv = z.dir * zs * (z.aggro ? 1.15 : 1); z.chasing = true; }
+        if (z.aggro || Math.abs(dx) < 110) { z.dir = Math.sign(dx) || z.dir; mv = z.dir * zs * (z.aggro ? 1.15 : 1);
+          if (!z.chasing && !this.visitorSaid && !this.toastEv && !this.horde) { this.visitorSaid = true; this.notify('ALERT', TLC.config.office.visitor, TLC.config.office.visitorBody, 2); TLC.flash(C.red, 0.15); }
+          z.chasing = true; }
         else {
           z.chasing = false;
           if (z.range) { if (z.x > z.x0 + z.range) z.dir = -1; else if (z.x < z.x0 - z.range) z.dir = 1; mv = z.dir * zs * 0.5; }
@@ -295,7 +371,8 @@
         if (this.state === 'play' && overlap(pb, [z.x - 5, FLOOR - 34, 10, 34])) {
           if (p.vy > 30 && p.y < FLOOR - 22) {
             p.vy = -250; p.jumps = 1; z.state = 'stun'; z.stunT = 2.6;
-            TLC.Audio.sfx.stomp(); this.float('BONK!', z.x, FLOOR - 46, C.lime); TLC.runStats.stomps++;
+            TLC.Audio.sfx.stomp(); this.float('BONK!', z.x, FLOOR - 54, C.paper); TLC.runStats.stomps++;
+            this.addScore(200, z.x, FLOOR - 44);
           } else this.hurt('A ZOMBIE (OBVIOUSLY)');
         }
       }
@@ -339,10 +416,12 @@
       for (const k of this.pickups) {
         if (k.taken || Math.abs(k.x - p.x) > 9 || k.y < p.y - PH - 6 || k.y > p.y + 4) continue;
         k.taken = true;
+        TLC.runStats.items++;
+        this.addScore(k.kind === 'golden' ? 1000 : k.kind === 'coffee' ? 100 : 50, k.x, k.y - 4);
         const lab = TLC.config.pickupLabels[k.kind] || '';
         if (k.kind === 'coffee') { this.addEnergy(this.effects.drain ? 15 : 35); TLC.runStats.coffees++; }
         else if (k.kind === 'snack') { if (this.hearts < D.hearts) this.hearts++; else this.addEnergy(20); }
-        else if (k.kind === 'badge') this.badge = true;
+        else if (k.kind === 'badge') { this.badge = true; this.notify('ACCESS', TLC.config.office.badgeTitle, TLC.config.office.badgeBody, 2.8, { logo: true, sound: 'good' }); }
         else if (k.kind === 'charger') this.effects.charged = true;
         else if (k.kind === 'supplies') this.supplies++;
         else if (k.kind === 'golden') {
@@ -351,7 +430,7 @@
         }
         TLC.Audio.sfx.pickup(k.kind);
         this.float(lab + (k.kind === 'supplies' ? ' ' + this.supplies + '/3' : ''), k.x, k.y - 12, C.lime);
-        TLC.FX.burst(k.x, k.y, 10, [C.lime, '#f1ede4'], { speed: 60, life: 0.4, grav: 60 });
+        TLC.FX.burst(k.x, k.y, 10, [C.lime, '#f5f5f2'], { speed: 60, life: 0.4, grav: 60 });
       }
       // ---- triggers & easter eggs ----
       for (const e of this.entities) {
@@ -379,6 +458,7 @@
         const E = TLC.Events[ev.id];
         if (E.update(this, ev, dt)) {
           this.closeToast(ev);
+          this.addScore(250, this.player.x, this.player.y - 50);
           if (E.end) E.end(this, ev);
           this.events.splice(i, 1);
           ev.over = true;
@@ -397,7 +477,7 @@
           this.lift = { t: 0, floor: 9 };
           d.called = true;
           TLC.Audio.sfx.blip();
-          this.say(TLC.config.office.liftCalled, 3);
+          this.notify('ELEVATOR', TLC.config.office.liftTitle, TLC.config.office.liftCalled, 4.5);
         }
         if (this.lift) {
           const L = this.lift;
@@ -409,6 +489,7 @@
             TLC.Audio.sfx.ding();
             const i = this.solids.indexOf(d.box); if (i >= 0) this.solids.splice(i, 1);
             this.state = 'lift'; this.liftT = 0; this.closeToast(this.toastEv || {});
+            this.levelBonus();
             TLC.Audio.ring(false);
             this.events.forEach(ev => { const E = TLC.Events[ev.id]; if (E.end) E.end(this, ev); });
             this.events = [];
@@ -423,6 +504,7 @@
       d.unlocked = ok;
       if (ok && p.x > d.x + 4) {
         this.state = 'exit'; this.exitT = 0; this.closeToast(this.toastEv || {});
+        this.levelBonus();
         TLC.Audio.sfx.door(); TLC.Audio.ring(false);
         this.events.forEach(ev => { const E = TLC.Events[ev.id]; if (E.end) E.end(this, ev); });
         this.events = [];
@@ -435,6 +517,13 @@
         }
       }
       this.updateCamera(dt);
+    },
+
+    levelBonus() {
+      const bonus = 1000 + Math.max(0, Math.round(40 - this.levelT)) * 25;
+      TLC.runStats.score += bonus;
+      this.bonus = { n: bonus, t: 0 };
+      TLC.Audio.sfx.coin && TLC.Audio.sfx.coin(30);
     },
 
     /* elevator finale: doors open, walk in, doors close on the zombies, ding */
@@ -493,8 +582,17 @@
         else if (e.type === 'eotm') OF.employeeOfMonth(ctx, e.x, e.y, t);
         else if (e.type === 'postits') OF.postits(ctx, e.x, e.y, Math.round(e.x) % 7);
         else if (e.type === 'reception') OF.reception(ctx, e.x, FLOOR, { t });
-        else if (e.type === 'elevator') OF.elevator(ctx, e.x, FLOOR, { t, display: e.display === 'out' ? '--' : e.display, alert: e.display === 'out' });
-        else if (e.type === 'sofa') OF.sofa(ctx, e.x, FLOOR, { t, bounce: this.sofa && this.sofa.e === e && this.sofa.t < 0.3 ? 1.2 * (1 - this.sofa.t / 0.3) : 0 });
+        else if (e.type === 'elevator') OF.elevator(ctx, e.x, FLOOR, { t, marquee: e.display === 'out' ? TLC.config.office.elevatorMarquee : null, display: e.display });
+        else if (e.type === 'sofa') {
+          OF.sofa(ctx, e.x, FLOOR, { t, bounce: this.sofa && this.sofa.e === e && this.sofa.t < 0.3 ? 1.2 * (1 - this.sofa.t / 0.3) : 0 });
+          if (e.sleeper) {
+            // easter egg: a zombie asleep on the yellow sofa (harmless)
+            TLC.drawZombie(ctx, e.x + 42, FLOOR + 1, { t: t * 0.3, variant: 3, pose: 'sit', facing: -1, seed: 2 });
+            TLC.ctext(ctx, 'z', e.x + 40 + Math.sin(t * 2) * 2, FLOOR - 50 - (t * 6 % 8), { font: 'mono', size: 5, color: C.paper });
+          }
+        }
+        else if (e.type === 'glasslogo') { OF.glassLogo(ctx, e.x, e.y); OF.placeGlassLogo(e.x - cam, e.y + OY, clip); }
+        else if (e.type === 'foorban') { OF.foorban(ctx, e.x, FLOOR, { open: e.openT && t - e.openT < 0.8 ? 1 - (t - e.openT) / 0.8 : 0, empty: (e.uses || 0) >= 3 }); OF.placeFoorban(e.x - cam, FLOOR - 70 + OY, clip); }
       }
       for (const e of this.entities) {
         if (e.type === 'elevator' && e.display === 'out' && e.x + 21 - cam > 30) {
@@ -530,6 +628,9 @@
         else if (e.type === 'cables') P.cables(ctx, e.x, FLOOR, e.w, t);
         else if (e.type === 'mug') OF.mug(ctx, e.x, e.y);
         else if (e.type === 'laptop') OF.laptopCall(ctx, e.x, e.y, t);
+        else if (e.type === 'laptopLow') OF.laptopLow(ctx, e.x, e.y, t);
+        else if (e.type === 'badges') OF.badges(ctx, e.x, FLOOR);
+        else if (e.type === 'meetingSign') { OF.meetingSign(ctx, e.x, e.y, t); TLC.Text.put('msign' + e.x, TLC.config.office.meetingSign, { x: e.x + 8 - this.cam, y: e.y + 2.2 + OY, size: 'xxs', cls: 'mono caps fit lime' }); }
       }
       // pickups
       for (const k of this.pickups) if (!k.taken && vis(k.x)) { if (k.kind === 'golden') OF.goldenCoffee(ctx, k.x, k.y, t); else P.pickup(ctx, k.kind, k.x, k.y, t); }
@@ -604,14 +705,14 @@
       }
     },
 
-    /* portrait: zine panels above and below the world view */
+    /* portrait: arcade panels above and below the world view */
     drawPanels(ctx) {
       const cy = PORTRAIT.controlsY, t = this.t;
-      ctx.fillStyle = '#0d0d0d'; ctx.fillRect(0, 0, 180, 320);
+      ctx.fillStyle = '#111111'; ctx.fillRect(0, 0, 180, 320);
       // controls panel: off-white paper with a lime strip and taped label
-      ctx.fillStyle = '#f1ede4'; ctx.fillRect(0, cy + 2, 180, 320 - cy);
+      ctx.fillStyle = '#f5f5f2'; ctx.fillRect(0, cy + 2, 180, 320 - cy);
       ctx.fillStyle = C.lime; ctx.fillRect(0, cy, 180, 3);
-      ctx.fillStyle = 'rgba(13,13,13,0.08)';
+      ctx.fillStyle = 'rgba(17,17,17,0.08)';
       for (let x = -20; x < 200; x += 9) { ctx.beginPath(); ctx.moveTo(x, cy + 3); ctx.lineTo(x + 6, cy + 3); ctx.lineTo(x - 30, 320); ctx.lineTo(x - 36, 320); ctx.fill(); }
       // the world view frame
       ctx.fillStyle = C.lime; ctx.fillRect(0, PORTRAIT.worldY - 2, 180, 2);
@@ -621,66 +722,75 @@
       const X = TLC.Text, t = this.t, p = this.player, T = TLC.config.text;
       const D = TLC.config.difficulty;
       const PT = this.portrait, OY = this.OY || 0, W = TLC.W, CX = W / 2;
-      // hearts + energy plate
-      A.box(ctx, 5, 4, 78, 23, 1.5, 'rgba(13,13,13,0.82)', null);
-      for (let i = 0; i < D.hearts; i++) heart(ctx, 13 + i * 11, 11, i < this.hearts ? C.red : '#3a3f4b', i === this.hearts - 1 && this.hearts === 1 && Math.floor(t * 4) % 2);
-      // energy: cup icon + bar
-      A.poly(ctx, [[9, 18], [15, 18], [14.2, 24], [9.8, 24]], '#f1ede4', null);
-      const ew = 60, ek = this.energy / 100;
-      A.box(ctx, 19, 19, ew, 4.5, 2, '#2a2e38', null);
-      if (ek > 0) A.box(ctx, 19, 19, Math.max(4.5, ew * ek), 4.5, 2, ek < 0.25 ? (Math.floor(t * 4) % 2 ? C.red : C.red2) : this.effects.drain ? '#e0a32a' : C.lime, null);
-      if (this.effects.battery) {
-        A.box(ctx, 88, 9, 14, 8, 1.2, 'rgba(13,13,13,0.85)', C.red, 1);
-        ctx.fillStyle = C.red; ctx.fillRect(102.3, 11.5, 1.5, 3); if (Math.floor(t * 3) % 2) ctx.fillRect(89.5, 10.5, 1.5, 5);
-        X.put('hud-bat', '1%', { x: 105, y: 8.5, size: 'xs', cls: 'mono fit red' });
-      }
-      // level + objective
+      this.drawHUD(ctx);
+      // objective: shown under the HUD for a few seconds at the start and when it changes
       const d = this.door;
       let obj = this.LT.objective, done = !!d.needs && d.unlocked;
       if (d.needs === 'supplies') obj += '  ' + this.supplies + '/3';
       if (d.needs === 'badge' && this.badge) obj = 'Badge found! Reach the door';
-      if (PT) {
-        X.put('hud-level', T.levelLabel + ' ' + (this.index + 1) + '/' + TLC.LEVELS.length, { x: 158, y: 5, size: 'xs', align: 'right', cls: 'mono caps fit blk on-ink' });
-        X.put('hud-name', this.LT.name, { x: 158, y: 15, size: 'xs', align: 'right', cls: 'mono caps fit lime' });
-        X.put('hud-obj', (done ? '✓ ' : '☐ ') + obj, { x: CX, y: 29, size: 'xs', align: 'center', cls: 'body bold fit blk ' + (done ? 'on-lime' : 'on-paper') });
-      } else {
-        X.put('hud-level', T.levelLabel + ' ' + (this.index + 1) + '/' + TLC.LEVELS.length + ' · ' + this.LT.name, { x: 315, y: 16, size: 'xs', align: 'right', cls: 'mono caps fit blk on-ink' });
-        X.put('hud-obj', (done ? '✓ ' : '☐ ') + obj, { x: 315, y: 5, size: 'xs', align: 'right', cls: 'body bold fit blk ' + (done ? 'on-lime' : 'on-paper') });
+      if (obj !== this.lastObj) { if (this.lastObj) this.objT = 5; this.lastObj = obj; }
+      if (this.objT > 0 && !this.toastEv && !this.note && !this.quip) {
+        X.put('hud-obj', (done ? '✓ ' : '▸ ') + obj, PT
+          ? { x: CX, y: OY + 3, size: 'xs', align: 'center', cls: 'body bold fit blk ' + (done ? 'on-red' : 'on-paper') }
+          : { x: 314, y: 22, size: 'xs', align: 'right', cls: 'body bold fit blk ' + (done ? 'on-red' : 'on-paper') });
+      }
+      // level clear bonus
+      if (this.bonus) {
+        this.bonus.t += 1 / 60;
+        X.put('hud-bonus', 'LEVEL CLEAR  +' + this.bonus.n, { x: CX, y: (PT ? OY : 0) + 60, size: 'l', align: 'center', cls: 'head fit blk on-red' });
       }
 
-      // event notification (toast) with choices
+      // event notification: an arcade banner under the HUD (black strip, red tag, terminal text)
       const ev = this.toastEv;
       if (ev && ev.toast) {
         const o = ev.toast;
-        const slide = Math.min(1, ev.toastT / 0.25);
-        const y = (PT ? OY + 6 : 30) - (1 - slide) * 36;
-        X.put('toast-app', '● ' + (o.app || '') + ' · now', { x: CX, y, size: 'xs', align: 'center', cls: 'mono caps fit blk on-ink' });
-        X.put('toast-title', o.title, { x: CX, y: y + 8, size: PT ? 'm' : 'l', align: 'center', cls: 'head fit blk on-paper shadow-red', rot: -1 });
-        X.put('toast-body', o.body, { x: CX, y: y + (PT ? 22 : 25), size: PT ? 'xs' : 's', align: 'center', cls: 'body bold fit blk on-ink' });
-        const by = y + (PT ? 46 : 42);
+        const slide = Math.min(1, ev.toastT / 0.18);
+        const top = PT ? OY : 19, bh = PT ? 44 : 34;
+        const y = top - (1 - slide) * (bh + 4);
+        ctx.fillStyle = 'rgba(17,17,17,0.94)'; ctx.fillRect(0, y, W, bh);
+        ctx.fillStyle = C.red; ctx.fillRect(0, y, 3, bh); ctx.fillRect(0, y + bh, W, 1);
+        const lx = PT ? 8 : 10;
+        X.put('toast-app', (o.app || 'ALERT'), { x: lx, y: y + 3, size: 'xxs', cls: 'ev-tag fit' });
+        X.put('toast-title', o.title, { x: lx, y: y + (PT ? 11 : 10), size: PT ? 'm' : 'l', cls: 'ev-title fit' });
+        X.put('toast-body', o.body, { x: lx, y: y + (PT ? 23 : 24), size: 'xs', cls: 'ev-body fit cursor' });
         if (o.choices && ev.deadline) {
           const k = Math.max(0, 1 - ev.t / ev.deadline);
-          const bw = PT ? 120 : 100, bx = CX - bw / 2, ky = PT ? by - 5 : y + 60;
-          A.box(ctx, bx, ky, bw, 2, 1, 'rgba(13,13,13,0.7)', null);
-          A.box(ctx, bx, ky, bw * k, 2, 1, C.lime, null);
+          ctx.fillStyle = '#30323d'; ctx.fillRect(0, y + bh - 2, W, 2);
+          ctx.fillStyle = C.red; ctx.fillRect(0, y + bh - 2, W * k, 2);
         }
+        const by = y + bh + 4;
         this.buttons.forEach((b, i) => { b.y = by + (b.stack || 0) * 21; TLC.UI.drawButton(ctx, b, t, false, TLC.UI.hit(b, TLC.Input.pointer)); });
+      } else if (this.note) {
+        const o = this.note;
+        const slide = Math.min(1, o.t / 0.15, Math.max(0, (o.dur - o.t) / 0.2));
+        const top = PT ? OY : 19, bh = PT ? 34 : 30;
+        const y = top - (1 - slide) * (bh + 4);
+        ctx.fillStyle = 'rgba(17,17,17,0.94)'; ctx.fillRect(0, y, W, bh);
+        ctx.fillStyle = C.red; ctx.fillRect(0, y, 3, bh); ctx.fillRect(0, y + bh, W, 1);
+        const lx = PT ? 8 : 10;
+        X.put('note-app', o.app, { x: lx, y: y + 3, size: 'xxs', cls: 'ev-tag fit' });
+        X.put('note-title', o.title, { x: lx, y: y + 9.5, size: PT ? 'm' : 'l', cls: 'ev-title fit' });
+        if (o.body) X.put('note-body', o.body, { x: lx, y: y + (PT ? 22 : 22), size: 'xxs', cls: 'ev-body fit cursor' });
+        if (o.logo) OF.placeLogo(W - (PT ? 52 : 64), y + 3, PT ? 48 : 58, bh - 6);
       } else if (this.quip) {
         const q = this.quip;
-        TLC.UI.textPanel(ctx, q.text, CX, PT ? OY + 8 : 26, PT ? 164 : 230, { key: 'quip', size: 's', rot: -1, border: C.red, chars: q.t * 70 });
+        TLC.UI.textPanel(ctx, q.text, CX, PT ? OY + 6 : 24, PT ? 164 : 230, { key: 'quip', size: 's', cls: 'dark', chars: q.t * 70 });
       }
       // speech bubbles (5 minutes)
       for (const e of this.events) {
-        if (e.bubble && e.bubble.who && !e.bubble.who.leaving) {
-          X.put('bubble', e.bubble.text, { x: e.bubble.who.x - this.cam, y: 62 + OY, size: 's', align: 'center', cls: 'body bold fit blk on-paper shadow', rot: 2 });
+        if (e.bubble && e.bubble.who && !e.bubble.who.leaving && Math.abs(e.bubble.who.x - this.cam - W / 2) < W / 2 - 30) {
+          X.put('bubble', e.bubble.text, { x: e.bubble.who.x - this.cam, y: 62 + OY, size: 's', align: 'center', cls: 'body bold fit blk on-paper' });
         }
         const E = TLC.Events[e.id];
         const pr = E.prompt && E.prompt(this, e);
         if (pr) this.prompt(pr.text, pr.x, pr.y);
       }
       // the yellow sofa
-      const sofa = !this.sofa && this.nearSofa();
-      if (sofa) this.prompt(TLC.config.office.sofaPrompt, sofa.x + 29, FLOOR - 52);
+      const th = !this.toastEv && this.nearThing();
+      if (th) this.prompt(th.text, th.x, th.y);
+      // level 1: the arcade opener
+      if (this.index === 0 && this.levelT < 2.2 && !this.toastEv) X.put('workday', T.workday, { x: CX, y: (PT ? OY + 52 : 58), size: PT ? 'l' : 'xl', align: 'center', cls: 'head fit blk on-red' });
+      if (this.effects.boost > 0) X.put('boost', 'BOOST', { x: p.x - this.cam, y: p.y - 50 + (this.OY || 0), size: 'xxs', align: 'center', cls: 'ev-tag fit' });
       // first seconds of level 1: controls
       if (this.index === 0 && this.t < 9 && !this.toastEv && !this.quip && !PT) {
         X.put('controls', TLC.Input.touchMode ? T.controlsTouch : T.controlsKeys, { x: 160, y: TLC.Input.touchMode ? 124 : 165, size: 'xs', align: 'center', cls: 'mono fit blk on-lime' });
@@ -689,11 +799,43 @@
       if (TLC.Input.touchMode || PT) this.drawPads(ctx);
     },
 
+    /* arcade HUD: one black bar. PLAYER 01 · lives · energy | SCORE · HI-SCORE | ITEMS · LEVEL */
+    drawHUD(ctx) {
+      const X = TLC.Text, t = this.t, D = TLC.config.difficulty, PT = this.portrait, RS = TLC.runStats;
+      const W = TLC.W, barH = PT ? 38 : 18;
+      ctx.fillStyle = 'rgba(17,17,17,0.9)'; ctx.fillRect(0, 0, W, barH);
+      ctx.fillStyle = C.red; ctx.fillRect(0, barH, W, 1);
+      const lab = (k, txt, x, y, align) => X.put(k, txt, { x, y, size: 'xxs', align: align || 'left', cls: 'hud-lab fit' });
+      const num = (k, txt, x, y, align, red, size) => X.put(k, txt, { x, y, size: size || 's', align: align || 'left', cls: 'hud-num fit' + (red ? ' red' : '') });
+      // lives + energy
+      lab('h-p1', 'PLAYER 01', 6, 2);
+      for (let i = 0; i < D.hearts; i++) heart(ctx, 9 + i * 9, 11.5, i < this.hearts ? C.red : '#3a3f4b', i === this.hearts - 1 && this.hearts === 1 && Math.floor(t * 4) % 2);
+      const ex = 36, ew = PT ? 52 : 50, ek = this.energy / 100;
+      lab('h-en', 'ENERGY', ex, 2);
+      ctx.fillStyle = '#30323d'; ctx.fillRect(ex, 10, ew, 4);
+      if (ek > 0) { ctx.fillStyle = ek < 0.25 ? (Math.floor(t * 4) % 2 ? C.red : '#7d1a1a') : this.effects.drain ? '#c79a12' : C.paper; ctx.fillRect(ex, 10, Math.max(1.5, ew * ek), 4); }
+      if (this.effects.boost > 0) { ctx.fillStyle = C.red; ctx.fillRect(ex, 15, ew * Math.min(1, this.effects.boost / 4), 1); }
+      if (this.effects.battery) X.put('h-bat', 'BATTERY 1%', { x: ex + 25, y: 2, size: 'xxs', cls: 'hud-lab fit red' });
+      const hi = Math.max(TLC.HiScore.get(), RS.score);
+      if (PT) {
+        lab('h-lv', 'LEVEL', 158, 2, 'right'); num('h-lvn', (this.index + 1) + '/' + TLC.LEVELS.length, 158, 7, 'right');
+        lab('h-sc', 'SCORE', 6, 20); num('h-scn', TLC.pad(RS.score), 6, 25.5, 'left', true);
+        lab('h-hi', 'HI-SCORE', 64, 20); num('h-hin', TLC.pad(hi), 64, 25.5);
+        lab('h-it', 'ITEMS', 122, 20); num('h-itn', String(RS.items).padStart(2, '0'), 122, 25.5);
+      } else {
+        lab('h-sc', 'SCORE', 118, 2); num('h-scn', TLC.pad(RS.score), 118, 6.5, 'left', true);
+        lab('h-hi', 'HI-SCORE', 166, 2); num('h-hin', TLC.pad(hi), 166, 6.5);
+        lab('h-it', 'ITEMS', 214, 2); num('h-itn', String(RS.items).padStart(2, '0'), 214, 6.5);
+        lab('h-lv', 'LEVEL ' + (this.index + 1) + '/' + TLC.LEVELS.length, 314, 2, 'right'); num('h-lvn', this.LT.name, 314, 7.5, 'right', false, 'xs');
+      }
+    },
+
     prompt(text, x, y) {
       const touch = TLC.Input.touchMode || this.portrait;
       const vx = x - this.cam;
       if (vx < -20 || vx > this.VW + 20) return;
-      TLC.Text.put('prompt', touch ? text.replace('[E]', '✋') : text, { x: Math.max(40, Math.min(this.VW - 40, vx)), y: y + (this.OY || 0) + Math.sin(this.t * 6) * 1.5, size: 's', align: 'center', cls: 'mono caps fit blk on-lime shadow' });
+      const txt = touch ? text.replace('[E]', '✋') : text, half = Math.min(this.VW / 2 - 2, txt.length * 2.7 + 6);
+      TLC.Text.put('prompt', txt, { x: Math.max(half, Math.min(this.VW - half, vx)), y: y + (this.OY || 0) + Math.sin(this.t * 6) * 1.5, size: 's', align: 'center', cls: 'mono caps fit blk on-red' });
     },
 
     drawPads(ctx) {
@@ -707,7 +849,7 @@
           ctx.fillStyle = on ? C.ink : C.paper;
         } else {
           ctx.globalAlpha = on ? 0.85 : 0.45;
-          A.circle(ctx, z.x, z.y, z.r, on ? C.lime : 'rgba(13,13,13,0.7)', on ? C.ink : 'rgba(241,237,228,0.7)', 1);
+          A.circle(ctx, z.x, z.y, z.r, on ? C.lime : 'rgba(17,17,17,0.7)', on ? C.ink : 'rgba(245,245,242,0.7)', 1);
         }
         if (!this.portrait) ctx.fillStyle = on ? C.ink : C.paper;
         const r = z.r * 0.42;
@@ -743,6 +885,6 @@
     g.bezierCurveTo(x - 5, y - 0.5, x - 2.6, y - 4.4, x, y - 1.6);
     g.bezierCurveTo(x + 2.6, y - 4.4, x + 5, y - 0.5, x, y + 3.2);
     g.fillStyle = color; g.fill();
-    g.lineWidth = 0.8; g.strokeStyle = '#0d0d0d'; g.stroke();
+    g.lineWidth = 0.8; g.strokeStyle = '#111111'; g.stroke();
   }
 })();

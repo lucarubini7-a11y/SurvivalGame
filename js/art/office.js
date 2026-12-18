@@ -19,6 +19,11 @@
   LOGO.img.onerror = () => console.warn('[The Last Colleague] logo not found:', LOGO.src);
   LOGO.img.src = LOGO.src;
 
+  /* Foorban sign: cropped from Luke's photo of the real fridge (the wooden header with the wordmark). Never redrawn. */
+  const FOORBAN = { src: 'assets/brand/foorban-sign.jpg', w: 496, h: 112, img: new Image(), ok: false };
+  FOORBAN.img.onload = () => { FOORBAN.ok = true; };
+  FOORBAN.img.src = FOORBAN.src;
+
   const O = TLC.Office = {
     W: { elevator: 42, sofa: 58, sign: 60, reception: 58 },
 
@@ -37,11 +42,21 @@
       g.fillStyle = '#7d8296'; g.fillRect(ix + 2, y - 22, iw - 4, 2);
       g.fillStyle = '#6b4430'; g.fillRect(ix, y - 3, iw, 3);
       O.elevatorDoors(g, x, y, open);
-      // floor indicator
-      A.box(g, x + w / 2 - 12, y - h - 11, 24, 8, 1, '#0b0c10', L, 0.8);
-      const txt = o.display || '12';
-      const col = o.alert ? (Math.floor(t * 3) % 2 ? C.red : '#7d1a1a') : C.lime;
-      TLC.ctext(g, txt, x + w / 2, y - h - 10.4, { font: 'mono', size: 6, color: col, align: 'center' });
+      // floor indicator (LED): a number, or a scrolling message
+      A.box(g, x + w / 2 - 16, y - h - 11, 32, 8, 1, '#0b0c10', L, 0.8);
+      if (o.marquee) {
+        g.save(); g.beginPath(); g.rect(x + w / 2 - 15, y - h - 10.5, 30, 7); g.clip();
+        g.font = "700 6px 'IBM Plex Mono', monospace";
+        const tw = g.measureText(o.marquee).width + 20;
+        const off = (t * 14) % tw;
+        TLC.ctext(g, o.marquee, x + w / 2 + 15 - off, y - h - 10.4, { font: 'mono', size: 6, color: C.red });
+        TLC.ctext(g, o.marquee, x + w / 2 + 15 - off + tw, y - h - 10.4, { font: 'mono', size: 6, color: C.red });
+        g.restore();
+      } else {
+        const txt = o.display || '12';
+        const col = o.alert ? (Math.floor(t * 3) % 2 ? C.red : '#7d1a1a') : C.red;
+        TLC.ctext(g, txt, x + w / 2, y - h - 10.4, { font: 'mono', size: 6, color: col, align: 'center' });
+      }
       if (o.arrow) {
         const ax = x + w / 2 - 9, ay = y - h - 7;
         A.poly(g, o.arrow === 'down' ? [[ax - 2, ay - 1.5], [ax + 2, ay - 1.5], [ax, ay + 1.5]] : [[ax - 2, ay + 1.5], [ax + 2, ay + 1.5], [ax, ay - 1.5]], C.lime);
@@ -132,21 +147,21 @@
     /** Reception desk (decor, drawn behind the player). */
     reception(g, x, y, o = {}) {
       const w = 58, t = o.t || 0;
-      A.box(g, x, y - 24, w, 24, 1.5, '#f1ede4', L, 1);
+      A.box(g, x, y - 24, w, 24, 1.5, '#f5f5f2', L, 1);
       A.box(g, x - 2, y - 27, w + 4, 4, 1, '#c9ccd6', L, 1);
       g.fillStyle = '#c9ccd6'; g.fillRect(x + 2, y - 20, w - 4, 1);
       g.fillStyle = '#fe414d'; g.fillRect(x, y - 6, w, 3);
       // bell + visitors book + a monitor seen from the back
       A.circle(g, x + 10, y - 28.5, 2, '#c79a12', L, 0.6);
       A.box(g, x + 30, y - 38, 14, 10, 1, '#22232c', L, 0.8);
-      g.fillStyle = Math.floor(t * 2) % 2 ? '#c6ff1a' : '#5f7d3e'; g.fillRect(x + 42, y - 30.5, 1, 1);
+      g.fillStyle = Math.floor(t * 2) % 2 ? '#f5f5f2' : '#5f7d3e'; g.fillRect(x + 42, y - 30.5, 1, 1);
       A.box(g, x + 17, y - 29, 9, 2, 0.4, '#7d1a1a', L, 0.5);
     },
 
     /** Employee of the month frame with the colleague's portrait (or a ?). x,y = top-left. */
     employeeOfMonth(g, x, y, t) {
       A.box(g, x, y, 26, 34, 1, '#c79a12', L, 1);
-      A.box(g, x + 2, y + 2, 22, 30, 0.5, '#f1ede4', null);
+      A.box(g, x + 2, y + 2, 22, 30, 0.5, '#f5f5f2', null);
       TLC.ctext(g, 'EMPLOYEE', x + 13, y + 3, { font: 'head', size: 3.6, color: C.ink, align: 'center' });
       TLC.ctext(g, 'OF THE MONTH', x + 13, y + 7, { font: 'head', size: 2.8, color: C.ink, align: 'center' });
       if (TLC.Avatar.face) {
@@ -162,11 +177,11 @@
 
     /** A cluster of post-its on a wall or monitor (x,y = top-left). */
     postits(g, x, y, seed = 1) {
-      const cols = ['#ffe066', '#c6ff1a', '#ff8a7a', '#7fe7ff', '#ffe066'];
+      const cols = ['#ffe066', '#f5f5f2', '#ff8a7a', '#7fe7ff', '#ffe066'];
       for (let i = 0; i < 5; i++) {
         const px = x + (i % 3) * 6 + ((seed * (i + 3)) % 3) - 1, py = y + Math.floor(i / 3) * 6 + ((seed * (i + 1)) % 2);
         A.box(g, px, py, 5.4, 5.4, 0.3, cols[(i + seed) % cols.length], 'rgba(0,0,0,0.4)', 0.5);
-        g.fillStyle = 'rgba(13,13,13,0.55)'; g.fillRect(px + 1, py + 1.6, 3.4, 0.6); g.fillRect(px + 1, py + 3, 2.4, 0.6);
+        g.fillStyle = 'rgba(17,17,17,0.55)'; g.fillRect(px + 1, py + 1.6, 3.4, 0.6); g.fillRect(px + 1, py + 3, 2.4, 0.6);
       }
     },
 
@@ -184,9 +199,89 @@
       g.fillStyle = '#16161d'; g.fillRect(x + 2, y - 10, 12, 9);
       // camera-off tile: initials bubble + crossed camera
       A.circle(g, x + 8, y - 6, 2.6, '#5f7d3e');
-      g.fillStyle = '#e9ff6b'; g.fillRect(x + 7, y - 7, 2, 2);
+      g.fillStyle = '#ff5a4a'; g.fillRect(x + 7, y - 7, 2, 2);
       g.strokeStyle = C.red; g.lineWidth = 0.6; g.beginPath(); g.moveTo(x + 11, y - 9); g.lineTo(x + 13.5, y - 3.5); g.stroke();
       if (Math.floor(t * 2) % 2) { g.fillStyle = C.red; g.fillRect(x + 2.5, y - 2.4, 1.2, 1.2); }
+    },
+
+    /** Open laptop left on a desk, battery at 1% (x = left, y = desk top). */
+    laptopLow(g, x, y, t) {
+      A.poly(g, [[x, y], [x + 16, y], [x + 18, y + 1.5], [x - 2, y + 1.5]], '#7d8296', L, 0.6);
+      A.box(g, x + 1, y - 11, 14, 11, 0.8, '#22232c', L, 0.7);
+      g.fillStyle = '#2a3346'; g.fillRect(x + 2, y - 10, 12, 9);
+      // battery icon, blinking red
+      const on = Math.floor(t * 2.5) % 2;
+      g.strokeStyle = '#f5f5f2'; g.lineWidth = 0.6; g.strokeRect(x + 4.5, y - 7.5, 6, 3.4);
+      g.fillStyle = '#f5f5f2'; g.fillRect(x + 10.5, y - 6.6, 0.9, 1.6);
+      if (on) { g.fillStyle = C.red; g.fillRect(x + 5.1, y - 6.9, 1, 2.2); }
+    },
+
+    /** Lanyards and badges dropped on the floor while running (x = centre, y = floor). */
+    badges(g, x, y) {
+      g.strokeStyle = '#e52b2b'; g.lineWidth = 0.8;
+      g.beginPath(); g.moveTo(x - 9, y - 0.6); g.quadraticCurveTo(x - 4, y - 4, x + 1, y - 0.8); g.stroke();
+      A.box(g, x - 12, y - 3.2, 5, 3.2, 0.4, '#f5f5f2', L, 0.5);
+      g.fillStyle = '#111111'; g.fillRect(x - 11, y - 2.4, 1.6, 1.6);
+      g.strokeStyle = '#3a6bc6';
+      g.beginPath(); g.moveTo(x + 3, y - 0.6); g.quadraticCurveTo(x + 7, y - 3, x + 11, y - 0.6); g.stroke();
+      A.box(g, x + 9, y - 3, 5, 3, 0.4, '#f5f5f2', L, 0.5);
+      g.fillStyle = '#e52b2b'; g.fillRect(x + 10, y - 2.2, 3, 0.8);
+    },
+
+    /** Door sign of a meeting room: red light on = meeting in progress (x = left, y = top). */
+    meetingSign(g, x, y, t) {
+      A.box(g, x, y, 34, 9, 0.8, '#111111', L, 0.7);
+      A.circle(g, x + 4.5, y + 4.5, 1.8, Math.floor(t * 1.5) % 2 ? C.red : '#5a1a1a');
+    },
+
+    /** Foorban smart fridge (x = left, y = floor). o: { open 0..1, empty } — look taken from the real one:
+        black body, glass door, wooden header, green shelf strips, white bowls, snacks at the bottom. */
+    foorban(g, x, y, o = {}) {
+      const w = 36, h = 70, open = o.open || 0;
+      A.shadow(g, x + w / 2, y + 0.5, w * 0.6, 0.4);
+      A.box(g, x, y - h, w, h, 1.5, '#111111', L, 1);
+      // glass + interior light
+      const gx = x + 3, gy = y - h + 13, gw = w - 6, gh = h - 16;
+      g.fillStyle = '#ecd3a5'; g.fillRect(gx, gy, gw, gh);
+      g.fillStyle = 'rgba(255,255,255,0.25)'; g.fillRect(gx, gy, gw, 2);
+      // shelves: bowls with coloured lids, then snacks
+      const shelf = (sy, kind) => {
+        for (let i = 0; i < 4; i++) {
+          if (o.empty && i > 0) continue;
+          const bx = gx + 1.5 + i * 7.2;
+          if (kind === 'bowl') { A.box(g, bx, sy - 6, 6, 6, 0.8, '#f5f5f2', L, 0.4); g.fillStyle = i % 2 ? '#ff8a4a' : '#1fa85b'; g.fillRect(bx + 0.8, sy - 4.5, 4.4, 2); }
+          else { A.box(g, bx, sy - 7, 6, 7, 0.6, ['#2b5fb0', '#c79a12', '#e52b2b', '#f5f5f2'][i], L, 0.4); }
+        }
+        g.fillStyle = '#1f6b45'; g.fillRect(gx, sy, gw, 2.2);   // green shelf strip
+        g.fillStyle = '#1fa85b'; g.fillRect(gx, sy, gw, 0.8);
+      };
+      shelf(gy + 13, 'bowl'); shelf(gy + 26, 'bowl'); shelf(gy + 39, 'snack'); shelf(gy + gh - 3, 'snack');
+      // the door swings open a little
+      if (open > 0) { g.fillStyle = 'rgba(17,17,17,0.85)'; g.fillRect(x + w - 1, y - h + 2, 7 * open, h - 3); }
+      g.fillStyle = 'rgba(150,190,210,0.18)'; g.fillRect(gx, gy, gw, gh);
+      g.strokeStyle = '#30323d'; g.lineWidth = 1; g.strokeRect(gx, gy, gw, gh);
+      // wooden header (the sign itself is the photo overlay)
+      g.fillStyle = '#d8b37a'; g.fillRect(x + 2, y - h + 2, w - 4, 10);
+      g.fillStyle = '#b98a55'; g.fillRect(x + 2, y - h + 11, w - 4, 1);
+    },
+
+    /** Queue the Foorban sign (screen units) over the wooden header. */
+    placeFoorban(sx, sy, clip) {
+      if (!FOORBAN.ok) return;
+      const w = 32, h = w * FOORBAN.h / FOORBAN.w;
+      TLC.overlays.push({ img: FOORBAN.img, x: sx + 2, y: sy + 2 + (10 - h) / 2, w, h, clip });
+    },
+
+    /** Frosted glass partition with the PS logo (open space). x = left, y = top. */
+    glassLogo(g, x, y) {
+      g.fillStyle = 'rgba(190,220,235,0.12)'; g.fillRect(x, y, 64, 150 - y);
+      g.fillStyle = 'rgba(245,245,242,0.16)'; g.fillRect(x, y + 18, 64, 34);
+      g.fillStyle = '#5d6173'; g.fillRect(x - 1.5, y, 2, 150 - y); g.fillRect(x + 63.5, y, 2, 150 - y); g.fillRect(x, y, 64, 1.5);
+    },
+    placeGlassLogo(sx, sy, clip) {
+      if (!LOGO.ok) return;
+      const [cx, cy, cw, ch] = LOGO.crop, lw = 40, lh = lw * ch / cw;
+      TLC.overlays.push({ img: LOGO.img, src: LOGO.crop, x: sx + 12, y: sy + 18 + (34 - lh) / 2, w: lw, h: lh, alpha: 0.55, clip });
     },
 
     /** Secret golden coffee (x,y = centre). */

@@ -29,8 +29,8 @@
         g.fillStyle = 'rgba(255,255,255,0.35)'; g.fillRect(mx + 3, y - h - 13, 7, 1); g.fillRect(mx + 3, y - h - 11, 9, 1); g.fillRect(mx + 3, y - h - 9, 5, 1);
       }
       // mug + papers
-      A.box(g, x + w - 12, y - h - 4.5, 4, 4.5, 0.8, '#f1ede4', L, 0.6);
-      A.poly(g, [[x + 25, y - h - 0.4], [x + 33, y - h - 1.2], [x + 34, y - h], [x + 26, y - h]], '#f1ede4', L, 0.5);
+      A.box(g, x + w - 12, y - h - 4.5, 4, 4.5, 0.8, '#f5f5f2', L, 0.6);
+      A.poly(g, [[x + 25, y - h - 0.4], [x + 33, y - h - 1.2], [x + 34, y - h], [x + 26, y - h]], '#f5f5f2', L, 0.5);
     },
 
     chair(g, x, y, t = 0, o = {}) {
@@ -78,8 +78,8 @@
       A.box(g, x + 5, y - 20, 20, 3, 0.6, '#2a2e38', L, 0.6);   // output slot
       g.fillStyle = '#f9f7f2'; g.fillRect(x + 7, y - 18.5, 16, 1.5);
       A.box(g, x + 21, y - 24, 6, 3, 0.6, '#2a2e38', L, 0.5);
-      const blink = angry ? Math.floor(t * 8) % 2 : 1;
-      A.circle(g, x + 4.5, y - 22.5, 1, blink ? (angry ? C.red : C.lime) : '#3a1a1a');
+      const blink = angry ? Math.floor(t * 8) % 2 : Math.floor(t * 1.2) % 2;
+      A.circle(g, x + 4.5, y - 22.5, 1, blink ? (angry ? C.red : '#1fa85b') : '#1a2a1a');
       if (angry) TLC.ctext(g, 'PC LOAD LETTER', x + 24, y - 23.5, { font: 'mono', size: 1.6, color: C.red, align: 'center' });
       g.restore();
     },
@@ -95,9 +95,9 @@
       [0, 1, 2].forEach(i => A.circle(g, x + 6 + i * 6, y - 20.5, 1.6, '#5b6472', L, 0.5));
       A.box(g, x + 6, y - 15, 12, 11, 1, '#1a1c22', L, 0.8);  // nozzle bay
       g.fillStyle = '#4a4f59'; g.fillRect(x + 10.5, y - 15, 3, 2.5);
-      A.box(g, x + 9, y - 8.5, 6, 4.5, 0.8, '#f1ede4', L, 0.6);   // cup
+      A.box(g, x + 9, y - 8.5, 6, 4.5, 0.8, '#f5f5f2', L, 0.6);   // cup
       if (st === 'fixed') {
-        g.strokeStyle = 'rgba(241,237,228,0.6)'; g.lineWidth = 0.8;
+        g.strokeStyle = 'rgba(245,245,242,0.6)'; g.lineWidth = 0.8;
         for (let i = 0; i < 2; i++) { const k = (t * 1.5 + i * 0.5) % 1; g.globalAlpha = 1 - k; g.beginPath(); g.moveTo(x + 11 + i * 2, y - 10 - k * 8); g.quadraticCurveTo(x + 13 + i * 2, y - 13 - k * 8, x + 11 + i * 2, y - 16 - k * 8); g.stroke(); }
         g.globalAlpha = 1;
       }
@@ -127,7 +127,7 @@
       g.fillStyle = '#7d8796'; g.fillRect(x + 18, y - 40, 1.6, 8); g.fillRect(x + 18, y - 25, 1.6, 10);
       // passive aggressive note
       g.save(); g.translate(x + 9, y - 21); g.rotate(-0.12);
-      A.box(g, -6, -4, 12, 9, 0.3, '#f1ede4', null);
+      A.box(g, -6, -4, 12, 9, 0.3, '#f5f5f2', null);
       TLC.ctext(g, 'LABEL YOUR', 0, -2.8, { font: 'mono', size: 1.6, color: '#222', align: 'center' });
       TLC.ctext(g, 'FOOD!!!', 0, -0.4, { font: 'mono', size: 2, color: C.red2, align: 'center' });
       g.restore();
@@ -194,8 +194,8 @@
         const blink = 0.75 + Math.sin(t * 6) * 0.25;
         g.globalAlpha = blink;
         A.box(g, x - 1, y - h - 13, w + 2, 9, 1, '#1fa85b', L, 0.8);
-        TLC.ctext(g, 'EXIT', x + w / 2 + 3, y - h - 11.6, { font: 'head', size: 6.4, color: '#f1ede4', align: 'center' });
-        g.strokeStyle = '#f1ede4'; g.lineWidth = 0.9; g.lineCap = 'round';
+        TLC.ctext(g, 'EXIT', x + w / 2 + 3, y - h - 11.6, { font: 'head', size: 6.4, color: '#f5f5f2', align: 'center' });
+        g.strokeStyle = '#f5f5f2'; g.lineWidth = 0.9; g.lineCap = 'round';
         const fx = x + 3.5, fy = y - h - 8.5;
         g.beginPath(); g.arc(fx + 1.5, fy - 2.4, 0.9, 0, 7); g.moveTo(fx + 1.3, fy - 1.4); g.lineTo(fx + 0.6, fy + 1); g.lineTo(fx - 0.6, fy + 2.6); g.moveTo(fx + 0.6, fy + 1); g.lineTo(fx + 2, fy + 2.6); g.moveTo(fx - 0.5, fy - 0.6); g.lineTo(fx + 2.6, fy - 0.2); g.stroke();
         g.globalAlpha = 1;
@@ -209,32 +209,32 @@
       // halo + ring: gameplay items pop out from the scenery
       g.save();
       g.globalCompositeOperation = 'lighter';
-      A.glow(g, x, y, 11, 'rgba(198,255,26,A)', 0.35);
+      A.glow(g, x, y, 11, 'rgba(245,245,242,A)', 0.35);
       g.restore();
-      g.strokeStyle = 'rgba(198,255,26,0.8)'; g.lineWidth = 0.8;
+      g.strokeStyle = 'rgba(245,245,242,0.8)'; g.lineWidth = 0.8;
       g.beginPath(); g.ellipse(x, y + 8 - bob, 6, 1.6, 0, 0, Math.PI * 2); g.stroke();
       switch (kind) {
         case 'coffee':
-          A.poly(g, [[x - 3.4, y - 4], [x + 3.4, y - 4], [x + 2.6, y + 4.5], [x - 2.6, y + 4.5]], '#f1ede4', L, 0.8);
+          A.poly(g, [[x - 3.4, y - 4], [x + 3.4, y - 4], [x + 2.6, y + 4.5], [x - 2.6, y + 4.5]], '#f5f5f2', L, 0.8);
           A.box(g, x - 3.6, y - 5.6, 7.2, 2, 0.8, '#1d1f26', L, 0.6);
           A.box(g, x - 3, y - 1, 6, 3, 0.5, C.red2, null);
-          g.strokeStyle = 'rgba(241,237,228,0.7)'; g.lineWidth = 0.7;
+          g.strokeStyle = 'rgba(245,245,242,0.7)'; g.lineWidth = 0.7;
           { const k = (t * 1.2) % 1; g.globalAlpha = 1 - k; g.beginPath(); g.moveTo(x, y - 6 - k * 5); g.quadraticCurveTo(x + 2, y - 8 - k * 5, x, y - 10 - k * 5); g.stroke(); g.globalAlpha = 1; }
           break;
         case 'snack':
           A.circle(g, x, y, 4.6, '#e7a14e', L, 0.8);
           A.circle(g, x, y, 3.6, '#ff6fa8');
           A.circle(g, x, y, 1.4, null, L, 0.6); A.circle(g, x, y, 1.3, '#0b0d14');
-          ['#f1ede4', '#c6ff1a', '#7fe7ff'].forEach((c, i) => { g.fillStyle = c; g.fillRect(x - 2.6 + i * 2.2, y - 2.8 + (i % 2) * 4.2, 1.2, 0.6); });
+          ['#f5f5f2', '#f5f5f2', '#7fe7ff'].forEach((c, i) => { g.fillStyle = c; g.fillRect(x - 2.6 + i * 2.2, y - 2.8 + (i % 2) * 4.2, 1.2, 0.6); });
           break;
         case 'badge':
           g.strokeStyle = '#c63a2a'; g.lineWidth = 0.9; g.beginPath(); g.moveTo(x - 2.5, y - 8); g.lineTo(x, y - 3.5); g.lineTo(x + 2.5, y - 8); g.stroke();
-          A.box(g, x - 4, y - 4, 8, 10, 1, '#f1ede4', L, 0.8);
+          A.box(g, x - 4, y - 4, 8, 10, 1, '#f5f5f2', L, 0.8);
           A.box(g, x - 2.6, y - 2.6, 5.2, 4, 0.6, '#5b6472', null);
           g.fillStyle = '#16161d'; g.fillRect(x - 2.6, y + 2.6, 5.2, 0.8); g.fillRect(x - 2.6, y + 4, 3.6, 0.6);
           break;
         case 'charger':
-          A.box(g, x - 3.6, y - 2, 7.2, 6, 1, '#f1ede4', L, 0.8);
+          A.box(g, x - 3.6, y - 2, 7.2, 6, 1, '#f5f5f2', L, 0.8);
           g.fillStyle = '#16161d'; g.fillRect(x - 2, y - 5, 1, 3); g.fillRect(x + 1, y - 5, 1, 3);
           A.poly(g, [[x + 0.6, y - 1], [x - 1.4, y + 1.4], [x, y + 1.4], [x - 0.6, y + 3.4], [x + 1.6, y + 0.8], [x + 0.2, y + 0.8]], C.lime, L, 0.4);
           break;

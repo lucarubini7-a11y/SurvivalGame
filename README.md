@@ -5,7 +5,7 @@ Escape an office invaded by zombies in 4 connected levels while corporate life k
 
 It takes place in a (very) loosely Publicis Sapient office: the logo on the wall, the **yellow sofa** next to the elevator, open space, meeting rooms and kitchen.
 
-No frameworks, no build step, no backend, no external services, no data sent anywhere. Vanilla HTML, CSS and JavaScript. The world is **16-bit pixel art** drawn in code; all texts stay in clean modern fonts. All sounds are original and synthesised live with the Web Audio API.
+No frameworks, no build step, no backend, no external services, no data sent anywhere. Vanilla HTML, CSS and JavaScript. The world is **16-bit pixel art** drawn in code (a night office); the interface is a **retro arcade** cabinet in three colours: off-white `#F5F5F2`, red `#E52B2B`, black `#111111`. All texts stay in clean modern fonts. All sounds are original and synthesised live with the Web Audio API.
 
 ## Play
 
@@ -13,8 +13,11 @@ No frameworks, no build step, no backend, no external services, no data sent any
 * **Keyboard:** `←` `→` (or `A` `D`) move · `Space` / `↑` jump (again in the air = double jump, hold for higher) · `E` / `Enter` interact · `1` `2` `3` answer notifications · `M` mute · `P` / `Esc` pause.
 * **Touch:** on-screen pads (left/right, jump, interact); tap the buttons on notifications.
 * **Phone held upright:** a dedicated vertical layout (HUD on top, the game in the middle, big controls at the bottom). Every screen has a portrait version. Turn the phone and it switches live.
-* **Tips:** jump on a zombie's head to stun it. Coffee refills energy, snacks refill hearts. Sit on the yellow sofa (`E`) to refill energy and save a checkpoint. Each level is a checkpoint too.
-* **Easter eggs:** the Employee of the Month, a certain mug, post-its, a zombie in a call with the camera off, and a secret golden coffee up in the ceiling of level 1 (double jump from the boxes).
+* **Tips:** jump on a zombie's head to stun it. Coffee refills energy, snacks refill hearts. Sit on the yellow sofa (`E`) for +30 energy and a checkpoint. Each level is a checkpoint too.
+* **Coffee machine** (`E`, level 1): usually a coffee (+energy, 4 s speed boost), sometimes an error, sometimes a zombie interrupts your coffee break. 3 cups per machine.
+* **Foorban fridge** (`E`, level 3): random supplies (common: water + snack, uncommon: lunch +1 heart, rare: energy drink + boost). The first opening counts as one of the 3 emergency supplies. 3 openings.
+* **Score:** coffee 100 · item 50 · stomp 200 · office event survived 250 · fridge 150–500 · level clear 1000 + time bonus · secret 1000. The **HI-SCORE** is kept only in this browser (`localStorage`), never sent anywhere.
+* **Easter eggs:** the Employee of the Month, a certain mug, post-its, a zombie sleeping on the sofa, a zombie still answering emails, a laptop at 1%, abandoned badges, a meeting still in progress, a zombie in a call with the camera off, and a secret golden coffee up in the ceiling of level 1 (double jump from the boxes).
 
 ## Levels
 
@@ -37,15 +40,17 @@ Everything is in one file:
 | Level names, taglines, objectives | `levels` |
 | Office events (titles, messages, choices, jokes) | `events` |
 | Jokes while playing | `quips`, `hitQuips` |
-| Office texts, easter eggs | `office` (sofa, elevator, `eggs`) |
+| Office texts, easter eggs | `office` (sofa, elevator, coffee machine, `fridgeItems`, `eggs`) |
 | Rescue team | `rescueTeam` (looks; names appear in the final credits if filled) |
 | Difficulty | `difficulty` (hearts, speed, energy drain, horde speed) |
 
 Level layouts are in `js/levels.js` (positions of desks, zombies, items and event triggers).
 
-**Look:** polished 16-bit pixel art for the world (scenes are drawn in code into a small buffer, snapped every frame to a limited palette with ordered dithering by `js/art/pixel.js`, then scaled up with square pixels). The UI is in a punk / DIY zine style. Fonts are self-hosted in `assets/fonts/` (Anton, Space Grotesk, IBM Plex Mono; SIL Open Font License). The call is a generic "team chat" call: no app logos or copyrighted sounds.
+**Look:** polished 16-bit pixel art for the world (scenes are drawn in code into a small buffer, snapped every frame to a limited palette with ordered dithering by `js/art/pixel.js`, then scaled up with square pixels). The UI is a retro arcade HUD (PLAYER 01, lives, energy, SCORE, HI-SCORE, ITEMS, LEVEL) with event banners; office objects keep their real colours (yellow sofa, Foorban fridge). Fonts are self-hosted in `assets/fonts/` (Anton, Space Grotesk, IBM Plex Mono; SIL Open Font License). The call is a generic "team chat" call: no app logos or copyrighted sounds.
 
 **Logo:** `assets/brand/publicis-sapient-logo.jpg` is the original file, used as-is. It is never redrawn or recoloured and never goes through the pixel filter: it is placed on a white sign at full resolution, scaled uniformly (only the white margins are cropped). Swap the file to change it.
+
+**Foorban:** `assets/brand/foorban-sign.jpg` is cropped from a photo of the real fridge (the wordmark on its header). It is shown as-is on the fridge, never redrawn or recoloured. If you get the official logo file, replace this image (same name).
 
 ## Deploy
 
@@ -58,7 +63,7 @@ It's a static site: no build command, publish directory = repository root.
 
 ```
 index.html            page + canvas
-css/style.css         zine UI theme: palette, fonts, notes, stamps, buttons, layout
+css/style.css         retro arcade UI theme: 3-colour palette, fonts, banners, HUD, buttons, layout
 js/config.js          ALL the personalisation and texts
 js/levels.js          the 4 level layouts
 js/events.js          office events (one module each: start / update / choose / interact)
@@ -74,9 +79,9 @@ js/audio.js           Web Audio sound effects, ringtone, music
 js/fx.js              particles, confetti, floating texts
 js/input.js           keyboard, mouse, multi-touch pads
 js/scenes/*.js        title → profile → levelintro ⇄ play (→ gameover) → invite → transmission → rescue → ending
-js/main.js            loop, scene manager, transitions, scaling
+js/main.js            loop, scene manager, arcade transitions, scaling, hi-score
 assets/fonts/         self-hosted OFL fonts (+ LICENSE.md)
-assets/brand/         the original Publicis Sapient logo
+assets/brand/         the original Publicis Sapient logo, the Foorban sign (crop of a photo)
 ```
 
 Debug: `index.html?debug` shows hitboxes, `index.html?level=3` jumps straight to a level. On a desktop, make the browser window taller than wide to see the portrait layout.

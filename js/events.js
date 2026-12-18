@@ -176,7 +176,7 @@
       start(G, ev) {
         const T = E('fiveMinutes');
         ev.who = G.entities.find(e => e.type === 'fiveMinutes');
-        G.bubble(ev, T.title, ev.who);
+        G.bubble(ev, T.body.replace(/"/g, ''), ev.who);
         S().knock();
       },
       near(G, ev) { return ev.who && !ev.who.gone && Math.abs(G.player.x - ev.who.x) < 34; },

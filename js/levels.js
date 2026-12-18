@@ -8,8 +8,8 @@
      trigger {x,event}  starts an office event when the player passes x
      door {x,type2,needs}  the end of the level ('badge' | 'supplies'); type2 'elevator' = finale
      Publicis Sapient office: elevator {x,display} · sofa {x,final} (E = sit: energy + checkpoint)
-       logo {x,y} sign with the original logo · reception {x} · eotm {x,y} · postits {x,y}
-       mug {x,y} · laptop {x,y} · egg {x,egg,r} (easter egg line, config.office.eggs)
+       logo {x,y} sign with the original logo · glasslogo {x,y} · foorban {x} fridge (E: supplies) · reception {x} · eotm {x,y} · postits {x,y}
+       mug {x,y} · laptop {x,y} · laptopLow {x,y} · badges {x} · meetingSign {x,y} · egg {x,egg,r} (easter egg line, config.office.eggs)
      start: the player's x at the beginning of the level                               */
 (function () {
   const TLC = window.TLC;
@@ -21,7 +21,7 @@
         { type: 'wall', x: -10, w: 250 },
         { type: 'elevator', x: 12, display: 'out' },
         { type: 'egg', x: 70, egg: 'elevatorOutQuip', r: 40 },
-        { type: 'sofa', x: 62 },
+        { type: 'sofa', x: 62, sleeper: true },
         { type: 'reception', x: 168 },
         { type: 'logo', x: 167, y: 40 },
         { type: 'deco', kind: 'plant', x: 236 },
@@ -30,14 +30,20 @@
         { type: 'trigger', x: 222, event: 'meeting0900' },
         { type: 'desk', x: 300 },
         { type: 'zombie', x: 325, sit: true, variant: 2 },
+        { type: 'egg', x: 330, egg: 'worker', r: 20 },
         { type: 'pickup', kind: 'coffee', x: 390, y: 118 },
         { type: 'cables', x: 412, w: 26 },
         { type: 'desk', x: 480 }, { type: 'desk', x: 526, bare: true },
         { type: 'mug', x: 520, y: 131 },
         { type: 'egg', x: 520, egg: 'mug', r: 16 },
+        { type: 'laptopLow', x: 538, y: 131 },
+        { type: 'egg', x: 546, egg: 'laptop', r: 12 },
         { type: 'postits', x: 487, y: 108 },
         { type: 'pickup', kind: 'snack', x: 548, y: 104 },
         { type: 'zombie', x: 650, range: 50, variant: 0 },
+        { type: 'glasslogo', x: 590, y: 40 },
+        { type: 'badges', x: 612 },
+        { type: 'egg', x: 612, egg: 'badges', r: 14 },
         { type: 'chair', x: 730, range: 40 },
         { type: 'box', x: 790, w: 18, h: 14 }, { type: 'box', x: 808, w: 18, h: 28 },
         { type: 'pickup', kind: 'coffee', x: 817, y: 98 },
@@ -45,7 +51,8 @@
         { type: 'pickup', kind: 'golden', x: 830, y: 16 },
         { type: 'trigger', x: 840, event: 'printer', at: 910 },
         { type: 'printer', x: 910 },
-        { type: 'deco', kind: 'watercooler', x: 970 },
+        { type: 'coffeeMachine', x: 952 },
+        { type: 'deco', kind: 'watercooler', x: 985 },
         { type: 'zombie', x: 1010, range: 40, variant: 4 },
         { type: 'desk', x: 1080, screenColor: '#7a3c3c' },
         { type: 'pickup', kind: 'badge', x: 1103, y: 112 },
@@ -58,6 +65,8 @@
     {
       room: 'meeting', width: 1120, music: 'office',
       entities: [
+        { type: 'meetingSign', x: 14, y: 92 },
+        { type: 'egg', x: 120, egg: 'meeting', r: 30 },
         { type: 'table', x: 110, w: 130 },
         { type: 'zombie', x: 140, sit: true, variant: 3 },
         { type: 'zombie', x: 215, sit: true, variant: 0 },
@@ -83,9 +92,7 @@
       entities: [
         { type: 'counter', x: 90, w: 80 },
         { type: 'pickup', kind: 'supplies', x: 130, y: 118 },
-        { type: 'deco', kind: 'fridge', x: 190 },
-        { type: 'postits', x: 192, y: 112 },
-        { type: 'egg', x: 200, egg: 'fridge', r: 16 },
+        { type: 'foorban', x: 186 },
         { type: 'zombie', x: 270, range: 30, variant: 3 },
         { type: 'trigger', x: 300, event: 'coffee' },
         { type: 'coffeeMachine', x: 370 },
@@ -118,6 +125,7 @@
         { type: 'box', x: 720, w: 20, h: 16 }, { type: 'box', x: 740, w: 20, h: 32 },
         { type: 'pickup', kind: 'snack', x: 750, y: 102 },
         { type: 'cables', x: 840, w: 24 },
+        { type: 'badges', x: 880 },
         { type: 'zombie', x: 930, range: 35, variant: 0 },
         { type: 'chair', x: 1020, range: 30 },
         { type: 'pickup', kind: 'coffee', x: 1090, y: 120 },

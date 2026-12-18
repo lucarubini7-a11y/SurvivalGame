@@ -15,7 +15,20 @@
     TLC.debug = qs.has('debug');
   } catch (e) { /* ignore */ }
   TLC.playerLook = () => Object.assign({}, TLC.config.player.look, { face: TLC.Avatar.face });
-  TLC.newRun = () => { TLC.runStats = { time: 0, coffees: 0, hits: 0, stomps: 0, checkpoint: 0 }; };
+  TLC.newRun = () => { TLC.runStats = { time: 0, coffees: 0, hits: 0, stomps: 0, checkpoint: 0, score: 0, items: 0, secrets: 0, levelStart: -1, scoreAtStart: 0 }; };
+  // arcade high score: kept only in this browser (localStorage), never sent anywhere
+  TLC.HiScore = {
+    KEY: 'tlc-hiscore',
+    get() { try { return Number(localStorage.getItem(this.KEY)) || 0; } catch (e) { return this.mem || 0; } },
+    /** Save the score if it beats the record. Returns true for a new high score. */
+    submit(score) {
+      if (!score || score <= this.get()) return false;
+      this.mem = score;
+      try { localStorage.setItem(this.KEY, String(score)); } catch (e) { /* private mode: memory only */ }
+      return true;
+    }
+  };
+  TLC.pad = (n, len = 6) => String(Math.max(0, Math.floor(n))).padStart(len, '0');
   TLC.newRun();
   let startLevel = null;
   try { const lv = new URLSearchParams(location.search).get('level'); if (lv) startLevel = Math.max(0, Math.min(3, Number(lv) - 1)); } catch (e) { /* ignore */ }
@@ -63,19 +76,18 @@
   TLC.flash = (color, dur) => { flash = { color, t: dur, dur }; };
   TLC.currentScene = () => currentName;
 
-  const TRANS_TIME = 0.42;
+  const TRANS_TIME = 0.3;
   function drawTransition(k) {
-    // cinematic: letterbox bars close in while the picture fades, with a lime slash
+    // arcade wipe: stepped black blinds sweep across, led by a red scan line
     const e = k * k * (3 - 2 * k);
-    ctx.fillStyle = `rgba(5,6,10,${(e * 0.9).toFixed(3)})`; ctx.fillRect(0, 0, W, H);
-    ctx.fillStyle = '#05060a';
-    ctx.fillRect(0, 0, W, e * (H / 2 + 2)); ctx.fillRect(0, H - e * (H / 2 + 2), W, e * (H / 2 + 2));
-    if (k > 0.15 && k < 0.98) {
-      ctx.fillStyle = C.lime;
-      ctx.save(); ctx.translate(W / 2, H / 2); ctx.rotate(-0.08);
-      ctx.fillRect(-W * e, -1.2, W * 2 * e, 2.4);
-      ctx.restore();
+    const rows = 12, rh = H / rows;
+    ctx.fillStyle = C.ink;
+    for (let i = 0; i < rows; i++) {
+      const d = Math.max(0, Math.min(1, e * 1.6 - (i / rows) * 0.6));
+      const w = Math.ceil(d * 8) / 8 * W; // 8 steps: chunky, not smooth
+      if (w > 0) ctx.fillRect(i % 2 ? W - w : 0, i * rh, w, rh + 0.5);
     }
+    if (k > 0.05 && k < 0.97) { ctx.fillStyle = C.red; ctx.fillRect(0, Math.floor(e * H), W, 1.5); }
   }
 
   /* ---------------- input ---------------- */

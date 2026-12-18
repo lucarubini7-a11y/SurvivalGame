@@ -100,6 +100,17 @@
     },
     door() { noise(0.4, { vol: 0.1, freq: 400 }); tone(220, 0.3, { vol: 0.06, type: 'triangle', slide: 330 }); },
     denied() { tone(220, 0.12, { vol: 0.1, type: 'square' }); tone(196, 0.2, { vol: 0.1, type: 'square', delay: 0.13 }); },
+    // arcade feedback (all synthesised here, nothing sampled)
+    score() { tone(1568, 0.03, { vol: 0.035, type: 'square' }); tone(2093, 0.04, { vol: 0.03, type: 'square', delay: 0.03 }); },
+    notify(kind) {
+      if (kind === 'rare') { [784, 988, 1175, 1568, 1976].forEach((f, i) => tone(f, 0.09, { vol: 0.08, type: 'square', delay: i * 0.055 })); return; }
+      if (kind === 'good') { [659, 880, 1319].forEach((f, i) => tone(f, 0.08, { vol: 0.08, type: 'square', delay: i * 0.06 })); return; }
+      // system: two short low/high arcade chirps
+      tone(440, 0.06, { vol: 0.08, type: 'square' }); tone(880, 0.09, { vol: 0.08, type: 'square', delay: 0.08 });
+    },
+    pour() { noise(0.5, { vol: 0.07, freq: 1800, filter: 'bandpass' }); for (let i = 0; i < 5; i++) tone(500 + i * 90, 0.07, { vol: 0.04, type: 'sine', delay: 0.05 + i * 0.08 }); },
+    fridge() { tone(90, 0.25, { vol: 0.1, type: 'triangle', slide: 60 }); noise(0.18, { vol: 0.06, freq: 2500, filter: 'highpass', delay: 0.05 }); tone(60, 0.6, { vol: 0.04, type: 'sine', delay: 0.1 }); },
+    hiscore() { [523, 659, 784, 1046, 784, 1046, 1319].forEach((f, i) => tone(f, i === 6 ? 0.4 : 0.09, { vol: 0.09, type: 'square', delay: 0.4 + i * 0.09 })); },
     fanfare() {
       const notes = [[72, 0, 0.14], [72, 0.15, 0.14], [72, 0.3, 0.14], [77, 0.45, 0.5], [79, 0.98, 0.14], [81, 1.13, 0.14], [79, 1.28, 0.14], [84, 1.43, 0.9]];
       notes.forEach(([n, d, len]) => { tone(mtof(n), len, { vol: 0.11, delay: d }); tone(mtof(n - 12), len, { vol: 0.07, delay: d, type: 'triangle' }); });

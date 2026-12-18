@@ -49,14 +49,15 @@
       const k = Math.min(1, (t - 0.5) / 0.3);
       const y0 = 12 - (1 - k) * 30;
       X.put('inv-app', '● ' + I.app + ' · NEW INVITE', { x: 160, y: y0, size: 'xs', align: 'center', cls: 'mono caps fit blk on-lime' });
-      X.put('inv-title', I.title, { x: 160, y: y0 + 12, size: 'l', align: 'center', cls: 'head fit blk on-paper shadow-red', rot: -1 });
+      X.put('inv-title', I.title, { x: 160, y: y0 + 12, size: 'l', align: 'center', cls: 'head fit blk on-paper' });
+      if (I.subtitle) X.put('inv-sub', I.subtitle, { x: 160, y: y0 + 29, size: 'xs', align: 'center', cls: 'mono fit red' });
       if (t > 0.9) {
         const lines = 'When: ' + I.when + '\nWhere: ' + I.where + '\nOrganizer: ' + I.organizer;
-        X.put('inv-meta', lines, { x: 160, y: y0 + 40, size: 's', align: 'center', cls: 'mono fit blk on-ink' });
+        X.put('inv-meta', lines, { x: 160, y: y0 + 42, size: 's', align: 'center', cls: 'mono fit blk on-ink' });
         X.put('inv-body', I.body, { x: 160, y: y0 + 78, w: 260, size: 's', align: 'center', cls: 'body bold fit blk on-paper' });
       }
       if (this.answer >= 0) {
-        X.put('inv-answer', I.answers[this.answer], { x: 160, y: 140, size: 'xl', align: 'center', cls: 'stamp', color: this.answer === 2 ? C.red : C.lime, rot: -5 });
+        X.put('inv-answer', I.answers[this.answer], { x: 160, y: 140, size: 'xl', align: 'center', cls: 'stamp', color: this.answer === 2 ? C.red : C.lime });
       }
       this.buttons.forEach((b, i) => TLC.UI.drawButton(ctx, b, t, TLC.focus === i, TLC.UI.hit(b, TLC.Input.pointer)));
     },
@@ -69,13 +70,14 @@
       const k = Math.min(1, (t - 0.5) / 0.3);
       const y0 = 10 - (1 - k) * 30;
       X.put('inv-app', '● ' + I.app + ' · NEW', { x: 90, y: y0, size: 'xs', align: 'center', cls: 'mono caps fit blk on-lime' });
-      X.put('inv-title', I.title, { x: 90, y: y0 + 11, size: 'm', align: 'center', cls: 'head fit blk on-paper shadow-red', rot: -1 });
+      X.put('inv-title', I.title, { x: 90, y: y0 + 11, size: 'm', align: 'center', cls: 'head fit blk on-paper' });
+      if (I.subtitle) X.put('inv-sub', I.subtitle, { x: 90, y: y0 + 26, w: 170, size: 'xs', align: 'center', cls: 'mono red' });
       if (t > 0.9) {
         const lines = 'When: ' + I.when + '\nWhere: ' + I.where + '\nOrganizer: ' + I.organizer;
         X.put('inv-meta', lines, { x: 90, y: y0 + 50, size: 'xs', align: 'center', cls: 'mono fit blk on-ink' });
         X.put('inv-body', I.body, { x: 90, y: y0 + 90, size: 'xs', align: 'center', cls: 'body bold fit blk on-paper' });
       }
-      if (this.answer >= 0) X.put('inv-answer', I.answers[this.answer], { x: 90, y: 140, size: 'l', align: 'center', cls: 'stamp', color: this.answer === 2 ? C.red : C.lime, rot: -5 });
+      if (this.answer >= 0) X.put('inv-answer', I.answers[this.answer], { x: 90, y: 140, size: 'l', align: 'center', cls: 'stamp', color: this.answer === 2 ? C.red : C.lime });
       this.buttons.forEach((b, i) => TLC.UI.drawButton(ctx, b, t, TLC.focus === i, TLC.UI.hit(b, TLC.Input.pointer)));
     }
   };
