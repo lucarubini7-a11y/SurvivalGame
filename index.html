@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#05060d">
+  <meta name="description" content="The Last Colleague - a zombie apocalypse survival test.">
+  <title>The Last Colleague · Zombie Survival Test</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Crect width='8' height='8' fill='%231a1c2c'/%3E%3Crect x='1' y='1' width='6' height='6' fill='%237ed957'/%3E%3Crect x='2' y='3' width='1' height='1' fill='%23ff004d'/%3E%3Crect x='5' y='3' width='1' height='1' fill='%23ff004d'/%3E%3Crect x='2' y='5' width='4' height='1' fill='%231a1c2c'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="stage">
+    <canvas id="game" width="320" height="180" aria-label="The Last Colleague, a zombie office survival adventure. Arrow keys to move, Space to jump, E to interact."></canvas>
+    <div class="crt" aria-hidden="true"></div>
+  </div>
+  <noscript><p class="noscript">This game needs JavaScript. Even the zombies have it enabled.</p></noscript>
+
+  <!-- Order matters: config first, main last. No modules, so it also runs from file:// -->
+  <script src="js/config.js"></script>
+  <script src="js/text.js"></script>
+  <script src="js/art/core.js"></script>
+  <script src="js/art/pixel.js"></script>
+  <script src="js/art/characters.js"></script>
+  <script src="js/art/props.js"></script>
+  <script src="js/art/office.js"></script>
+  <script src="js/art/rooms.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/fx.js"></script>
+  <script src="js/input.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/levels.js"></script>
+  <script src="js/events.js"></script>
+  <script>window.TLC.scenes = window.TLC.scenes || {};</script>
+  <script src="js/scenes/title.js"></script>
+  <script src="js/scenes/profile.js"></script>
+  <script src="js/scenes/zombiecall.js"></script>
+  <script src="js/scenes/levelintro.js"></script>
+  <script src="js/scenes/play.js"></script>
+  <script src="js/scenes/gameover.js"></script>
+  <script src="js/scenes/invite.js"></script>
+  <script src="js/scenes/transmission.js"></script>
+  <script src="js/scenes/rescue.js"></script>
+  <script src="js/scenes/ending.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
