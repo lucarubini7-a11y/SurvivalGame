@@ -244,6 +244,11 @@
       r.lean = 0.25;
       r.arms = [{ a: 1.5, bend: 0.1 }, { a: 1.6, bend: 0 }];
       r.legs = [{ a: -0.4, bend: 0.1 }, { a: 0.35, bend: 0.5 }];
+    } else if (pose === 'sit') {
+      // relaxed on the yellow sofa (draw with the hip on the seat: y = seat + 15.5)
+      r.lean = -0.14; r.bob = sin(t * 1.5) * 0.25; r.headTilt = -0.08;
+      r.legs = [{ a: 1.45, bend: 1.4 }, { a: 1.6, bend: 1.5 }];
+      r.arms = [{ a: 0.7, bend: 1.0 }, { a: 1.0, bend: 0.7 }];
     } else if (pose === 'bang') {
       const k = sin(t * 18);
       r.lean = 0.1;

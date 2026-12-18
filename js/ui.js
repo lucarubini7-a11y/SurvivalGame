@@ -7,7 +7,7 @@
     /** Creates a centred button definition (hit area in game pixels). */
     button(label, y, action, o = {}) {
       const w = Math.max(o.minW || 0, o.big ? Math.round(String(label).length * 7.6 + 44) : TLC.UI.buttonWidth(label));
-      const x = o.x !== undefined ? o.x : Math.round(160 - w / 2);
+      const x = o.x !== undefined ? o.x : Math.round(TLC.W / 2 - w / 2);
       return { x, y, w, h: o.big ? 24 : 17, label, action, style: o.style || 'primary', big: !!o.big };
     },
     buttonWidth(label) { return Math.round(String(label).length * 5.4 + 24); },
@@ -43,7 +43,28 @@
       TLC.Text.put('banner', text, { x: 160, y, w: 250, align: 'center', size: 'm', cls: 'tape', box: color, rot: -1.5 });
     },
 
-    darken(ctx, a) { ctx.fillStyle = `rgba(13,13,13,${a})`; ctx.fillRect(0, 0, 320, 180); }
+    /** Portrait screens: draw a 180-unit-tall piece of artwork at y (clipped). */
+    artBox(ctx, y, draw, h = 180) {
+      ctx.save(); ctx.translate(0, y);
+      ctx.beginPath(); ctx.rect(0, 0, TLC.W, h); ctx.clip();
+      draw(); ctx.restore();
+    },
+
+    /** Stack buttons vertically, centred (portrait). */
+    stack(btns, y, gap = 6) {
+      btns.forEach((b, i) => { b.x = Math.round(TLC.W / 2 - b.w / 2); b.y = y + i * (b.h + gap); b.rot = 0; });
+      return btns;
+    },
+
+    /** Lay buttons side by side, centred. */
+    row(btns, y, gap = 12) {
+      const total = btns.reduce((s, b) => s + b.w, 0) + gap * (btns.length - 1);
+      let x = Math.round(TLC.W / 2 - total / 2);
+      btns.forEach(b => { b.x = x; b.y = y; x += b.w + gap; });
+      return btns;
+    },
+
+    darken(ctx, a) { ctx.fillStyle = `rgba(13,13,13,${a})`; ctx.fillRect(0, 0, TLC.W, TLC.H); }
   };
 
   /** Text drawn inside the artwork (whiteboards, van, floating points). Real fonts, crisp at any scale. */

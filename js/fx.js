@@ -5,7 +5,8 @@
   const texts = [];
 
   const FX = {
-    clear() { parts.length = 0; texts.length = 0; },
+    floorY: 0,
+    clear() { parts.length = 0; texts.length = 0; FX.floorY = 0; },
 
     /** burst(x, y, count, colors, { speed, up, grav, life, size, spread }) */
     burst(x, y, n, colors, o = {}) {
@@ -43,7 +44,7 @@
         p.vy += p.g * dt;
         if (p.spin) p.vx *= 0.985;
         p.x += p.vx * dt; p.y += p.vy * dt;
-        if (p.floor !== false && p.y > 178) { p.y = 178; p.vy *= -0.3; p.vx *= 0.7; }
+        if (p.floor !== false && p.y > (FX.floorY || 178)) { p.y = FX.floorY || 178; p.vy *= -0.3; p.vx *= 0.7; }
       }
       for (let i = texts.length - 1; i >= 0; i--) {
         const t = texts[i];

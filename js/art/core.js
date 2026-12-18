@@ -22,10 +22,10 @@
     white: '#f1ede4', text2: '#dcd6c8', yellow: '#ffd23f', cyan: '#7fe7ff', outline: '#0d0d0d'
   };
 
-  TLC.makeCanvas = function (w, h) {
+  TLC.makeCanvas = function (w, h, opts) {
     const c = document.createElement('canvas');
     c.width = Math.max(1, Math.round(w)); c.height = Math.max(1, Math.round(h));
-    return [c, c.getContext('2d')];
+    return [c, c.getContext('2d', opts)];
   };
 
   /* -------- path helpers -------- */

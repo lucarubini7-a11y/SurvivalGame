@@ -26,7 +26,7 @@
     init(canvas, h) {
       const toGame = e => {
         const r = canvas.getBoundingClientRect();
-        return { x: (e.clientX - r.left) / r.width * 320, y: (e.clientY - r.top) / r.height * 180 };
+        return { x: (e.clientX - r.left) / r.width * TLC.W, y: (e.clientY - r.top) / r.height * TLC.H };
       };
       const set = (name, down) => {
         if (!(name in held)) { if (down) h.control(name, true); return; }

@@ -46,6 +46,22 @@
 
     render(ctx) {
       const t = this.t, X = TLC.Text, T = TLC.config.text;
+      if (TLC.portrait) {
+        // phones held upright: the same street, framed on the action
+        ctx.fillStyle = C.ink; ctx.fillRect(0, 0, 180, 320);
+        TLC.UI.artBox(ctx, 92, () => { ctx.translate(-60, 0); TLC.Rooms.setView(320); this.drawStreet(ctx); TLC.Rooms.setView(180); });
+        ctx.fillStyle = C.lime; ctx.fillRect(0, 91, 180, 2); ctx.fillRect(0, 272, 180, 2);
+        if (t > 0.6 && t < 3) { if (Math.floor(t * 5) % 2 === 0) X.put('banner', T.rescueBanner, { x: 90, y: 40, w: 170, align: 'center', size: 's', cls: 'tape', box: C.lime, rot: -1.5 }); }
+        if (t > 5.8) X.put('rs-sup', 'EMERGENCY SUPPLIES: DELIVERED', { x: 90, y: 24, size: 'l', align: 'center', cls: 'head fit blk on-lime shadow-red', rot: -2, chars: (t - 5.8) * 24 });
+        return;
+      }
+      this.drawStreet(ctx);
+      if (t > 0.6 && t < 3) TLC.UI.banner(ctx, T.rescueBanner, 22, C.lime, t);
+      if (t > 5.8) X.put('rs-sup', 'EMERGENCY SUPPLIES: DELIVERED', { x: 160, y: 30, size: 'xl', align: 'center', cls: 'head fit blk on-lime shadow-red', rot: -2, chars: (t - 5.8) * 24 });
+    },
+
+    drawStreet(ctx) {
+      const t = this.t, T = TLC.config.text;
       TLC.Rooms.drawBack(ctx, 'street', t * 4, t);
       // the office building we just escaped from
       A.box(ctx, -10, 40, 42, 120, 0, '#2b3240', C.line, 1);
@@ -83,8 +99,6 @@
       if (turned && !party && Math.floor(t * 3) % 2) TLC.ctext(ctx, '?!', this.px, GROUND - 56, { size: 10, color: C.paper, outline: C.ink, align: 'center' });
       TLC.FX.render(ctx);
       TLC.Rooms.drawLight(ctx, 'street', t * 4, t);
-      if (t > 0.6 && t < 3) TLC.UI.banner(ctx, T.rescueBanner, 22, C.lime, t);
-      if (t > 5.8) X.put('rs-sup', 'EMERGENCY SUPPLIES: DELIVERED', { x: 160, y: 30, size: 'xl', align: 'center', cls: 'head fit blk on-lime shadow-red', rot: -2, chars: (t - 5.8) * 24 });
     }
   };
 })();

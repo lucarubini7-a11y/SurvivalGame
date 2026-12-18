@@ -5,6 +5,7 @@
   const TLC = window.TLC;
   const C = TLC.C, A = TLC.Art;
   const RES = 3, H = 180, FLOOR = 150;
+  let VW = 320;
   const cache = {};
   const rnd = s => { const x = Math.sin(s * 127.1) * 43758.5453; return x - Math.floor(x); };
 
@@ -100,9 +101,7 @@
         g.beginPath(); g.moveTo(84, 78); g.lineTo(112, 56); g.stroke();
         TLC.ctext(g, 'RUN', 128, 64, { font: 'head', size: 12, color: C.red });
         poster(g, 196, 40, 40, 30, '#e9e4d8', [['Q4 OKRs', 6], ['1. SURVIVE', 4, 'mono'], ['2. SYNERGY', 4, 'mono'], ['3. ???', 4, 'mono']], 0.04);
-        poster(g, 300, 60, 24, 30, C.lime, [['EMPLOYEE', 3.6], ['OF THE', 3.2], ['MONTH', 4.2]], 0.08);
-        A.box(g, 305, 70, 14, 14, 1, '#6b7280', null);
-        TLC.ctext(g, '?', 312, 71, { font: 'head', size: 11, color: C.ink, align: 'center' });
+        poster(g, 300, 58, 30, 22, C.lime, [['INBOX', 5], ['ZERO', 7], ['(lol)', 3.6, 'mono']], 0.08);
         // wall clock
         A.circle(g, 170, 34, 7, C.paper, C.line, 1);
         g.strokeStyle = C.line; g.lineWidth = 0.8; g.beginPath(); g.moveTo(170, 34); g.lineTo(170, 29); g.moveTo(170, 34); g.lineTo(174, 35); g.stroke();
@@ -215,35 +214,35 @@
 
   const FLOORS = {
     openspace(g, cam, t) {
-      g.fillStyle = '#323847'; g.fillRect(0, FLOOR, 320, 30);
+      g.fillStyle = '#323847'; g.fillRect(0, FLOOR, VW, 30);
       g.fillStyle = 'rgba(255,255,255,0.03)';
-      for (let x = -((cam) % 24); x < 320; x += 24) g.fillRect(x, FLOOR, 12, 30);
-      g.fillStyle = '#3a4252'; g.fillRect(0, FLOOR, 320, 1.2);
+      for (let x = -((cam) % 24); x < VW; x += 24) g.fillRect(x, FLOOR, 12, 30);
+      g.fillStyle = '#3a4252'; g.fillRect(0, FLOOR, VW, 1.2);
     },
     meeting(g, cam) {
-      g.fillStyle = '#4b3527'; g.fillRect(0, FLOOR, 320, 30);
+      g.fillStyle = '#4b3527'; g.fillRect(0, FLOOR, VW, 30);
       g.strokeStyle = 'rgba(0,0,0,0.3)'; g.lineWidth = 0.6;
-      for (let y = FLOOR + 5; y < 180; y += 5) { g.beginPath(); g.moveTo(0, y); g.lineTo(320, y); g.stroke(); }
-      for (let x = -((cam) % 30); x < 320; x += 30) { g.beginPath(); g.moveTo(x, FLOOR); g.lineTo(x, 180); g.stroke(); }
-      g.fillStyle = '#6b4a36'; g.fillRect(0, FLOOR, 320, 1.2);
+      for (let y = FLOOR + 5; y < 180; y += 5) { g.beginPath(); g.moveTo(0, y); g.lineTo(VW, y); g.stroke(); }
+      for (let x = -((cam) % 30); x < VW; x += 30) { g.beginPath(); g.moveTo(x, FLOOR); g.lineTo(x, 180); g.stroke(); }
+      g.fillStyle = '#6b4a36'; g.fillRect(0, FLOOR, VW, 1.2);
     },
     kitchen(g, cam) {
-      for (let y = FLOOR; y < 180; y += 6) for (let x = -((cam) % 12); x < 320; x += 6) {
+      for (let y = FLOOR; y < 180; y += 6) for (let x = -((cam) % 12); x < VW; x += 6) {
         g.fillStyle = ((Math.floor((x + cam) / 6) + Math.floor(y / 6)) % 2) ? '#2f3440' : '#c9c4b8';
         g.fillRect(x, y, 6, 6);
       }
-      g.fillStyle = 'rgba(10,12,18,0.45)'; g.fillRect(0, FLOOR, 320, 30);
-      g.fillStyle = '#4a5060'; g.fillRect(0, FLOOR, 320, 1.2);
+      g.fillStyle = 'rgba(10,12,18,0.45)'; g.fillRect(0, FLOOR, VW, 30);
+      g.fillStyle = '#4a5060'; g.fillRect(0, FLOOR, VW, 1.2);
     },
     escape(g, cam) {
-      g.fillStyle = '#2a2d34'; g.fillRect(0, FLOOR, 320, 30);
-      for (let x = -((cam) % 16); x < 320; x += 16) { g.fillStyle = '#e0b22a'; A.poly(g, [[x, FLOOR + 1], [x + 6, FLOOR + 1], [x + 3, FLOOR + 5], [x - 3, FLOOR + 5]], '#e0b22a'); }
-      g.fillStyle = '#16181d'; g.fillRect(0, FLOOR + 5, 320, 1);
+      g.fillStyle = '#2a2d34'; g.fillRect(0, FLOOR, VW, 30);
+      for (let x = -((cam) % 16); x < VW; x += 16) { g.fillStyle = '#e0b22a'; A.poly(g, [[x, FLOOR + 1], [x + 6, FLOOR + 1], [x + 3, FLOOR + 5], [x - 3, FLOOR + 5]], '#e0b22a'); }
+      g.fillStyle = '#16181d'; g.fillRect(0, FLOOR + 5, VW, 1);
     },
     street(g, cam) {
-      g.fillStyle = '#2a2830'; g.fillRect(0, FLOOR, 320, 30);
-      g.fillStyle = '#8a8590'; g.fillRect(0, FLOOR, 320, 3);
-      for (let x = -((cam) % 40); x < 320; x += 40) { g.fillStyle = '#e8e2d0'; g.fillRect(x, FLOOR + 16, 20, 2); }
+      g.fillStyle = '#2a2830'; g.fillRect(0, FLOOR, VW, 30);
+      g.fillStyle = '#8a8590'; g.fillRect(0, FLOOR, VW, 3);
+      for (let x = -((cam) % 40); x < VW; x += 40) { g.fillStyle = '#e8e2d0'; g.fillRect(x, FLOOR + 16, 20, 2); }
     }
   };
 
@@ -260,26 +259,29 @@
     return cache[name];
   }
 
-  let vignette = null;
+  const vignettes = {};
   function getVignette() {
-    if (!vignette) {
-      vignette = layer(320, g => {
-        const gr = g.createRadialGradient(160, 92, 60, 160, 92, 210);
+    if (!vignettes[VW]) {
+      vignettes[VW] = layer(VW, g => {
+        const gr = g.createRadialGradient(VW / 2, 92, VW * 0.19, VW / 2, 92, VW * 0.66);
         gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(1, 'rgba(0,0,0,0.55)');
-        g.fillStyle = gr; g.fillRect(0, 0, 320, 180);
+        g.fillStyle = gr; g.fillRect(0, 0, VW, 180);
       });
     }
-    return vignette.c;
+    return vignettes[VW].c;
   }
 
   function tiled(g, L, offset) {
     const w = L.w;
     let x = -(((offset % w) + w) % w);
-    for (; x < 320; x += w) g.drawImage(L.c, x, 0, w, H);
+    for (; x < VW; x += w) g.drawImage(L.c, x, 0, w, H);
   }
 
   TLC.Rooms = {
     FLOOR,
+    /** Width of the world view in game units (320 landscape, 180 portrait). */
+    setView(w) { VW = w; },
+    get viewW() { return VW; },
     rebuild() { Object.keys(cache).forEach(k => delete cache[k]); },
     /** Background: far + mid layers, ceiling and floor. cam = world x of the screen's left edge. */
     drawBack(g, name, cam, t) {
@@ -288,9 +290,9 @@
       tiled(g, R.mid, cam * 0.6);
       // ceiling with light panels
       if (name !== 'street') {
-        g.fillStyle = '#14171f'; g.fillRect(0, 0, 320, 14);
+        g.fillStyle = '#14171f'; g.fillRect(0, 0, VW, 14);
         const M = MOOD[name];
-        for (let wx = Math.floor(cam / M.every) * M.every; wx < cam + 340; wx += M.every) {
+        for (let wx = Math.floor(cam / M.every) * M.every; wx < cam + VW + 20; wx += M.every) {
           const sx = wx - cam + 20;
           const on = lampOn(wx, t, M.flicker);
           g.fillStyle = on ? `rgb(${M.lamp.join(',')})` : '#3a3f4b';
@@ -305,7 +307,7 @@
       if (M.lamp) {
         g.save();
         g.globalCompositeOperation = 'lighter';
-        for (let wx = Math.floor(cam / M.every) * M.every; wx < cam + 340; wx += M.every) {
+        for (let wx = Math.floor(cam / M.every) * M.every; wx < cam + VW + 20; wx += M.every) {
           if (!lampOn(wx, t, M.flicker)) continue;
           const sx = wx - cam + 33;
           const gr = g.createLinearGradient(0, 14, 0, FLOOR + 6);
@@ -316,15 +318,15 @@
         }
         g.restore();
       }
-      g.fillStyle = M.tint; g.fillRect(0, 0, 320, 180);
+      g.fillStyle = M.tint; g.fillRect(0, 0, VW, 180);
       if (M.alarm || o.alarm) {
         const a = Math.max(0, Math.sin(t * 4)) * 0.14;
-        g.fillStyle = `rgba(255,30,20,${a.toFixed(3)})`; g.fillRect(0, 0, 320, 180);
+        g.fillStyle = `rgba(255,30,20,${a.toFixed(3)})`; g.fillRect(0, 0, VW, 180);
       }
       // dust motes
       g.fillStyle = 'rgba(241,237,228,0.35)';
       for (let i = 0; i < 18; i++) {
-        const x = ((rnd(i) * 360 + t * (4 + rnd(i + 9) * 6) - cam * 0.9) % 340 + 340) % 340 - 10;
+        const x = ((rnd(i) * 360 + t * (4 + rnd(i + 9) * 6) - cam * 0.9) % (VW + 20) + VW + 20) % (VW + 20) - 10;
         const y = 20 + ((rnd(i + 3) * 130 + Math.sin(t + i) * 6) % 130);
         g.fillRect(x, y, 0.7, 0.7);
       }
@@ -332,9 +334,9 @@
         // battery at 1%: only a small circle of light around the player
         const gr = g.createRadialGradient(o.dark.x, o.dark.y, 14, o.dark.x, o.dark.y, 70);
         gr.addColorStop(0, 'rgba(3,4,8,0)'); gr.addColorStop(1, `rgba(3,4,8,${0.93 * o.dark.k})`);
-        g.fillStyle = gr; g.fillRect(0, 0, 320, 180);
+        g.fillStyle = gr; g.fillRect(0, 0, VW, 180);
       }
-      g.drawImage(getVignette(), 0, 0, 320, 180);
+      g.drawImage(getVignette(), 0, 0, VW, 180);
     }
   };
 

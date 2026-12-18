@@ -6,35 +6,53 @@
      zombie {x,range,sit,variant} · pickup {kind,x,y}
      coffeeMachine {x} · fiveMinutes {x} · deco {kind,x}
      trigger {x,event}  starts an office event when the player passes x
-     door {x,type,needs}  the end of the level ('badge' | 'supplies')            */
+     door {x,type2,needs}  the end of the level ('badge' | 'supplies'); type2 'elevator' = finale
+     Publicis Sapient office: elevator {x,display} · sofa {x,final} (E = sit: energy + checkpoint)
+       logo {x,y} sign with the original logo · reception {x} · eotm {x,y} · postits {x,y}
+       mug {x,y} · laptop {x,y} · egg {x,egg,r} (easter egg line, config.office.eggs)
+     start: the player's x at the beginning of the level                               */
 (function () {
   const TLC = window.TLC;
   TLC.LEVELS = [
     {
-      room: 'openspace', width: 1300, music: 'office',
+      room: 'openspace', width: 1450, music: 'office', start: 140,
       entities: [
-        { type: 'deco', kind: 'plant', x: 40 },
-        { type: 'trigger', x: 70, event: 'meeting0900' },
-        { type: 'desk', x: 150 },
-        { type: 'zombie', x: 175, sit: true, variant: 2 },
-        { type: 'pickup', kind: 'coffee', x: 240, y: 118 },
-        { type: 'cables', x: 262, w: 26 },
-        { type: 'desk', x: 330 }, { type: 'desk', x: 376, bare: true },
-        { type: 'pickup', kind: 'snack', x: 398, y: 104 },
-        { type: 'zombie', x: 500, range: 50, variant: 0 },
-        { type: 'chair', x: 580, range: 40 },
-        { type: 'box', x: 640, w: 18, h: 14 }, { type: 'box', x: 658, w: 18, h: 28 },
-        { type: 'pickup', kind: 'coffee', x: 667, y: 98 },
-        { type: 'trigger', x: 690, event: 'printer', at: 760 },
-        { type: 'printer', x: 760 },
-        { type: 'deco', kind: 'watercooler', x: 820 },
-        { type: 'zombie', x: 860, range: 40, variant: 4 },
-        { type: 'desk', x: 930, screenColor: '#7a3c3c' },
-        { type: 'pickup', kind: 'badge', x: 953, y: 112 },
-        { type: 'cables', x: 1010, w: 24 },
-        { type: 'zombie', x: 1080, sit: true, variant: 1 },
-        { type: 'deco', kind: 'plant', x: 1190 },
-        { type: 'door', x: 1240, type2: 'office', needs: 'badge' }
+        // reception: elevator (out of service), the yellow sofa, the logo sign
+        { type: 'wall', x: -10, w: 250 },
+        { type: 'elevator', x: 12, display: 'out' },
+        { type: 'egg', x: 70, egg: 'elevatorOutQuip', r: 40 },
+        { type: 'sofa', x: 62 },
+        { type: 'reception', x: 168 },
+        { type: 'logo', x: 167, y: 40 },
+        { type: 'deco', kind: 'plant', x: 236 },
+        { type: 'eotm', x: 262, y: 56 },
+        { type: 'egg', x: 275, egg: 'eotm', r: 18 },
+        { type: 'trigger', x: 222, event: 'meeting0900' },
+        { type: 'desk', x: 300 },
+        { type: 'zombie', x: 325, sit: true, variant: 2 },
+        { type: 'pickup', kind: 'coffee', x: 390, y: 118 },
+        { type: 'cables', x: 412, w: 26 },
+        { type: 'desk', x: 480 }, { type: 'desk', x: 526, bare: true },
+        { type: 'mug', x: 520, y: 131 },
+        { type: 'egg', x: 520, egg: 'mug', r: 16 },
+        { type: 'postits', x: 487, y: 108 },
+        { type: 'pickup', kind: 'snack', x: 548, y: 104 },
+        { type: 'zombie', x: 650, range: 50, variant: 0 },
+        { type: 'chair', x: 730, range: 40 },
+        { type: 'box', x: 790, w: 18, h: 14 }, { type: 'box', x: 808, w: 18, h: 28 },
+        { type: 'pickup', kind: 'coffee', x: 817, y: 98 },
+        // the secret: double jump from the top of the boxes
+        { type: 'pickup', kind: 'golden', x: 830, y: 16 },
+        { type: 'trigger', x: 840, event: 'printer', at: 910 },
+        { type: 'printer', x: 910 },
+        { type: 'deco', kind: 'watercooler', x: 970 },
+        { type: 'zombie', x: 1010, range: 40, variant: 4 },
+        { type: 'desk', x: 1080, screenColor: '#7a3c3c' },
+        { type: 'pickup', kind: 'badge', x: 1103, y: 112 },
+        { type: 'cables', x: 1160, w: 24 },
+        { type: 'zombie', x: 1230, sit: true, variant: 1 },
+        { type: 'deco', kind: 'plant', x: 1340 },
+        { type: 'door', x: 1390, type2: 'office', needs: 'badge' }
       ]
     },
     {
@@ -44,6 +62,8 @@
         { type: 'zombie', x: 140, sit: true, variant: 3 },
         { type: 'zombie', x: 215, sit: true, variant: 0 },
         { type: 'pickup', kind: 'coffee', x: 175, y: 116 },
+        { type: 'laptop', x: 194, y: 134 },
+        { type: 'egg', x: 205, egg: 'camoff', r: 22 },
         { type: 'trigger', x: 290, event: 'call' },
         { type: 'chair', x: 400, range: 45 },
         { type: 'zombie', x: 520, range: 40, variant: 1 },
@@ -64,6 +84,8 @@
         { type: 'counter', x: 90, w: 80 },
         { type: 'pickup', kind: 'supplies', x: 130, y: 118 },
         { type: 'deco', kind: 'fridge', x: 190 },
+        { type: 'postits', x: 192, y: 112 },
+        { type: 'egg', x: 200, egg: 'fridge', r: 16 },
         { type: 'zombie', x: 270, range: 30, variant: 3 },
         { type: 'trigger', x: 300, event: 'coffee' },
         { type: 'coffeeMachine', x: 370 },
@@ -85,7 +107,7 @@
       ]
     },
     {
-      room: 'escape', width: 1500, music: 'escape', horde: true,
+      room: 'escape', width: 1620, music: 'escape', horde: true,
       entities: [
         { type: 'box', x: 210, w: 20, h: 18 },
         { type: 'cables', x: 300, w: 26 },
@@ -101,7 +123,12 @@
         { type: 'pickup', kind: 'coffee', x: 1090, y: 120 },
         { type: 'box', x: 1150, w: 22, h: 18 },
         { type: 'fiveMinutes', x: 1300 },
-        { type: 'door', x: 1440, type2: 'exit' }
+        // the lobby: the yellow sofa next to the elevator, the way out
+        { type: 'wall', x: 1384, w: 250 },
+        { type: 'deco', kind: 'plant', x: 1404 },
+        { type: 'sofa', x: 1440, final: true },
+        { type: 'logo', x: 1439, y: 56 },
+        { type: 'door', x: 1540, type2: 'elevator' }
       ]
     }
   ];

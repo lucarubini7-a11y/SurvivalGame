@@ -105,7 +105,7 @@ window.GAME_CONFIG = {
     { name: "OPEN SPACE",    tagline: "Hot desking, cold bodies.",        objective: "Find your badge and reach the door" },
     { name: "MEETING ROOM",  tagline: "This meeting could have been an email.", objective: "Get out of the meeting room" },
     { name: "OFFICE KITCHEN", tagline: "Someone microwaved fish. Again.", objective: "Grab 3 emergency supplies (there are 4)" },
-    { name: "THE ESCAPE",    tagline: "The emergency exit. Finally.",     objective: "Reach the emergency exit" }
+    { name: "THE ESCAPE",    tagline: "The elevator works again. Allegedly.", objective: "Reach the elevator by the yellow sofa" }
   ],
 
   /* ---------------- Office events ---------------- */
@@ -174,7 +174,29 @@ window.GAME_CONFIG = {
     "Walk it off. Quickly. Please.",
     "That's not the kind of bite-size update we wanted."
   ],
-  pickupLabels: { coffee: "+COFFEE", snack: "+SNACK", badge: "BADGE!", charger: "CHARGER!", supplies: "SUPPLIES!" },
+  pickupLabels: { coffee: "+COFFEE", snack: "+SNACK", badge: "BADGE!", charger: "CHARGER!", supplies: "SUPPLIES!", golden: "SECRET!" },
+
+  /* ---------------- The office (Publicis Sapient) ---------------- */
+  // {name} is replaced with the player's name.
+  office: {
+    elevatorOut: "OUT OF SERVICE",
+    elevatorOutQuip: "The elevator is out of service. Of course it is. Take the long way.",
+    sofaPrompt: "[E] SIT ON THE YELLOW SOFA",
+    sofaSit: "Ahh, the yellow sofa. Energy restored.",
+    sofaBusy: "Five more minutes...",
+    liftCalled: "Elevator called. Come on, come on, come on...",
+    hordeSofa: "Even zombies can't resist the yellow sofa.",
+    liftOpen: "GOING DOWN. Hold the door? NO.",
+    // easter eggs: shown once, when you walk past them
+    eggs: {
+      eotm: "Employee of the month: {name}. Nobody else applied.",
+      mug: "{name}'s mug. Nobody touches {name}'s mug. Not even zombies.",
+      postits: "Post-its: 'circle back', 'follow up', 'BRAINS'.",
+      camoff: "A zombie in a call. Camera off. Still on mute.",
+      fridge: "Fridge note: 'Label your food.' The zombies didn't.",
+      golden: "SECRET: the legendary golden coffee. Full hearts, full energy."
+    }
+  },
 
   /* ---------------- The rescue team (ending) ---------------- */
   // Up to 4 colleagues arrive with the van. "name" is optional:
