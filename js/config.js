@@ -3,8 +3,9 @@
    ---------------------------------------------------------------------
    Everything you may want to personalise lives in this file:
    name, avatar, stats, texts, jokes, items, obstacles and the ending.
-   Text is drawn with a pixel font: letters are shown in UPPERCASE and
-   accents are removed automatically (È -> E).
+   Big titles (THE LAST COLLEAGUE, GAME OVER, ...) and the player's name
+   use the pixel font: shown in UPPERCASE, accents removed (È -> E).
+   All other texts are normal readable text: write them as you like.
    Tip: you can also override the name from the URL: index.html?name=Marco
    ===================================================================== */
 window.GAME_CONFIG = {
@@ -53,9 +54,9 @@ window.GAME_CONFIG = {
     startButton: "START SURVIVAL TEST",
 
     profileHeader: "SUBJECT PROFILE",
-    readyButton: "I'M READY (NOT REALLY)",
+    readyButton: "I'm ready (not really)",
 
-    controlsHint: "SPACE / TAP = JUMP    TWICE = DOUBLE JUMP",
+    controlsHint: "Space or tap to jump · again in the air to double jump",
     ready: "READY?",
     go: "RUN!",
 
@@ -76,7 +77,7 @@ window.GAME_CONFIG = {
     missionTitle: "MISSION COMPLETED",
     missionSubtitle: "YOU ARE NOT ALONE.",
     finalMessage: "We don't know how long you'll last out there. But you'll be first on our supply delivery list.",
-    signature: "- YOUR TEAM",
+    signature: "— Your team",
     playAgain: "PLAY AGAIN",
     startOver: "START OVER",
 
@@ -85,7 +86,7 @@ window.GAME_CONFIG = {
     allHandsWarning: "WARNING: ALL-HANDS MEETING AHEAD",
     allHandsQuip: "Nobody escapes the all-hands meeting.",
     shieldBanner: "WORK FROM HOME SHIELD!",
-    paused: "PAUSED - TAP TO CONTINUE"
+    paused: "Paused · tap to continue"
   },
 
   /* ---------------- Jokes shown while running ---------------- */

@@ -61,8 +61,7 @@
       TLC.UI.panel(ctx, 18, 22, 284, 138, C.zombie, 'rgba(5,12,8,0.92)');
       const on = Math.floor(t * 3) % 2 === 0;
       ctx.fillStyle = on ? C.red : '#5a0020'; ctx.fillRect(28, 32, 6, 6);
-      TLC.Font.draw(ctx, T.transmissionTitle, 166, 31, { scale: 1, color: C.zombie, align: 'center' });
-      TLC.Font.draw(ctx, T.transmissionTitle, 166, 31, { scale: 1, color: C.lime, align: 'center', chars: Math.max(0, (t - 1.2) * 40) });
+      TLC.Text.put('tr-title', T.transmissionTitle, { x: 166, y: 28.5, w: 220, align: 'center', color: C.lime, cls: 'mono caps', chars: Math.max(0, (t - 1.2) * 40) });
       // signal bars
       for (let i = 0; i < 4; i++) {
         const lit = i < 1 + Math.floor(((t * 3) % 4));
@@ -70,24 +69,20 @@
         ctx.fillRect(280 + i * 4, 38 - (i + 1) * 2, 3, (i + 1) * 2);
       }
       ctx.fillStyle = C.zombieDark; ctx.fillRect(26, 44, 268, 1);
-      TLC.Font.draw(ctx, 'FROM: THE TEAM   TO: ' + TLC.config.player.name, 28, 50, { color: C.zombieShade });
+      TLC.Text.put('tr-from', 'FROM: THE TEAM    TO: ' + TLC.config.player.name, { x: 28, y: 47.5, w: 260, color: C.zombieShade, cls: 'mono caps' });
 
-      let y = 64;
+      // typewriter: every line starts at its own time
+      let body = '', chars = 0;
       T.transmissionLines.forEach((line, i) => {
+        const l = '> ' + line;
+        const sep = i ? '\n\n' : '';
+        body += sep + l;
         const start = this.lineStart[i];
-        if (t < start) return;
-        const wrapped = TLC.Font.wrap('> ' + line, 264, TLC.Font.BODY);
-        let remaining = (t - start) * CPS;
-        wrapped.forEach(w => {
-          TLC.Font.draw(ctx, w, 28, y, { color: C.lime, chars: remaining, scale: TLC.Font.BODY });
-          remaining -= w.length + 1;
-          y += 15;
-        });
-        y += 6;
+        if (t >= start) chars += sep.length + Math.min(l.length, (t - start) * CPS);
       });
-      if (Math.floor(t * 3) % 2 === 0) { ctx.fillStyle = C.lime; ctx.fillRect(28, y, 7, 10); }
+      TLC.Text.put('tr-body', body, { x: 28, y: 62, w: 264, size: 'm', color: C.lime, cls: 'mono', chars });
       if (t > this.endAt && Math.floor(t * 2) % 2) {
-        TLC.Font.draw(ctx, 'STAND BY...', 290, 146, { color: C.zombie, align: 'right' });
+        TLC.Text.put('tr-standby', 'STAND BY…', { x: 290, y: 143, w: 100, align: 'right', color: C.zombie, cls: 'mono' });
       }
     }
   };

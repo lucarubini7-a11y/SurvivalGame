@@ -86,3 +86,70 @@ body {
 }
 
 @keyframes blink { to { visibility: hidden; } }
+
+/* ------------------------------------------------------------------
+   Text layer (js/text.js): readable HTML text over the pixel art.
+   All sizes are in game pixels (--u = screen pixels per game pixel),
+   so text scales with the game on every screen.
+   Change --font to restyle every text at once.
+   ------------------------------------------------------------------ */
+#ui {
+  --u: 1px;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  font-family: var(--font);
+  font-weight: 700;
+  color: #f4f4f4;
+  transition: opacity 0.12s linear;
+}
+
+#ui .t {
+  position: absolute;
+  left: calc(var(--x) * var(--u));
+  top: calc(var(--y) * var(--u));
+  width: calc(var(--w) * var(--u));
+  line-height: 1.25;
+  letter-spacing: 0.01em;
+  text-shadow: 0 calc(0.6 * var(--u)) 0 #05060d, 0 0 calc(1.5 * var(--u)) #05060d;
+  overflow-wrap: break-word;
+  white-space: pre-line;
+}
+#ui .t[hidden] { display: none; }
+#ui .ghost { visibility: hidden; }
+
+#ui .t-s { font-size: calc(7.5 * var(--u)); }
+#ui .t-m { font-size: calc(9.5 * var(--u)); }
+#ui .t-l { font-size: calc(12 * var(--u)); }
+
+/* arcade panel behind a text */
+#ui .box {
+  box-sizing: border-box;
+  padding: calc(3.5 * var(--u)) calc(6 * var(--u));
+  background: rgba(8, 10, 22, 0.92);
+  border: var(--u) solid var(--box, #2ce8f5);
+  box-shadow: 0 0 0 var(--u) #1a1c2c, 0 0 calc(6 * var(--u)) color-mix(in srgb, var(--box, #2ce8f5) 35%, transparent);
+  text-shadow: none;
+}
+
+/* buttons: the canvas draws the button, this is its label */
+#ui .btn { text-transform: uppercase; letter-spacing: 0.06em; text-shadow: 0 calc(0.7 * var(--u)) 0 #7a0024; }
+
+/* flashing warning strips during the run */
+#ui .banner {
+  padding: calc(1.5 * var(--u)) calc(5 * var(--u));
+  box-sizing: border-box;
+  background: var(--box);
+  color: #1a1c2c;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  text-shadow: none;
+  border-top: var(--u) dashed #1a1c2c;
+  border-bottom: var(--u) dashed #1a1c2c;
+}
+
+#ui .caps { text-transform: uppercase; letter-spacing: 0.06em; }
+#ui .mono { font-family: var(--mono); font-weight: 600; }
+#ui .soft { font-weight: 600; }

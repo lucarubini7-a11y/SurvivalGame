@@ -22,6 +22,7 @@
   const ctx = canvas.getContext('2d');
   ctx.imageSmoothingEnabled = false;
   TLC.buildOffice();
+  TLC.Text.init(document.getElementById('stage'));
 
   /* ---------------- scenes & transitions ---------------- */
   let current = null, currentName = '';
@@ -129,16 +130,20 @@
     ctx.imageSmoothingEnabled = false;
     ctx.fillStyle = C.night; ctx.fillRect(0, 0, W, H);
     if (shake.t > 0) ctx.translate(Math.round((Math.random() - 0.5) * shake.mag * 2), Math.round((Math.random() - 0.5) * shake.mag * 2));
+    TLC.Text.begin();
     if (current) current.render(ctx);
     ctx.setTransform(K, 0, 0, K, 0, 0);
     if (flash) { ctx.globalAlpha = Math.max(0, flash.t / flash.dur) * 0.5; ctx.fillStyle = flash.color; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1; }
     if (TLC.debug && currentName === 'run') drawHitboxes();
     if (TLC.paused) {
       TLC.UI.darken(ctx, 0.6);
-      TLC.Font.draw(ctx, TLC.config.text.paused, 160, 84, { color: C.white, align: 'center', outline: C.outline });
+      TLC.Text.put('paused', TLC.config.text.paused, { x: 160, y: 82, w: 240, align: 'center', size: 'l', box: C.yellow });
     }
     TLC.drawSpeaker(ctx, MUTE_BOX.x + 4, MUTE_BOX.y + 3, TLC.Audio.muted);
-    if (trans) drawTransition(trans.phase === 'out' ? trans.t / TRANS_TIME : 1 - trans.t / TRANS_TIME);
+    let veil = 0;
+    if (trans) { veil = trans.phase === 'out' ? trans.t / TRANS_TIME : 1 - trans.t / TRANS_TIME; drawTransition(veil); }
+    TLC.Text.end();
+    TLC.Text.setOpacity(Math.max(0, 1 - veil * 1.6));
   }
 
   function drawHitboxes() {
@@ -177,6 +182,7 @@
     if (s >= 2 && Math.floor(s) / s > 0.88) s = Math.floor(s);
     stage.style.width = Math.floor(W * s) + 'px';
     stage.style.height = Math.floor(H * s) + 'px';
+    TLC.Text.setUnit(Math.floor(W * s) / W);
     const dpr = window.devicePixelRatio || 1;
     let k = Math.max(1, Math.min(8, Math.ceil(s * dpr - 0.05)));
     if (k > 1 && k % 2) k++;   // even multiple: the 1.5x body text stays on whole pixels

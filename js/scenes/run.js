@@ -388,7 +388,7 @@
         TLC.Font.draw(ctx, txt, 160, 60, { scale: 3, color: this.readyT < 0.9 ? C.yellow2 : C.zombie, align: 'center', outline: C.outline });
       }
       if ((this.phase === 'ready' || this.hintT < 4) && Math.floor(t * 2.5) % 2 === 0) {
-        TLC.UI.textPanel(ctx, TLC.config.text.controlsHint, 160, 96, 300, { border: C.yellow, color: C.yellow2 });
+        TLC.UI.textPanel(ctx, TLC.config.text.controlsHint, 160, 96, 250, { key: 'hint', border: C.yellow, color: C.yellow2, size: 's' });
       }
     },
 
@@ -402,15 +402,14 @@
         ctx.fillStyle = C.cyan; ctx.fillRect(4 + D.lives * 9 + 3, 18, Math.round(30 * this.player.shield / 5), 2);
       }
       const score = String(Math.floor(this.score)).padStart(5, '0');
-      TLC.Font.draw(ctx, 'SCORE ' + score, 316, 16, { color: C.yellow2, align: 'right', shadow: C.outline });
-      TLC.Font.draw(ctx, Math.floor(this.dist / PX_PER_METER) + 'M', 160, 16, { color: C.cyan, align: 'center', shadow: C.outline });
+      TLC.Text.put('hud-score', 'SCORE ' + score, { x: 316, y: 13.5, w: 100, align: 'right', color: C.yellow2, cls: 'mono' });
+      TLC.Text.put('hud-dist', Math.floor(this.dist / PX_PER_METER) + ' m', { x: 160, y: 13.5, w: 80, align: 'center', color: C.cyan, cls: 'mono' });
 
       if (this.banner && this.phase === 'play') TLC.UI.banner(ctx, this.banner.text, 30, this.banner.color, this.banner.t);
       if (this.quip) {
         const q = this.quip;
-        const y = this.banner ? 48 : 32;
-        const chars = q.t * 75;
-        TLC.UI.textPanel(ctx, '"' + q.text + '"', 160, y, 306, { scale: TLC.Font.BODY, border: C.magenta, chars, fill: 'rgba(11,15,30,0.9)' });
+        const y = this.banner ? 46 : 31;
+        TLC.UI.textPanel(ctx, '“' + q.text + '”', 160, y, 270, { key: 'quip', border: C.magenta, chars: q.t * 75, size: 'm' });
       }
       void t;
     }

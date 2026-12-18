@@ -45,10 +45,8 @@
         ctx.fillStyle = C.zombieShade; ctx.fillRect(Math.round(dx), 44, 2, len);
       }
 
-      const sub = T.subtitle + (Math.floor(t * 2) % 2 ? '_' : ' ');
-      TLC.Font.draw(ctx, sub, 160 + 3, 56, { color: C.cyan, align: 'center', outline: C.outline });
-
-      TLC.UI.textPanel(ctx, '"' + T.intro + '"', 160, 70, 306, { scale: TLC.Font.BODY, border: C.magenta });
+      TLC.Text.put('subtitle', T.subtitle, { x: 160, y: 52, w: 300, align: 'center', size: 's', color: C.cyan, cls: 'caps' });
+      TLC.UI.textPanel(ctx, '“' + T.intro + '”', 160, 70, 280, { border: C.magenta, size: 'm' });
 
       TLC.UI.drawButton(ctx, this.buttons[0], t, true, TLC.UI.hit(this.buttons[0], TLC.Input.pointer));
     }

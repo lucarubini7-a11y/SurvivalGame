@@ -27,7 +27,7 @@ Everything is in one file:
 | Rescue team | `rescueTeam` (looks; names appear in the final credits if filled) |
 | Difficulty & pacing | `difficulty` |
 
-Text uses a built-in pixel font: it is shown in uppercase and accents are removed automatically.
+Graphics and big titles are pixel art; every sentence, button and the HUD are normal HTML text drawn over the game (`js/text.js`), so they stay sharp and readable on any screen. Change the font for all of them with `--font` in `css/style.css`. The big titles and the player's name use the built-in pixel font (uppercase, accents removed).
 
 **About pacing:** the run is designed to always end within about 60 seconds. Speed ramps up, a zombie horde shows up at `hordeAt`, and at `allHandsAt` the unbeatable **ALL-HANDS MEETING** arrives. Set `allHandsAt: 0` to make the run endless (it then ends only when lives run out).
 
@@ -44,7 +44,8 @@ It's a static site: no build command, publish directory = repository root.
 index.html            page + canvas
 css/style.css         arcade frame, CRT scanlines, responsive layout
 js/config.js          ALL the personalisation
-js/font.js            5x7 pixel font (bitmaps in code)
+js/font.js            5x7 pixel font for the big titles (bitmaps in code)
+js/text.js            readable HTML text layer over the canvas
 js/gfx.js             pixel art: characters, obstacles, items, office, van, photo pixelation
 js/audio.js           Web Audio sound effects + chiptune loop
 js/fx.js              particles, confetti, floating texts

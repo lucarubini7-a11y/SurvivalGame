@@ -70,14 +70,14 @@
         TLC.Font.draw(ctx, line, 160, 42, { scale: 2, color: this.pct() === 0 ? C.red : C.yellow2, align: 'center', outline: C.outline });
       }
       if (t > this.quoteStart) {
-        TLC.UI.textPanel(ctx, '"' + T.gameOverQuote + '"', 160, 62, 306,
-          { scale: TLC.Font.BODY, border: C.red, chars: (t - this.quoteStart) * 32 });
+        TLC.UI.textPanel(ctx, '“' + T.gameOverQuote + '”', 160, 62, 270,
+          { border: C.red, chars: (t - this.quoteStart) * 32 });
       }
       if (t > this.quoteStart + 0.4) {
         const d = this.d;
-        TLC.Font.draw(ctx, `${d.meters}M  -  SCORE ${d.score}  -  ${Math.floor(d.seconds)}S`, 160, 106, { color: C.cyan, align: 'center', outline: C.outline });
-        if (d.cause) TLC.Font.draw(ctx, 'CAUSE OF DEATH: ' + d.cause, 160, 118, { color: C.text2, align: 'center', outline: C.outline });
-        if (this.newBest && Math.floor(t * 3) % 2) TLC.Font.draw(ctx, 'NEW PERSONAL BEST!', 160, 162, { color: C.yellow2, align: 'center', outline: C.outline });
+        TLC.Text.put('go-stats', `${d.meters} m  ·  score ${d.score}  ·  ${Math.floor(d.seconds)} s`, { x: 160, y: 92, w: 300, align: 'center', size: 'm', color: C.cyan });
+        if (d.cause) TLC.Text.put('go-cause', 'Cause of death: ' + d.cause.toLowerCase(), { x: 160, y: 106, w: 300, align: 'center', color: C.text2 });
+        if (this.newBest && Math.floor(t * 3) % 2) TLC.Text.put('go-best', 'NEW PERSONAL BEST!', { x: 160, y: 160, w: 200, align: 'center', color: C.yellow2, cls: 'caps' });
       }
     }
   };

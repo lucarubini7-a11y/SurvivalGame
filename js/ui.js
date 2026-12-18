@@ -29,7 +29,7 @@
         ctx.lineWidth = 1;
         ctx.strokeRect(x - 2.5, y - 2.5, b.w + 5, b.h + 5);
       }
-      TLC.Font.draw(ctx, b.label, x + b.w / 2, y + 5, { color: C.white, align: 'center', shadow: C.outline });
+      TLC.Text.put('btn:' + b.label, b.label, { x: x + b.w / 2, y: y + 3.2, w: b.w, align: 'center', size: 's', cls: 'btn' });
       if (focused && Math.floor(t * 3) % 2 === 0) {
         TLC.Font.draw(ctx, '>', x - 10, y + 5, { color: C.yellow2 });
         TLC.Font.draw(ctx, '<', x + b.w + 5, y + 5, { color: C.yellow2 });
@@ -49,25 +49,17 @@
       ctx.fillRect(x, y, 1, 1); ctx.fillRect(x + w - 1, y, 1, 1); ctx.fillRect(x, y + h - 1, 1, 1); ctx.fillRect(x + w - 1, y + h - 1, 1, 1);
     },
 
-    /** Text in a panel, wrapped. Returns the panel height. */
+    /** Readable text in an arcade panel (HTML layer). o: { key, size, border, color, chars } */
     textPanel(ctx, text, cx, y, maxW, o = {}) {
-      const scale = o.scale || 1;
-      const lines = TLC.Font.wrap(text, maxW - 12, scale);
-      const w = Math.min(maxW, Math.max(...lines.map(l => TLC.Font.width(l, scale))) + 14);
-      const h = Math.round(lines.length * 10 * scale + 6 + 2 * scale);
-      const x = Math.round(cx - w / 2);
-      TLC.UI.panel(ctx, x, y, w, h, o.border || C.cyan, o.fill);
-      TLC.Font.draw(ctx, lines.join('\n'), cx, y + Math.round(3 + 2 * scale), { color: o.color || C.white, align: 'center', chars: o.chars, scale });
-      return h;
+      TLC.Text.put('panel:' + (o.key || y), text, {
+        x: cx, y, w: maxW, align: o.align || 'center', size: o.size || 'm',
+        box: o.border || C.cyan, color: o.color, chars: o.chars
+      });
     },
 
     banner(ctx, text, y, color, t) {
       if (Math.floor(t * 6) % 2) return;
-      const w = TLC.Font.width(text) + 16;
-      ctx.fillStyle = color; ctx.fillRect(160 - w / 2, y, w, 13);
-      ctx.fillStyle = C.outline;
-      for (let i = 0; i < w; i += 6) { ctx.fillRect(160 - w / 2 + i, y, 3, 1); ctx.fillRect(160 - w / 2 + i + 3, y + 12, 3, 1); }
-      TLC.Font.draw(ctx, text, 160, y + 3, { color: C.outline, align: 'center' });
+      TLC.Text.put('banner', text, { x: 160, y, w: 230, align: 'center', size: 's', box: color, cls: 'banner' });
     },
 
     darken(ctx, a) { ctx.fillStyle = `rgba(5,6,13,${a})`; ctx.fillRect(0, 0, 320, 180); }

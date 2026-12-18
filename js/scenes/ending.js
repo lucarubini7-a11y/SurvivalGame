@@ -61,12 +61,13 @@
       const pop = Math.min(1, t / 0.4);
       TLC.Font.draw(ctx, T.missionTitle, 160, Math.round(-24 + 32 * pop), { scale: 3, color: C.zombie, align: 'center', outline: C.outline, shadow: C.zombieDark });
       if (t > 0.6) TLC.Font.draw(ctx, T.missionSubtitle, 160, 32, { scale: 2, color: C.yellow2, align: 'center', outline: C.outline, chars: (t - 0.6) * 24 });
-      let y = 50;
       if (t > 1.3) {
-        y += TLC.UI.textPanel(ctx, '"' + T.finalMessage + '"', 160, 50, 306, { scale: TLC.Font.BODY, border: C.magenta, chars: (t - 1.3) * 45 });
-        TLC.Font.draw(ctx, T.signature, 300, y + 4, { color: C.magenta, align: 'right', outline: C.outline });
-        const names = TLC.config.rescueTeam.map(m => m.name).filter(Boolean);
-        if (names.length) TLC.Font.draw(ctx, 'DELIVERED BY: ' + names.join(', '), 20, y + 4, { color: C.cyan, outline: C.outline });
+        TLC.UI.textPanel(ctx, '“' + T.finalMessage + '”', 160, 52, 270, { key: 'final', border: C.magenta, chars: (t - 1.3) * 45, size: 'm' });
+        if (t > 3) {
+          TLC.Text.put('end-sig', T.signature, { x: 292, y: 86, w: 200, align: 'right', size: 'm', color: C.magenta });
+          const names = TLC.config.rescueTeam.map(m => m.name).filter(Boolean);
+          if (names.length) TLC.Text.put('end-names', 'Delivered by ' + names.join(', '), { x: 160, y: 100, w: 300, align: 'center', color: C.cyan });
+        }
       }
 
       // the crew, celebrating on both sides of the buttons

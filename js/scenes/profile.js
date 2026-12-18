@@ -50,8 +50,8 @@
       const sy = Math.floor((t * 60) % 200) - 10;
       ctx.fillStyle = 'rgba(44,232,245,0.08)'; ctx.fillRect(0, sy, 320, 6);
 
-      TLC.Font.draw(ctx, TLC.config.text.profileHeader, 6, 4, { color: C.text2 });
-      TLC.Font.draw(ctx, 'FILE #' + String(Math.floor(9000 + (P.name.length * 97) % 999)), 314, 4, { color: C.text2, align: 'right' });
+      TLC.Text.put('p-head', TLC.config.text.profileHeader, { x: 6, y: 2, w: 150, color: C.gray, cls: 'caps' });
+      TLC.Text.put('p-file', 'FILE #' + String(Math.floor(9000 + (P.name.length * 97) % 999)), { x: 314, y: 2, w: 100, align: 'right', color: C.gray, cls: 'caps' });
 
       // ID card
       TLC.UI.panel(ctx, 12, 18, 74, 118, C.cyan);
@@ -59,29 +59,25 @@
       ctx.fillStyle = C.outline; ctx.fillRect(16, 22, 66, 66);
       ctx.drawImage(portrait, 17, 23, 64, 64);
       if (Math.floor(t * 2) % 2) { ctx.fillStyle = 'rgba(255,0,77,0.18)'; ctx.fillRect(17, 23, 64, 64); }
-      TLC.Font.draw(ctx, 'EMPLOYEE', 49, 94, { color: C.text2, align: 'center' });
-      TLC.Font.draw(ctx, 'OF THE', 49, 104, { color: C.text2, align: 'center' });
-      TLC.Font.draw(ctx, 'MONTH?', 49, 114, { color: C.text2, align: 'center' });
-      TLC.Font.draw(ctx, 'NO.', 49, 124, { color: C.red, align: 'center' });
+      TLC.Text.put('p-eotm', 'Employee of the month?', { x: 49, y: 92, w: 66, align: 'center', color: C.text2 });
+      TLC.Text.put('p-no', 'NO.', { x: 49, y: 120, w: 66, align: 'center', size: 'm', color: C.red });
 
       // name + rating
       const nameScale = TLC.Font.width(P.name, 2) <= 220 ? 2 : 1;
-      TLC.Font.draw(ctx, 'PLAYER:', 96, 20, { color: C.text2 });
-      TLC.Font.draw(ctx, P.name, 96, 30, { scale: nameScale, color: C.white, outline: C.outline, shadow: C.magenta });
-      TLC.Font.draw(ctx, 'SURVIVAL RATING:', 96, 50, { color: C.text2 });
-      if (Math.floor(t * 3) % 3 !== 0) {
-        TLC.Font.draw(ctx, P.survivalRating, 96 + TLC.Font.width('SURVIVAL RATING: '), 50, { color: C.red });
-      }
+      TLC.Text.put('p-player', 'PLAYER', { x: 96, y: 16, w: 100, color: C.text2, cls: 'caps' });
+      TLC.Font.draw(ctx, P.name, 96, 27, { scale: nameScale, color: C.white, outline: C.outline, shadow: C.magenta });
+      TLC.Text.put('p-rating', 'SURVIVAL RATING', { x: 96, y: 47, w: 100, color: C.text2, cls: 'caps' });
+      if (Math.floor(t * 3) % 3 !== 0) TLC.Text.put('p-rating-v', P.survivalRating, { x: 180, y: 46, w: 134, size: 'm', color: C.red, cls: 'caps' });
 
       // stats
       this.stats.forEach((s, i) => {
         const y = 68 + i * 14;
         const p = this.progress(i);
         if (this.t < START + i * STEP - 0.15) return;
-        TLC.Font.draw(ctx, s.label + ':', 96, y, { color: C.white });
+        TLC.Text.put('p-l' + i, s.label, { x: 96, y: y - 2, w: 108, cls: 'caps' });
         const bx = 206;
         if (s.text) {
-          TLC.Font.draw(ctx, s.text, bx, y, { color: C.yellow, chars: p * s.text.length });
+          TLC.Text.put('p-v' + i, s.text, { x: bx, y: y - 2, w: 110, color: C.yellow, chars: p * s.text.length, cls: 'caps' });
           return;
         }
         const v = Math.max(0, Math.min(10, s.value || 0));
@@ -96,13 +92,13 @@
         if (v === 0 && p >= 1 && Math.floor(t * 4) % 2) {
           ctx.strokeStyle = C.red; ctx.strokeRect(bx - 1.5, y - 2.5, 72, 12);
         }
-        if (p > 0) TLC.Font.draw(ctx, `${Math.round(p * v)}/10`, 314, y, { color: v === 0 ? C.red : C.text2, align: 'right' });
+        if (p > 0) TLC.Text.put('p-n' + i, `${Math.round(p * v)}/10`, { x: 314, y: y - 2, w: 30, align: 'right', color: v === 0 ? C.red : C.text2 });
       });
 
       if (this.buttons.length) {
         TLC.UI.drawButton(ctx, this.buttons[0], t, true, TLC.UI.hit(this.buttons[0], TLC.Input.pointer));
       } else if (Math.floor(t * 2) % 2) {
-        TLC.Font.draw(ctx, 'ANALYZING SUBJECT...', 160, 157, { color: C.cyan, align: 'center' });
+        TLC.Text.put('p-analyzing', 'Analyzing subject…', { x: 160, y: 155, w: 200, align: 'center', size: 'm', color: C.cyan });
       }
     }
   };
