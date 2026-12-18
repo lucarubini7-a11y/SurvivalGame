@@ -792,6 +792,7 @@
       if (this.index === 0 && this.levelT < 2.2 && !this.toastEv) X.put('workday', T.workday, { x: CX, y: (PT ? OY + 52 : 58), size: PT ? 'l' : 'xl', align: 'center', cls: 'head fit blk on-red' });
       if (this.effects.boost > 0) X.put('boost', 'BOOST', { x: p.x - this.cam, y: p.y - 50 + (this.OY || 0), size: 'xxs', align: 'center', cls: 'ev-tag fit' });
       // first seconds of level 1: controls
+      this.hintOn = this.index === 0 && this.t < 9 && !this.toastEv && !this.quip && !PT && !TLC.Input.touchMode;
       if (this.index === 0 && this.t < 9 && !this.toastEv && !this.quip && !PT) {
         X.put('controls', TLC.Input.touchMode ? T.controlsTouch : T.controlsKeys, { x: 160, y: TLC.Input.touchMode ? 124 : 165, size: 'xs', align: 'center', cls: 'mono fit blk on-lime' });
       }

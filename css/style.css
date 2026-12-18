@@ -72,6 +72,13 @@ body {
   pointer-events: none;
   background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.13) 0 1px, transparent 1px 3px);
 }
+/* VHS tape: heavier scanlines and a dark vignette (the text layer sits above, so it stays crisp) */
+body.vhs .crt {
+  background:
+    radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.5) 100%),
+    repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.2) 0 1px, transparent 1px 3px);
+}
+#ui .osd { color: var(--paper); text-shadow: -0.1em 0 rgba(229, 43, 43, 0.7), 0.1em 0 rgba(90, 160, 255, 0.6); letter-spacing: 0.08em; }
 
 #rotate-hint {
   display: none;

@@ -74,6 +74,7 @@
         const c = KEYMAP[e.code];
         if (c || MENU_KEYS.includes(e.code) || e.code === 'Tab') e.preventDefault();
         if (e.code === 'KeyM') return h.mute();
+        if (e.code === 'KeyV' && !e.repeat) return h.vhs && h.vhs();
         if (e.code === 'KeyP' || e.code === 'Escape') return h.pause();
         if (!e.repeat && MENU_KEYS.includes(e.code)) h.press(null, e.code === 'Space' ? 'key' : 'enter');
         if ((e.code === 'ArrowLeft' || e.code === 'ArrowRight' || e.code === 'Tab') && !e.repeat) h.nav(e.code === 'ArrowLeft' || (e.code === 'Tab' && e.shiftKey) ? -1 : 1);

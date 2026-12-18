@@ -72,14 +72,41 @@
     TLC.Audio.sfx.select();
     trans = { phase: 'out', t: 0, next: name, data };
   };
-  TLC.shake = (mag, dur) => { shake = { mag, t: dur }; };
+  // VHS tape look: on by default; V toggles it (remembered in this browser), ?vhs=0 turns it off.
+  // With "reduce motion" there is no rolling band, no moving grain and no glitches.
+  TLC.VHS = {
+    on: true, t: 0, glitch: 0, msgT: 0,
+    reduced: !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches),
+    kick(k) { this.glitch = Math.max(this.glitch, Math.min(1, k)); },
+    toggle() {
+      this.on = !this.on; this.msgT = 1.6;
+      try { localStorage.setItem('tlc-vhs', this.on ? '1' : '0'); } catch (e) { /* ignore */ }
+      document.body.classList.toggle('vhs', this.on);
+    }
+  };
+  try {
+    const v = new URLSearchParams(location.search).get('vhs');
+    if (v !== null) TLC.VHS.on = v !== '0'; else if (localStorage.getItem('tlc-vhs') === '0') TLC.VHS.on = false;
+  } catch (e) { /* ignore */ }
+  document.body.classList.toggle('vhs', TLC.VHS.on);
+  TLC.shake = (mag, dur) => { shake = { mag, t: dur }; TLC.VHS.kick(mag / 4); };
   TLC.flash = (color, dur) => { flash = { color, t: dur, dur }; };
   TLC.currentScene = () => currentName;
 
   const TRANS_TIME = 0.3;
   function drawTransition(k) {
-    // arcade wipe: stepped black blinds sweep across, led by a red scan line
     const e = k * k * (3 - 2 * k);
+    if (TLC.VHS.on) {
+      // VHS: the picture drops into black and static, like changing tape
+      TLC.VHS.kick(e * 0.9);
+      ctx.fillStyle = `rgba(17,17,17,${(e * 0.95).toFixed(3)})`; ctx.fillRect(0, 0, W, H);
+      for (let i = 0; i < 7; i++) {
+        ctx.fillStyle = `rgba(217,217,212,${(0.08 + Math.random() * 0.25) * e})`;
+        ctx.fillRect(0, Math.random() * H, W, 1 + Math.random() * 3);
+      }
+      return;
+    }
+    // arcade wipe: stepped black blinds sweep across, led by a red scan line
     const rows = 12, rh = H / rows;
     ctx.fillStyle = C.ink;
     for (let i = 0; i < rows; i++) {
@@ -88,6 +115,23 @@
       if (w > 0) ctx.fillRect(i % 2 ? W - w : 0, i * rh, w, rh + 0.5);
     }
     if (k > 0.05 && k < 0.97) { ctx.fillStyle = C.red; ctx.fillRect(0, Math.floor(e * H), W, 1.5); }
+  }
+
+  /* VCR on-screen display: PLAY / PAUSE / tape counter, in the terminal font */
+  function drawOSD() {
+    const V = TLC.VHS;
+    if (V.msgT > 0) { TLC.Text.put('osd', V.on ? 'VHS ON' : 'VHS OFF', { x: 8, y: H - 12, size: 's', cls: 'mono caps fit lime osd' }); return; }
+    if (!V.on) return;
+    let txt = null;
+    if (TLC.paused) txt = '❚❚ PAUSE';
+    else if (currentName === 'play') {
+      const s = Math.floor((TLC.runStats && TLC.runStats.time) || 0);
+      txt = 'SP ' + Math.floor(s / 3600) + ':' + String(Math.floor(s / 60) % 60).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+    } else if (currentName === 'gameover') { if (Math.floor(sceneClock * 2) % 2) txt = '◀◀ REW'; }
+    else if (sceneClock < 3) txt = 'PLAY ▶';
+    if (!txt || (currentName === 'play' && current.hintOn)) return;
+    const onPanel = TLC.portrait && currentName === 'play';
+    TLC.Text.put('osd', txt, { x: 8, y: onPanel ? 226 : H - 12, size: 's', cls: 'mono caps fit lime osd' + (onPanel ? ' blk on-ink' : '') });
   }
 
   /* ---------------- input ---------------- */
@@ -121,6 +165,7 @@
     },
     mute() { TLC.Audio.unlock(); TLC.Audio.toggleMute(); },
     pause() { if (currentName === 'play') TLC.paused = !TLC.paused; },
+    vhs() { TLC.VHS.toggle(); },
     nav(dir) {
       const n = (current && current.buttons || []).length;
       if (n > 1) { TLC.focus = (TLC.focus + dir + n) % n; TLC.Audio.sfx.blip(); }
@@ -152,6 +197,8 @@
       if (trans.phase === 'out' && trans.t >= TRANS_TIME) { setScene(trans.next, trans.data); trans.phase = 'in'; trans.t = 0; }
       else if (trans.phase === 'in' && trans.t >= TRANS_TIME) trans = null;
     }
+    TLC.VHS.t += dt; if (TLC.VHS.msgT > 0) TLC.VHS.msgT -= dt;
+    TLC.VHS.glitch = Math.max(0, TLC.VHS.glitch - dt * 2.2);
     if (TLC.paused) return;
     sceneClock += dt;
     if (current) current.update(dt);
@@ -173,6 +220,7 @@
       TLC.Text.put('paused', TLC.config.text.paused, { x: W / 2, y: H / 2 - 10, align: 'center', size: 'l', cls: 'head fit blk on-lime shadow-red', rot: -2 });
     }
     TLC.drawSpeaker(ctx, MUTE_BOX.x + 4, MUTE_BOX.y + 3, TLC.Audio.muted);
+    drawOSD();
     let veil = 0;
     if (trans) { veil = trans.phase === 'out' ? trans.t / TRANS_TIME : 1 - trans.t / TRANS_TIME; drawTransition(veil); }
     // snap to the 16-bit palette, then scale up with square pixels

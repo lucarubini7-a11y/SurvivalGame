@@ -5,12 +5,13 @@ Escape an office invaded by zombies in 4 connected levels while corporate life k
 
 It takes place in a (very) loosely Publicis Sapient office: the logo on the wall, the **yellow sofa** next to the elevator, open space, meeting rooms and kitchen.
 
-No frameworks, no build step, no backend, no external services, no data sent anywhere. Vanilla HTML, CSS and JavaScript. The world is **16-bit pixel art** drawn in code (a night office); the interface is a **retro arcade** cabinet in three colours: off-white `#F5F5F2`, red `#E52B2B`, black `#111111`. All texts stay in clean modern fonts. All sounds are original and synthesised live with the Web Audio API.
+No frameworks, no build step, no backend, no external services, no data sent anywhere. Vanilla HTML, CSS and JavaScript. The world is chunky **pixel art** drawn in code (a night office) seen through a worn **80s VHS tape** (grain, scanlines, colour bleed, tracking noise, PLAY/PAUSE on-screen display); the interface is a **retro arcade** cabinet in three colours: off-white `#F5F5F2`, red `#E52B2B`, black `#111111`. All texts stay in clean modern fonts. All sounds are original and synthesised live with the Web Audio API.
 
 ## Play
 
 * **Locally:** double-click `index.html`. It also works from `file://`.
-* **Keyboard:** `←` `→` (or `A` `D`) move · `Space` / `↑` jump (again in the air = double jump, hold for higher) · `E` / `Enter` interact · `1` `2` `3` answer notifications · `M` mute · `P` / `Esc` pause.
+* **Keyboard:** `←` `→` (or `A` `D`) move · `Space` / `↑` jump (again in the air = double jump, hold for higher) · `E` / `Enter` interact · `1` `2` `3` answer notifications · `M` mute · `P` / `Esc` pause · `V` VHS filter on/off.
+* **VHS filter:** on by default. `V` turns it off (remembered in this browser), `index.html?vhs=0` opens with it off. With the system setting "reduce motion" there are no rolling bands or glitches.
 * **Touch:** on-screen pads (left/right, jump, interact); tap the buttons on notifications.
 * **Phone held upright:** a dedicated vertical layout (HUD on top, the game in the middle, big controls at the bottom). Every screen has a portrait version. Turn the phone and it switches live.
 * **Tips:** jump on a zombie's head to stun it. Coffee refills energy, snacks refill hearts. Sit on the yellow sofa (`E`) for +30 energy and a checkpoint. Each level is a checkpoint too.
@@ -46,7 +47,7 @@ Everything is in one file:
 
 Level layouts are in `js/levels.js` (positions of desks, zombies, items and event triggers).
 
-**Look:** polished 16-bit pixel art for the world (scenes are drawn in code into a small buffer, snapped every frame to a limited palette with ordered dithering by `js/art/pixel.js`, then scaled up with square pixels). The UI is a retro arcade HUD (PLAYER 01, lives, energy, SCORE, HI-SCORE, ITEMS, LEVEL) with event banners; office objects keep their real colours (yellow sofa, Foorban fridge). Fonts are self-hosted in `assets/fonts/` (Anton, Space Grotesk, IBM Plex Mono; SIL Open Font License). The call is a generic "team chat" call: no app logos or copyrighted sounds.
+**Look:** chunky pixel art for the world (scenes are drawn in code into a 320x180 buffer, snapped every frame to a ~36-colour graded palette, darker and less saturated, with ordered dithering by `js/art/pixel.js`, then run through the VHS pass and scaled up with square pixels). Logos are drawn after the filter, so they stay clean. The UI is a retro arcade HUD (PLAYER 01, lives, energy, SCORE, HI-SCORE, ITEMS, LEVEL) with event banners; office objects keep their real colours (yellow sofa, Foorban fridge). Fonts are self-hosted in `assets/fonts/` (Anton, Space Grotesk, IBM Plex Mono; SIL Open Font License). The call is a generic "team chat" call: no app logos or copyrighted sounds.
 
 **Logo:** `assets/brand/publicis-sapient-logo.jpg` is the original file, used as-is. It is never redrawn or recoloured and never goes through the pixel filter: it is placed on a white sign at full resolution, scaled uniformly (only the white margins are cropped). Swap the file to change it.
 
