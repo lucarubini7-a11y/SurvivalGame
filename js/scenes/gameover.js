@@ -60,23 +60,23 @@
 
       // GAME OVER drops in
       const drop = Math.min(1, t / 0.45);
-      const y = Math.round(-30 + (16 + 30) * (1 - Math.pow(1 - drop, 3)));
+      const y = Math.round(-30 + (8 + 30) * (1 - Math.pow(1 - drop, 3)));
       const jx = t < 1.2 && Math.random() < 0.3 ? Math.round(rand(-2, 2)) : 0;
       TLC.Font.draw(ctx, T.gameOverTitle, 160 + jx + 2, y, { scale: 4, color: C.magenta, align: 'center' });
       TLC.Font.draw(ctx, T.gameOverTitle, 160 + jx, y, { scale: 4, color: C.red, align: 'center', outline: C.outline });
 
       if (t > 0.8) {
         const line = T.survivalChances + ' ' + this.pct() + '%';
-        TLC.Font.draw(ctx, line, 160, 52, { scale: 2, color: this.pct() === 0 ? C.red : C.yellow2, align: 'center', outline: C.outline });
+        TLC.Font.draw(ctx, line, 160, 42, { scale: 2, color: this.pct() === 0 ? C.red : C.yellow2, align: 'center', outline: C.outline });
       }
       if (t > this.quoteStart) {
-        TLC.UI.textPanel(ctx, '"' + T.gameOverQuote + '"', 160, 74, 280,
-          { border: C.red, chars: (t - this.quoteStart) * 32 });
+        TLC.UI.textPanel(ctx, '"' + T.gameOverQuote + '"', 160, 62, 306,
+          { scale: TLC.Font.BODY, border: C.red, chars: (t - this.quoteStart) * 32 });
       }
       if (t > this.quoteStart + 0.4) {
         const d = this.d;
-        TLC.Font.draw(ctx, `${d.meters}M  -  SCORE ${d.score}  -  ${Math.floor(d.seconds)}S`, 160, 104, { color: C.cyan, align: 'center', outline: C.outline });
-        if (d.cause) TLC.Font.draw(ctx, 'CAUSE OF DEATH: ' + d.cause, 160, 116, { color: C.gray, align: 'center', outline: C.outline });
+        TLC.Font.draw(ctx, `${d.meters}M  -  SCORE ${d.score}  -  ${Math.floor(d.seconds)}S`, 160, 106, { color: C.cyan, align: 'center', outline: C.outline });
+        if (d.cause) TLC.Font.draw(ctx, 'CAUSE OF DEATH: ' + d.cause, 160, 118, { color: C.text2, align: 'center', outline: C.outline });
         if (this.newBest && Math.floor(t * 3) % 2) TLC.Font.draw(ctx, 'NEW PERSONAL BEST!', 160, 162, { color: C.yellow2, align: 'center', outline: C.outline });
       }
     }

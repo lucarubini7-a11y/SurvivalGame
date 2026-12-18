@@ -164,5 +164,8 @@
     return out;
   }
 
-  TLC.Font = { draw, width, wrap, normalize, LINE, ADV };
+  // Narrative text is drawn 1.5x bigger for readability. The game renders at an
+  // even multiple of its 320x180 grid, so 1.5x still lands on whole screen pixels.
+  const BODY = 1.5;
+  TLC.Font = { draw, width, wrap, normalize, LINE, ADV, BODY };
 })();

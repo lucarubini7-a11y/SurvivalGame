@@ -151,6 +151,6 @@ window.GAME_CONFIG = {
     hordeAt: 40,
     allHandsAt: 57,
     invulnSeconds: 1.6,
-    quipEverySeconds: 7
+    quipEverySeconds: 8
   }
 };

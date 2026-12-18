@@ -50,8 +50,8 @@
       const sy = Math.floor((t * 60) % 200) - 10;
       ctx.fillStyle = 'rgba(44,232,245,0.08)'; ctx.fillRect(0, sy, 320, 6);
 
-      TLC.Font.draw(ctx, TLC.config.text.profileHeader, 6, 4, { color: C.gray2 });
-      TLC.Font.draw(ctx, 'FILE #' + String(Math.floor(9000 + (P.name.length * 97) % 999)), 314, 4, { color: C.gray2, align: 'right' });
+      TLC.Font.draw(ctx, TLC.config.text.profileHeader, 6, 4, { color: C.text2 });
+      TLC.Font.draw(ctx, 'FILE #' + String(Math.floor(9000 + (P.name.length * 97) % 999)), 314, 4, { color: C.text2, align: 'right' });
 
       // ID card
       TLC.UI.panel(ctx, 12, 18, 74, 118, C.cyan);
@@ -59,16 +59,16 @@
       ctx.fillStyle = C.outline; ctx.fillRect(16, 22, 66, 66);
       ctx.drawImage(portrait, 17, 23, 64, 64);
       if (Math.floor(t * 2) % 2) { ctx.fillStyle = 'rgba(255,0,77,0.18)'; ctx.fillRect(17, 23, 64, 64); }
-      TLC.Font.draw(ctx, 'EMPLOYEE', 49, 94, { color: C.gray, align: 'center' });
-      TLC.Font.draw(ctx, 'OF THE', 49, 104, { color: C.gray, align: 'center' });
-      TLC.Font.draw(ctx, 'MONTH?', 49, 114, { color: C.gray, align: 'center' });
+      TLC.Font.draw(ctx, 'EMPLOYEE', 49, 94, { color: C.text2, align: 'center' });
+      TLC.Font.draw(ctx, 'OF THE', 49, 104, { color: C.text2, align: 'center' });
+      TLC.Font.draw(ctx, 'MONTH?', 49, 114, { color: C.text2, align: 'center' });
       TLC.Font.draw(ctx, 'NO.', 49, 124, { color: C.red, align: 'center' });
 
       // name + rating
       const nameScale = TLC.Font.width(P.name, 2) <= 220 ? 2 : 1;
-      TLC.Font.draw(ctx, 'PLAYER:', 96, 20, { color: C.gray });
+      TLC.Font.draw(ctx, 'PLAYER:', 96, 20, { color: C.text2 });
       TLC.Font.draw(ctx, P.name, 96, 30, { scale: nameScale, color: C.white, outline: C.outline, shadow: C.magenta });
-      TLC.Font.draw(ctx, 'SURVIVAL RATING:', 96, 50, { color: C.gray });
+      TLC.Font.draw(ctx, 'SURVIVAL RATING:', 96, 50, { color: C.text2 });
       if (Math.floor(t * 3) % 3 !== 0) {
         TLC.Font.draw(ctx, P.survivalRating, 96 + TLC.Font.width('SURVIVAL RATING: '), 50, { color: C.red });
       }
@@ -96,7 +96,7 @@
         if (v === 0 && p >= 1 && Math.floor(t * 4) % 2) {
           ctx.strokeStyle = C.red; ctx.strokeRect(bx - 1.5, y - 2.5, 72, 12);
         }
-        if (p > 0) TLC.Font.draw(ctx, `${Math.round(p * v)}/10`, 314, y, { color: v === 0 ? C.red : C.gray, align: 'right' });
+        if (p > 0) TLC.Font.draw(ctx, `${Math.round(p * v)}/10`, 314, y, { color: v === 0 ? C.red : C.text2, align: 'right' });
       });
 
       if (this.buttons.length) {

@@ -72,20 +72,20 @@
       ctx.fillStyle = C.zombieDark; ctx.fillRect(26, 44, 268, 1);
       TLC.Font.draw(ctx, 'FROM: THE TEAM   TO: ' + TLC.config.player.name, 28, 50, { color: C.zombieShade });
 
-      let y = 68;
+      let y = 64;
       T.transmissionLines.forEach((line, i) => {
         const start = this.lineStart[i];
         if (t < start) return;
-        const wrapped = TLC.Font.wrap('> ' + line, 260);
+        const wrapped = TLC.Font.wrap('> ' + line, 264, TLC.Font.BODY);
         let remaining = (t - start) * CPS;
         wrapped.forEach(w => {
-          TLC.Font.draw(ctx, w, 28, y, { color: C.lime, chars: remaining });
+          TLC.Font.draw(ctx, w, 28, y, { color: C.lime, chars: remaining, scale: TLC.Font.BODY });
           remaining -= w.length + 1;
-          y += 11;
+          y += 15;
         });
         y += 6;
       });
-      if (Math.floor(t * 3) % 2 === 0) { ctx.fillStyle = C.lime; ctx.fillRect(28, y, 5, 7); }
+      if (Math.floor(t * 3) % 2 === 0) { ctx.fillStyle = C.lime; ctx.fillRect(28, y, 7, 10); }
       if (t > this.endAt && Math.floor(t * 2) % 2) {
         TLC.Font.draw(ctx, 'STAND BY...', 290, 146, { color: C.zombie, align: 'right' });
       }

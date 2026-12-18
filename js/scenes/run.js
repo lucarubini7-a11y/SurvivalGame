@@ -84,7 +84,7 @@
     },
 
     /* ---------------- helpers ---------------- */
-    say(text, dur = 2.8) { this.quip = { text, t: 0, dur }; },
+    say(text, dur) { this.quip = { text, t: 0, dur: Math.max(dur || 0, 2.6 + text.length / 16) }; },
     nextQuip() {
       const Q = TLC.config.quips;
       if (!this.quipBag.length) this.quipBag = Q.map((_, i) => i).sort(() => Math.random() - 0.5);
@@ -388,7 +388,7 @@
         TLC.Font.draw(ctx, txt, 160, 60, { scale: 3, color: this.readyT < 0.9 ? C.yellow2 : C.zombie, align: 'center', outline: C.outline });
       }
       if ((this.phase === 'ready' || this.hintT < 4) && Math.floor(t * 2.5) % 2 === 0) {
-        TLC.Font.draw(ctx, TLC.config.text.controlsHint, 160, 92, { color: C.white, align: 'center', outline: C.outline });
+        TLC.UI.textPanel(ctx, TLC.config.text.controlsHint, 160, 96, 300, { border: C.yellow, color: C.yellow2 });
       }
     },
 
@@ -409,8 +409,8 @@
       if (this.quip) {
         const q = this.quip;
         const y = this.banner ? 48 : 32;
-        const chars = q.t * 45;
-        TLC.UI.textPanel(ctx, '"' + q.text + '"', 160, y, 290, { border: C.magenta, chars, fill: 'rgba(11,15,30,0.9)' });
+        const chars = q.t * 75;
+        TLC.UI.textPanel(ctx, '"' + q.text + '"', 160, y, 306, { scale: TLC.Font.BODY, border: C.magenta, chars, fill: 'rgba(11,15,30,0.9)' });
       }
       void t;
     }

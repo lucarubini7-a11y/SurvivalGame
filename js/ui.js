@@ -40,7 +40,7 @@
       return p && p.x >= b.x - 4 && p.x <= b.x + b.w + 4 && p.y >= b.y - 4 && p.y <= b.y + b.h + 6;
     },
 
-    panel(ctx, x, y, w, h, border = C.cyan, fill = 'rgba(11,15,30,0.86)') {
+    panel(ctx, x, y, w, h, border = C.cyan, fill = 'rgba(8,10,22,0.94)') {
       ctx.fillStyle = C.outline; ctx.fillRect(x - 1, y - 1, w + 2, h + 2);
       ctx.fillStyle = fill; ctx.fillRect(x, y, w, h);
       ctx.fillStyle = border;
@@ -51,12 +51,13 @@
 
     /** Text in a panel, wrapped. Returns the panel height. */
     textPanel(ctx, text, cx, y, maxW, o = {}) {
-      const lines = TLC.Font.wrap(text, maxW - 12);
-      const w = Math.min(maxW, Math.max(...lines.map(l => TLC.Font.width(l))) + 14);
-      const h = lines.length * 10 + 8;
+      const scale = o.scale || 1;
+      const lines = TLC.Font.wrap(text, maxW - 12, scale);
+      const w = Math.min(maxW, Math.max(...lines.map(l => TLC.Font.width(l, scale))) + 14);
+      const h = Math.round(lines.length * 10 * scale + 6 + 2 * scale);
       const x = Math.round(cx - w / 2);
       TLC.UI.panel(ctx, x, y, w, h, o.border || C.cyan, o.fill);
-      TLC.Font.draw(ctx, lines.join('\n'), cx, y + 5, { color: o.color || C.white, align: 'center', chars: o.chars });
+      TLC.Font.draw(ctx, lines.join('\n'), cx, y + Math.round(3 + 2 * scale), { color: o.color || C.white, align: 'center', chars: o.chars, scale });
       return h;
     },
 

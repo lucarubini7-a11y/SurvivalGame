@@ -16,6 +16,9 @@
   if (TLC.config.player.avatarPhoto) TLC.Avatar.load(TLC.config.player.avatarPhoto);
 
   const canvas = document.getElementById('game');
+  // The game is designed on a 320x180 grid but rendered at a whole multiple (K)
+  // of it that matches the screen, so pixels and letters stay sharp and even.
+  let K = 1;
   const ctx = canvas.getContext('2d');
   ctx.imageSmoothingEnabled = false;
   TLC.buildOffice();
@@ -122,12 +125,12 @@
   }
 
   function render() {
-    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.setTransform(K, 0, 0, K, 0, 0);
     ctx.imageSmoothingEnabled = false;
     ctx.fillStyle = C.night; ctx.fillRect(0, 0, W, H);
     if (shake.t > 0) ctx.translate(Math.round((Math.random() - 0.5) * shake.mag * 2), Math.round((Math.random() - 0.5) * shake.mag * 2));
     if (current) current.render(ctx);
-    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.setTransform(K, 0, 0, K, 0, 0);
     if (flash) { ctx.globalAlpha = Math.max(0, flash.t / flash.dur) * 0.5; ctx.fillStyle = flash.color; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1; }
     if (TLC.debug && currentName === 'run') drawHitboxes();
     if (TLC.paused) {
@@ -174,6 +177,16 @@
     if (s >= 2 && Math.floor(s) / s > 0.88) s = Math.floor(s);
     stage.style.width = Math.floor(W * s) + 'px';
     stage.style.height = Math.floor(H * s) + 'px';
+    const dpr = window.devicePixelRatio || 1;
+    let k = Math.max(1, Math.min(8, Math.ceil(s * dpr - 0.05)));
+    if (k > 1 && k % 2) k++;   // even multiple: the 1.5x body text stays on whole pixels
+    if (k !== K || canvas.width !== W * k) {
+      K = k;
+      canvas.width = W * K; canvas.height = H * K;
+      ctx.imageSmoothingEnabled = false;
+    }
+    // exact multiple: crisp nearest-neighbour; otherwise a gentle downscale keeps strokes even
+    canvas.style.imageRendering = Math.abs(W * K - W * s * dpr) < 1 ? 'pixelated' : 'auto';
   }
   window.addEventListener('resize', resize);
   if (window.visualViewport) window.visualViewport.addEventListener('resize', resize);

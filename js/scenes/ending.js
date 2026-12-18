@@ -2,7 +2,6 @@
 (function () {
   const TLC = window.TLC;
   const C = TLC.C;
-  const CRATES = ['coffee', 'pizza', 'energy', 'snacks'];
 
   TLC.scenes.ending = {
     enter() {
@@ -17,8 +16,8 @@
       const w1 = TLC.Font.width(T.playAgain) + 22, w2 = TLC.Font.width(T.startOver) + 22;
       const x1 = Math.round(160 - (w1 + 14 + w2) / 2);
       this.btns = [
-        TLC.UI.button(T.playAgain, 156, () => TLC.go('run'), { x: x1 }),
-        TLC.UI.button(T.startOver, 156, () => TLC.go('title'), { x: x1 + w1 + 14, style: 'secondary' })
+        TLC.UI.button(T.playAgain, 158, () => TLC.go('run'), { x: x1 }),
+        TLC.UI.button(T.startOver, 158, () => TLC.go('title'), { x: x1 + w1 + 14, style: 'secondary' })
       ];
     },
 
@@ -61,29 +60,26 @@
       // titles
       const pop = Math.min(1, t / 0.4);
       TLC.Font.draw(ctx, T.missionTitle, 160, Math.round(-24 + 32 * pop), { scale: 3, color: C.zombie, align: 'center', outline: C.outline, shadow: C.zombieDark });
-      if (t > 0.6) TLC.Font.draw(ctx, T.missionSubtitle, 160, 36, { scale: 2, color: C.yellow2, align: 'center', outline: C.outline, chars: (t - 0.6) * 24 });
-      let y = 56;
+      if (t > 0.6) TLC.Font.draw(ctx, T.missionSubtitle, 160, 32, { scale: 2, color: C.yellow2, align: 'center', outline: C.outline, chars: (t - 0.6) * 24 });
+      let y = 50;
       if (t > 1.3) {
-        y += TLC.UI.textPanel(ctx, '"' + T.finalMessage + '"', 160, 56, 290, { border: C.magenta, chars: (t - 1.3) * 45 });
+        y += TLC.UI.textPanel(ctx, '"' + T.finalMessage + '"', 160, 50, 306, { scale: TLC.Font.BODY, border: C.magenta, chars: (t - 1.3) * 45 });
         TLC.Font.draw(ctx, T.signature, 300, y + 4, { color: C.magenta, align: 'right', outline: C.outline });
         const names = TLC.config.rescueTeam.map(m => m.name).filter(Boolean);
         if (names.length) TLC.Font.draw(ctx, 'DELIVERED BY: ' + names.join(', '), 20, y + 4, { color: C.cyan, outline: C.outline });
       }
 
-      // the crew, celebrating
+      // the crew, celebrating on both sides of the buttons
       const team = TLC.config.rescueTeam.slice(0, 4);
-      const xs = [56, 92, 153, 214, 250];
-      const crew = [team[0], team[1], null, team[2], team[3]];
-      crew.forEach((m, i) => {
-        if (i !== 2 && !m) return;
+      const crew = [[team[0], 6], [null, 27], [team[1], 48], [team[2], 252], [team[3], 273]];
+      crew.forEach(([m, x], i) => {
+        if (i !== 1 && !m) return;
         const look = m ? m.look : TLC.playerLook();
         const hop = -Math.round(Math.abs(Math.sin(t * 6 + i * 0.9)) * 4);
-        const x = xs[i];
-        ctx.fillStyle = 'rgba(0,0,0,0.4)'; ctx.fillRect(x + 2, 148, 11, 2);
-        TLC.drawPerson(ctx, x, 124 + hop, Object.assign({}, look, {
-          t: t + i, facing: i < 2 ? 1 : i > 2 ? -1 : 1, legs: 'stand', arms: 'up', eyes: 'happy', mouth: 'smile'
+        ctx.fillStyle = 'rgba(0,0,0,0.4)'; ctx.fillRect(x + 2, 174, 11, 2);
+        TLC.drawPerson(ctx, x, 150 + hop, Object.assign({}, look, {
+          t: t + i, facing: x < 160 ? 1 : -1, legs: 'stand', arms: 'up', eyes: 'happy', mouth: 'smile'
         }));
-        if (m) TLC.drawCrate(ctx, i < 2 ? x + 14 : x - 13, 140, CRATES[(i > 2 ? i - 1 : i) % 4]);
       });
 
       TLC.FX.render(ctx);

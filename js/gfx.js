@@ -8,7 +8,7 @@
     floorA: '#39406a', floorB: '#2c3256', floorEdge: '#8b9bb4',
     zombie: '#7ed957', zombieShade: '#4c9a2a', zombieDark: '#2f6b1f',
     red: '#ff004d', red2: '#e43b44', yellow: '#feae34', yellow2: '#ffe762', orange: '#f77622',
-    cyan: '#2ce8f5', magenta: '#ff2bd6', white: '#f4f4f4', gray: '#8b9bb4', gray2: '#5a6988', gray3: '#3a4466',
+    cyan: '#2ce8f5', text2: '#c0cbdc', magenta: '#ff2bd6', white: '#f4f4f4', gray: '#8b9bb4', gray2: '#5a6988', gray3: '#3a4466',
     green: '#63c74d', lime: '#b6ff3b', blue: '#0099db', brown: '#8a5a35', wood: '#b86f50', woodDark: '#743f39'
   };
 
