@@ -165,7 +165,7 @@
       if (this.hearts <= 0) {
         this.state = 'dead'; this.deadT = 0;
         TLC.Audio.stopMusic(); TLC.Audio.ring(false);
-      } else if (!this.toastEv) this.say(pick(TLC.config.hitQuips), 2.6);
+      }
     },
 
     /* ---------------- input ---------------- */
@@ -388,7 +388,7 @@
           h.x = Math.max(h.x, this.cam - 70);
           if (h.x + 12 > p.x - PW / 2 && p.inv <= 0) { this.hurt('THE HORDE'); h.x -= 80; }
         }
-        if (this.t > 1.5 && !this.hordeSaid) { this.hordeSaid = true; this.say('THE HORDE IS RIGHT BEHIND YOU. RUN!', 2.6); TLC.Audio.sfx.alarm(); }
+        if (this.t > 1.5 && !this.hordeSaid) { this.hordeSaid = true; this.say('THE HORDE IS BEHIND YOU. RUN!', 2.2); TLC.Audio.sfx.alarm(); }
       }
       // ---- chairs ----
       for (const c of this.chairs) {
@@ -440,6 +440,7 @@
           this.say(fill(O.eggs[e.egg] || O[e.egg] || ''), 3);
         }
         if (e.type === 'trigger' && !e.fired && p.x >= e.x) { e.fired = true; this.startEvent(e.event, e); }
+        if (e.type === 'alert' && !e.fired && p.x >= e.x && !this.toastEv && !this.note) { e.fired = true; const A = TLC.config.alerts[e.alert]; if (A) this.notify(A.tag, A.title, '', 2); }
         if (e.type === 'fiveMinutes' && !e.started && p.x > e.x - 90) { e.started = true; this.startEvent('fiveMinutes', e); }
         if (e.type === 'fiveMinutes' && e.leaving && !e.gone) {
           e.leaveT = (e.leaveT || 0) + dt;
@@ -466,8 +467,8 @@
       }
       // ---- quips ----
       if (this.quip) { this.quip.t += dt; if (this.quip.t > this.quip.dur) this.quip = null; }
-      else if (!this.toastEv) { this.nextQuip -= dt; if (this.nextQuip <= 0) this.say(pick(TLC.config.quips), 3); }
-      if (this.energy <= 0 && !this.tiredSaid) { this.tiredSaid = true; this.say('Out of energy. Find coffee!', 2.6); }
+      // (no random jokes: the game keeps only short alerts)
+      if (this.energy <= 0 && !this.tiredSaid) { this.tiredSaid = true; this.say('NO ENERGY. FIND COFFEE!', 2.2); }
       if (this.energy > 20) this.tiredSaid = false;
 
       // ---- door ----
@@ -513,7 +514,7 @@
         if (d.cool <= 0) {
           d.cool = 3;
           TLC.Audio.sfx.denied();
-          this.say(d.needs === 'badge' ? 'LOCKED. You need your badge. Of course you do.' : 'LOCKED. Bring 3 emergency supplies first.', 2.8);
+          this.say(d.needs === 'badge' ? 'LOCKED. FIND YOUR BADGE.' : 'LOCKED. 3 SUPPLIES NEEDED.', 2.8);
         }
       }
       this.updateCamera(dt);

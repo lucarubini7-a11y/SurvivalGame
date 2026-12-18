@@ -106,7 +106,7 @@ window.GAME_CONFIG = {
   levels: [
     { name: "OPEN SPACE",    tagline: "Hot desking, cold bodies.",        objective: "Find your badge and reach the door" },
     { name: "MEETING ROOM",  tagline: "This meeting could have been an email.", objective: "Get out of the meeting room" },
-    { name: "OFFICE KITCHEN", tagline: "Someone microwaved fish. Again.", objective: "Grab 3 emergency supplies (there are 4)" },
+    { name: "COFFEE CORNER", tagline: "Coffee. Water. Foorban. That's it.", objective: "Grab 3 supplies" },
     { name: "THE ESCAPE",    tagline: "The elevator works again. Allegedly.", objective: "Reach the elevator by the yellow sofa" }
   ],
 
@@ -114,43 +114,43 @@ window.GAME_CONFIG = {
   // Texts of the interruptions. "choices" are the buttons (keys 1 / 2).
   events: {
     call: {
-      app: "CALL", title: "INCOMING CALL. BAD TIMING.", body: "MANAGER: \"Quick call? Just 2 minutes.\"",
+      app: "CALL", title: "INCOMING CALL.", body: "\"QUICK CALL? 2 MIN.\"",
       choices: ["ACCEPT", "IGNORE"],
-      acceptQuip: "You're on mute. You've been on mute the whole time.",
-      acceptReward: "Great sync! +energy",
-      ignoreQuip: "The ringtone is attracting them!"
+      acceptQuip: "ON MUTE. AGAIN.",
+      acceptReward: "+ENERGY",
+      ignoreQuip: "RINGTONE. THEY HEARD IT."
     },
     meeting0900: {
-      app: "CALENDAR", title: "9:00 AM. NO ESCAPE.", body: "MANDATORY MEETING. ATTENDANCE NOT OPTIONAL.",
+      app: "CALENDAR", title: "MEETING AT 18:00.", body: "ATTENDANCE MANDATORY.",
       choices: ["JOIN", "DECLINE"],
-      joinQuip: "Free donuts! The meeting was worth it (for once).",
-      declineQuip: "Your manager noticed. And followed you."
+      joinQuip: "FREE DONUTS. +ENERGY",
+      declineQuip: "YOUR MANAGER IS FOLLOWING YOU."
     },
     feedback: {
-      app: "MAIL", title: "FEEDBACK BY EOD?", body: "\"Can you review my 48-slide deck? Thx!\"",
-      choices: ["REPLY ALL", "MARK AS READ"],
-      replyQuip: "You replied all. Your energy drains with shame.",
-      readQuip: "They know you read it. They're coming."
+      app: "MAIL", title: "URGENT DELIVERY.", body: "DEADLINE: 5 MINUTES AGO.",
+      choices: ["ON IT", "LATER"],
+      replyQuip: "STRESS. -ENERGY",
+      readQuip: "THEY'RE COMING FOR IT."
     },
     printer: {
-      app: "SYSTEM", title: "PAPER JAM. WORLD ENDING.", body: "PRINTER ERROR 404: PAPER NOT FOUND",
-      quip: "Watch out: it's printing… everything."
+      app: "SYSTEM", title: "PAPER JAM. WORLD ENDING.", body: "PAPER NOT FOUND.",
+      quip: "IT'S PRINTING EVERYTHING."
     },
     coffee: {
-      app: "ALERT", title: "NO COFFEE. NO SURVIVAL.", body: "COFFEE MACHINE ERROR. ENERGY DRAINS FASTER",
-      hint: "Hit it! [E]",
-      fixedQuip: "It works if you hit it. Like everything here."
+      app: "ALERT", title: "NO COFFEE. NO SURVIVAL.", body: "ENERGY DRAINS FASTER.",
+      hint: "HIT IT! [E]",
+      fixedQuip: "FIXED. BY HITTING IT."
     },
     battery: {
-      app: "SYSTEM", title: "BATTERY CRITICAL.", body: "1% LEFT. SCREEN DIMMING. FIND A CHARGER",
-      quip: "Found a charger. Light restored. Life restored.",
-      failQuip: "Battery died. Like everyone else here."
+      app: "SYSTEM", title: "BATTERY CRITICAL.", body: "1% LEFT. FIND A CHARGER.",
+      quip: "CHARGED. LIGHTS ON.",
+      failQuip: "BATTERY DEAD."
     },
     fiveMinutes: {
       app: "ALERT", title: "UNEXPECTED VISITOR!", body: "\"DO YOU HAVE 5 MINUTES?\"",
-      hint: "Say NOT NOW! [E]",
-      okQuip: "\"Not now!\" (You'll never have 5 minutes.)",
-      failQuip: "He had more than 5 minutes of questions."
+      hint: "NOT NOW! [E]",
+      okQuip: "\"NOT NOW!\"",
+      failQuip: "STUCK IN A 5-MIN CHAT."
     },
     invite: {
       app: "CALENDAR", title: "ONE LAST MEETING.", subtitle: "Zombie Apocalypse Recovery — Quick Sync",
@@ -178,29 +178,37 @@ window.GAME_CONFIG = {
   ],
   pickupLabels: { coffee: "+COFFEE", snack: "+SNACK", badge: "BADGE!", charger: "CHARGER!", supplies: "SUPPLIES!", golden: "SECRET!" },
 
+  // small office mishaps: short alerts when you walk past (levels.js: { type: 'alert', x, alert })
+  alerts: {
+    wifi:    { tag: "SYSTEM",   title: "WI-FI DOWN." },
+    replyAll:{ tag: "MAIL",     title: "REPLY-ALL STORM." },
+    slides:  { tag: "CALENDAR", title: "SLIDES DUE TODAY." },
+    ooo:     { tag: "STATUS",   title: "OUT OF OFFICE: FOREVER." }
+  },
+
   /* ---------------- The office (Publicis Sapient) ---------------- */
   // {name} is replaced with the player's name.
   office: {
     elevatorOut: "OUT OF SERVICE",
-    elevatorOutQuip: "The elevator is out of service. Of course it is. Take the long way.",
+    elevatorOutQuip: "ELEVATOR OUT OF SERVICE.",
     sofaPrompt: "[E] SIT ON THE YELLOW SOFA",
     meetingSign: "IN MEETING",
-    sofaSit: "Ahh, the yellow sofa. +30 energy. Checkpoint saved.",
-    sofaBusy: "Five more minutes...",
-    sofaSleeper: "Shh. He's been on this sofa since the 2019 offsite.",
+    sofaSit: "+30 ENERGY · CHECKPOINT",
+    sofaBusy: "FIVE MORE MINUTES…",
+    sofaSleeper: "+30 ENERGY · SHH, HE'S ASLEEP",
     elevatorMarquee: "ELEVATOR OUT OF SERVICE · MEETING IN PROGRESS · FLOOR 09 — NO SURVIVORS ·",
     liftTitle: "ESCAPE? NOT SO FAST.",
     visitor: "UNEXPECTED VISITOR!",
-    visitorBody: "ZOMBIE INCOMING. JUMP ON ITS HEAD",
+    visitorBody: "JUMP ON ITS HEAD.",
     badgeTitle: "BADGE FOUND.",
-    badgeBody: "ACCESS GRANTED. REACH THE DOOR",
+    badgeBody: "REACH THE DOOR.",
     coffeePrompt: "[E] GRAB A COFFEE",
     coffeeOk: "COFFEE ACQUIRED!",
-    coffeeOkBody: "+ENERGY · SPEED BOOST 4s",
+    coffeeOkBody: "+ENERGY · BOOST",
     coffeeError: "COFFEE MACHINE ERROR",
-    coffeeErrorBody: "ERR_DESCALE_REQUIRED. TRY AGAIN LATER",
+    coffeeErrorBody: "TRY AGAIN LATER.",
     coffeeBreak: "COFFEE BREAK INTERRUPTED.",
-    coffeeBreakBody: "THE GRINDER WOKE SOMEONE UP",
+    coffeeBreakBody: "SOMEONE WOKE UP.",
     fridgePrompt: "[E] OPEN THE FOORBAN FRIDGE",
     fridgeEmpty: "FRIDGE EMPTY",
     // what comes out of the Foorban fridge: common 60% · uncommon 30% · rare 10%
@@ -209,20 +217,20 @@ window.GAME_CONFIG = {
       { rarity: "uncommon", title: "LUNCH ACQUIRED!",       label: "SANDWICH · +1 LIFE" },
       { rarity: "rare",     title: "EMERGENCY FOOD FOUND.", label: "ENERGY DRINK · FULL ENERGY + BOOST" }
     ],
-    liftCalled: "ELEVATOR CALLED. 9… 8… 7… COME ON",
-    hordeSofa: "Even zombies can't resist the yellow sofa.",
-    liftOpen: "GOING DOWN. Hold the door? NO.",
+    liftCalled: "9… 8… 7…",
+    hordeSofa: "THEY LOVE THE SOFA TOO.",
+    liftOpen: "GOING DOWN.",
     // easter eggs: shown once, when you walk past them
     eggs: {
-      eotm: "Employee of the month: {name}. Nobody else applied.",
-      mug: "{name}'s mug. Nobody touches {name}'s mug. Not even zombies.",
-      postits: "Post-its: 'circle back', 'follow up', 'BRAINS'.",
-      camoff: "A zombie in a call. Camera off. Still on mute.",
-      golden: "SECRET: the legendary golden coffee. Full hearts, full energy.",
-      laptop: "A laptop at 1%. The charger is in a meeting room. Forever.",
-      badges: "Abandoned badges. Access level: running.",
-      worker: "This one is still answering emails. Respect.",
-      meeting: "Meeting in progress since 9:00. Nobody dared to leave."
+      eotm: "EMPLOYEE OF THE MONTH: {name}",
+      mug: "{name}'S MUG. DON'T.",
+      postits: "POST-IT: BRAINS.",
+      camoff: "CAMERA OFF. ON MUTE.",
+      golden: "SECRET! GOLDEN COFFEE.",
+      laptop: "LAPTOP AT 1%.",
+      badges: "ABANDONED BADGES.",
+      worker: "STILL ANSWERING EMAILS.",
+      meeting: "MEETING SINCE 9:00."
     }
   },
 
@@ -255,7 +263,7 @@ window.GAME_CONFIG = {
     hearts: 3,
     moveSpeed: 92,          // units per second
     energyDrain: 1.6,       // energy lost per second (100 = full)
-    energyDrainNoCoffee: 4, // when the kitchen coffee machine is broken
+    energyDrainNoCoffee: 4, // when the coffee corner machine is broken
     tiredSpeed: 0.62,       // speed multiplier with 0 energy
     invulnSeconds: 1.5,
     zombieSpeed: 26,

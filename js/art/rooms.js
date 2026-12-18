@@ -143,32 +143,24 @@
         TLC.ctext(g, 'CALL ENDED', 190, 54, { font: 'mono', size: 2.4, color: C.lime, align: 'center' });
       })
     },
+    // level 3: the coffee corner (no kitchen: coffee machine, water cooler, the Foorban fridge)
     kitchen: {
       far: () => layer(320, (g, w) => {
-        g.fillStyle = '#d9d6cc'; g.fillRect(0, 14, w, FLOOR - 14);
-        g.strokeStyle = 'rgba(0,0,0,0.12)'; g.lineWidth = 0.5;
-        for (let y = 14; y < FLOOR; y += 8) { g.beginPath(); g.moveTo(0, y); g.lineTo(w, y); g.stroke(); }
-        for (let x = 0; x < w; x += 8) { g.beginPath(); g.moveTo(x, 14); g.lineTo(x, FLOOR); g.stroke(); }
+        g.fillStyle = '#2e3546'; g.fillRect(0, 14, w, FLOOR - 14);
+        g.fillStyle = '#353d4e'; for (let x = 0; x < w; x += 40) g.fillRect(x, 14, 2, FLOOR - 14);
         g.save(); g.beginPath(); g.rect(110, 30, 90, 56); g.clip(); skyline(g, 320, 30, 5, true); g.restore();
-        g.strokeStyle = '#ffffff'; g.lineWidth = 3; g.strokeRect(110, 30, 90, 56);
-        g.fillStyle = '#ffffff'; g.fillRect(154, 30, 2, 56);
-        // grimy darkening
+        g.strokeStyle = '#a3a8b8'; g.lineWidth = 2; g.strokeRect(110, 30, 90, 56);
+        g.fillStyle = '#a3a8b8'; g.fillRect(154, 30, 2, 56);
         const gr = g.createLinearGradient(0, 14, 0, FLOOR);
-        gr.addColorStop(0, 'rgba(20,24,34,0.55)'); gr.addColorStop(1, 'rgba(20,24,34,0.2)');
+        gr.addColorStop(0, 'rgba(12,14,22,0.5)'); gr.addColorStop(1, 'rgba(12,14,22,0.15)');
         g.fillStyle = gr; g.fillRect(0, 14, w, FLOOR - 14);
       }),
       mid: () => layer(400, (g, w) => {
-        // upper cabinets
-        for (let x = 0; x < w; x += 130) {
-          for (let i = 0; i < 3; i++) A.box(g, x + 8 + i * 20, 20, 19, 26, 1, '#8a6a4d', C.line, 0.8);
-        }
+        // a wooden strip on the wall with the corner sign
+        A.box(g, 10, 22, 120, 14, 1, '#6b4430', C.line, 0.8);
+        TLC.ctext(g, 'COFFEE CORNER', 70, 26, { size: 7, color: '#ecd3a5', align: 'center' });
         poster(g, 260, 54, 44, 22, C.paper, [['PLEASE CLEAN UP', 4.4, 'body'], ['AFTER YOURSELF', 4.4, 'body'], ['— management', 3.2, 'mono']], -0.04);
-        poster(g, 92, 60, 30, 20, '#ffe066', [['WHO STOLE', 4], ['MY YOGURT?', 4]], 0.1, C.red2);
-        // microwave on a shelf
-        A.box(g, 200, 52, 34, 3, 0.5, '#6b4430', C.line, 0.6);
-        A.box(g, 204, 36, 26, 16, 1.5, '#c9ccd1', C.line, 0.8);
-        g.fillStyle = '#20242c'; g.fillRect(207, 39, 16, 10);
-        TLC.ctext(g, '0:00', 226, 40, { font: 'mono', size: 2.4, color: C.lime, align: 'center' });
+        poster(g, 150, 98, 30, 20, '#ffe066', [['WHO STOLE', 4], ['MY MUG?', 4]], 0.1, C.red2);
       })
     },
     escape: {
@@ -227,11 +219,10 @@
       g.fillStyle = '#6b4a36'; g.fillRect(0, FLOOR, VW, 1.2);
     },
     kitchen(g, cam) {
-      for (let y = FLOOR; y < 180; y += 6) for (let x = -((cam) % 12); x < VW; x += 6) {
-        g.fillStyle = ((Math.floor((x + cam) / 6) + Math.floor(y / 6)) % 2) ? '#2f3440' : '#c9c4b8';
-        g.fillRect(x, y, 6, 6);
-      }
-      g.fillStyle = 'rgba(10,12,18,0.45)'; g.fillRect(0, FLOOR, VW, 30);
+      // office carpet, like the open space but warmer
+      g.fillStyle = '#2b2f3a'; g.fillRect(0, FLOOR, VW, 30);
+      g.fillStyle = '#343946'; for (let x = -((cam) % 10); x < VW; x += 10) g.fillRect(x, FLOOR + 2, 5, 28);
+      g.fillStyle = 'rgba(10,12,18,0.35)'; g.fillRect(0, FLOOR, VW, 30);
       g.fillStyle = '#4a5060'; g.fillRect(0, FLOOR, VW, 1.2);
     },
     escape(g, cam) {

@@ -6,6 +6,7 @@
      zombie {x,range,sit,variant} · pickup {kind,x,y}
      coffeeMachine {x} · fiveMinutes {x} · deco {kind,x}
      trigger {x,event}  starts an office event when the player passes x
+     alert {x,alert}    a short alert banner (config.alerts) when the player passes x
      door {x,type2,needs}  the end of the level ('badge' | 'supplies'); type2 'elevator' = finale
      Publicis Sapient office: elevator {x,display} · sofa {x,final} (E = sit: energy + checkpoint)
        logo {x,y} sign with the original logo · glasslogo {x,y} · foorban {x} fridge (E: supplies) · reception {x} · eotm {x,y} · postits {x,y}
@@ -44,6 +45,7 @@
         { type: 'glasslogo', x: 590, y: 40 },
         { type: 'badges', x: 612 },
         { type: 'egg', x: 612, egg: 'badges', r: 14 },
+        { type: 'alert', x: 700, alert: 'wifi' },
         { type: 'chair', x: 730, range: 40 },
         { type: 'box', x: 790, w: 18, h: 14 }, { type: 'box', x: 808, w: 18, h: 28 },
         { type: 'pickup', kind: 'coffee', x: 817, y: 98 },
@@ -75,6 +77,7 @@
         { type: 'egg', x: 205, egg: 'camoff', r: 22 },
         { type: 'trigger', x: 290, event: 'call' },
         { type: 'chair', x: 400, range: 45 },
+        { type: 'alert', x: 480, alert: 'replyAll' },
         { type: 'zombie', x: 520, range: 40, variant: 1 },
         { type: 'box', x: 590, w: 20, h: 16 },
         { type: 'pickup', kind: 'snack', x: 600, y: 112 },
@@ -90,7 +93,7 @@
     {
       room: 'kitchen', width: 1240, music: 'office',
       entities: [
-        { type: 'counter', x: 90, w: 80 },
+        { type: 'desk', x: 90, w: 80, bare: true },
         { type: 'pickup', kind: 'supplies', x: 130, y: 118 },
         { type: 'foorban', x: 186 },
         { type: 'zombie', x: 270, range: 30, variant: 3 },
@@ -100,9 +103,10 @@
         { type: 'box', x: 490, w: 20, h: 18 }, { type: 'box', x: 510, w: 20, h: 36 },
         { type: 'pickup', kind: 'supplies', x: 520, y: 98 },
         { type: 'zombie', x: 600, range: 45, variant: 0 },
+        { type: 'alert', x: 560, alert: 'slides' },
         { type: 'chair', x: 680, range: 40 },
         { type: 'trigger', x: 720, event: 'battery' },
-        { type: 'counter', x: 760, w: 64 },
+        { type: 'desk', x: 760, w: 64, bare: true },
         { type: 'pickup', kind: 'charger', x: 792, y: 116 },
         { type: 'zombie', x: 880, range: 40, variant: 1 },
         { type: 'pickup', kind: 'supplies', x: 960, y: 120 },
@@ -127,6 +131,7 @@
         { type: 'cables', x: 840, w: 24 },
         { type: 'badges', x: 880 },
         { type: 'zombie', x: 930, range: 35, variant: 0 },
+        { type: 'alert', x: 980, alert: 'ooo' },
         { type: 'chair', x: 1020, range: 30 },
         { type: 'pickup', kind: 'coffee', x: 1090, y: 120 },
         { type: 'box', x: 1150, w: 22, h: 18 },

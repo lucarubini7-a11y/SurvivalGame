@@ -3,7 +3,7 @@
 A short, cinematic, humorous 2D survival adventure to gift to the colleague with the **lowest chance of surviving a zombie apocalypse**.
 Escape an office invaded by zombies in 4 connected levels while corporate life keeps interrupting: incoming calls, mandatory meetings, broken coffee machines, a battery at 1%… and someone who *just needs 5 minutes*. About 2–3 minutes from start to the surprise ending.
 
-It takes place in a (very) loosely Publicis Sapient office: the logo on the wall, the **yellow sofa** next to the elevator, open space, meeting rooms and kitchen.
+It takes place in a (very) loosely Publicis Sapient office: the logo on the wall, the **yellow sofa** next to the elevator, open space, meeting rooms and the coffee corner (coffee machine, water cooler, Foorban fridge).
 
 No frameworks, no build step, no backend, no external services, no data sent anywhere. Vanilla HTML, CSS and JavaScript. The world is chunky **pixel art** drawn in code (a night office) seen through a worn **80s VHS tape** (grain, scanlines, colour bleed, tracking noise, PLAY/PAUSE on-screen display); the interface is a **retro arcade** cabinet in three colours: off-white `#F5F5F2`, red `#E52B2B`, black `#111111`. All texts stay in clean modern fonts. All sounds are original and synthesised live with the Web Audio API.
 
@@ -26,7 +26,7 @@ No frameworks, no build step, no backend, no external services, no data sent any
 
 1. **Open Space** · starts at reception (logo, yellow sofa, elevator *out of service*). Find your badge to open the door. *Mandatory meeting at 09:00*, *printer malfunction*.
 2. **Meeting Room** · get out. *Incoming call* (accept = you freeze, ignore = the ringtone attracts zombies), *urgent feedback request*.
-3. **Office Kitchen** · grab 3 emergency supplies. *Broken coffee machine* (hit it with `E`), *laptop battery at 1%*.
+3. **Coffee Corner** · grab 3 emergency supplies. *Broken coffee machine* (hit it with `E`), *laptop battery at 1%*.
 4. **The Escape** · the horde is behind you. *"Do you have 5 minutes?"* blocks the corridor. The finale is the elevator lobby: call the elevator, watch the floors count down… and the horde can't resist the yellow sofa. The doors close on them. Then the **18:00 invite**, the rescue operation and the final message.
 
 ## Personalise (`js/config.js`)
