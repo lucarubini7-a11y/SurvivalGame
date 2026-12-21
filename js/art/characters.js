@@ -129,6 +129,14 @@
 
     // sleeves: the jacket's colour when there is one
     const sleeve = o.jacket || shirt, sleeve2 = A.shade(sleeve, -0.22);
+    // cat tail, behind everything: it sways a little
+    if (o.cat && !zombie) {
+      const sw = Math.sin((o.t || 0) * 3) * 1.5;
+      g.save(); g.lineCap = 'round';
+      g.strokeStyle = outline; g.lineWidth = 3.4; g.beginPath(); g.moveTo(-3.6, HIP_Y - 1); g.quadraticCurveTo(-11, HIP_Y - 2, -9 + sw, HIP_Y - 11); g.stroke();
+      g.strokeStyle = skin; g.lineWidth = 2; g.stroke();
+      g.restore();
+    }
     // hood, behind the head
     if (o.hoodie && !zombie) { const hp = rot(0, -TORSO - 1, r.lean); A.ellipse(g, hp[0] + hip[0] - 2.4, hp[1] + hip[1] - 1.5, 4.6, 3.2, shirt2); }
     // back limbs (darker)
@@ -163,11 +171,16 @@
       A.box(g, -1.6, -6.2, 3.4, 4, 0.5, '#f5f5f2', outline, 0.5);
     }
     // collar
-    if (!o.hoodie) { g.fillStyle = A.shade(shirt, 0.25); g.beginPath(); g.moveTo(-2.6, -TORSO - 1); g.lineTo(0.6, -TORSO + 1.6); g.lineTo(3.6, -TORSO - 1); g.closePath(); g.fill(); }
+    if (!o.hoodie && !o.tee) { g.fillStyle = A.shade(shirt, 0.25); g.beginPath(); g.moveTo(-2.6, -TORSO - 1); g.lineTo(0.6, -TORSO + 1.6); g.lineTo(3.6, -TORSO - 1); g.closePath(); g.fill(); }
     if (o.jacket) {
       // open jacket over the shirt: back panel and front panel with a lapel
       A.poly(g, [[-5.2, -TORSO - 0.6], [-2.6, -TORSO - 0.6], [-1.8, -TORSO + 3], [-2.8, 1.6], [-5.2, 1.6]], A.shade(o.jacket, -0.12), outline, 0.6);
       A.poly(g, [[5.2, -TORSO - 0.6], [4, -TORSO - 0.6], [3, -TORSO + 3], [4, 1.6], [5.2, 1.6]], o.jacket, outline, 0.6);
+    }
+    if (o.chestLight && !zombie) {
+      A.box(g, -2.6, -TORSO + 1.6, 6.4, 4.6, 0.8, A.shade(shirt, -0.3), outline, 0.5);
+      A.circle(g, -0.8, -TORSO + 3.9, 0.9, o.chestLight);
+      A.circle(g, 1.6, -TORSO + 3.9, 0.9, Math.sin((o.t || 0) * 5) > 0 ? o.chestLight : '#3a3f4b');
     }
     if (o.badge && !zombie) {
       g.strokeStyle = o.badge; g.lineWidth = 0.7; g.beginPath(); g.moveTo(-1.6, -TORSO - 0.6); g.lineTo(0.6, -5.4); g.lineTo(3, -TORSO - 0.6); g.stroke();
@@ -200,6 +213,14 @@
         g.strokeStyle = outline; g.lineWidth = 0.7;
         g.beginPath(); g.arc(0.6, -0.8, 1.9, 0, Math.PI * 2); g.moveTo(5.8, -0.8); g.arc(3.9, -0.8, 1.9, 0, Math.PI * 2); g.moveTo(2.5, -0.8); g.lineTo(2, -0.8); g.stroke();
       }
+      if (o.cat && !zombie) {
+        // stripes, pink nose, whiskers
+        g.strokeStyle = A.shade(skin, -0.3); g.lineWidth = 0.9; g.lineCap = 'round'; g.beginPath();
+        g.moveTo(-2, -6.4); g.lineTo(-1.6, -4.6); g.moveTo(0.6, -6.6); g.lineTo(0.8, -4.8); g.moveTo(3.2, -6.4); g.lineTo(3, -4.8); g.stroke();
+        A.poly(g, [[2, 0.6], [3.4, 0.6], [2.7, 1.5]], '#f19aa8', outline, 0.3);
+        g.strokeStyle = C.line; g.lineWidth = 0.4; g.beginPath();
+        g.moveTo(4, 1.6); g.lineTo(7.6, 1); g.moveTo(4, 2.3); g.lineTo(7.6, 2.6); g.moveTo(1, 1.6); g.lineTo(-1.8, 1.2); g.stroke();
+      }
       if (o.beard && !zombie) {
         g.fillStyle = o.beard; g.beginPath();
         g.moveTo(-4.6, 0.6); g.quadraticCurveTo(-4, 6.8, 1.6, 6.6); g.quadraticCurveTo(6.4, 6.4, 6.3, 1.4);
@@ -219,6 +240,20 @@
         g.strokeStyle = outline; g.lineWidth = 1.6; g.beginPath(); g.arc(-0.8, -0.6, 7.4, Math.PI * 1.05, Math.PI * 1.75); g.stroke();
         g.strokeStyle = o.headphones; g.lineWidth = 0.9; g.beginPath(); g.arc(-0.8, -0.6, 7.4, Math.PI * 1.05, Math.PI * 1.75); g.stroke();
         A.box(g, -6.4, -1.6, 3.6, 5, 1.2, o.headphones, outline, 0.6);
+      }
+      if (o.cat && !zombie) {
+        // ears, drawn last so they sit on top of the head
+        A.poly(g, [[-5.6, -4.6], [-4.4, -10.4], [-1.2, -6.6]], skin, outline, 0.8);
+        A.poly(g, [[1.6, -6.8], [5.2, -10.6], [6.2, -4.4]], skin, outline, 0.8);
+        A.poly(g, [[-4.6, -6], [-4.2, -9], [-2.4, -6.8]], '#f19aa8');
+        A.poly(g, [[2.8, -7], [4.9, -9.2], [5.4, -5.8]], '#f19aa8');
+      }
+      if (o.antenna && !zombie) {
+        g.strokeStyle = outline; g.lineWidth = 0.8; g.beginPath(); g.moveTo(0, -6.4); g.lineTo(0, -10.4); g.stroke();
+        A.circle(g, 0, -11, 1.5, Math.sin((o.t || 0) * 4) > 0 ? o.antenna : A.shade(o.antenna, -0.35), outline, 0.6);
+        // ear bolt and a seam across the head
+        A.circle(g, -4.2, 0.6, 1.6, A.shade(skin, -0.25), outline, 0.6);
+        g.strokeStyle = A.shade(skin, -0.3); g.lineWidth = 0.5; g.beginPath(); g.moveTo(-5.6, -3.4); g.lineTo(6, -3.4); g.stroke();
       }
       if (o.earring && !zombie) A.circle(g, -4.2, 3, 0.8, o.earring, outline, 0.3);
       if (zombie) { A.ellipse(g, -2.5, -3.6, 1.2, 0.9, skin2); }

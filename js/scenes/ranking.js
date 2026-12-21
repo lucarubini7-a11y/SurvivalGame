@@ -1,9 +1,9 @@
-/* 8. TOP 10 SURVIVORS: the shared arcade high score table.
+/* 8. TOP 5 SURVIVORS: the shared arcade high score table.
    Online when the leaderboard is connected; otherwise this browser's own list (OFFLINE). */
 (function () {
   const TLC = window.TLC;
   const C = TLC.C;
-  const ORD = ['1ST', '2ND', '3RD', '4TH', '5TH', '6TH', '7TH', '8TH', '9TH', '10TH'];
+  const ORD = ['1ST', '2ND', '3RD', '4TH', '5TH'];
 
   TLC.scenes.ranking = {
     enter() {
@@ -67,27 +67,27 @@
       if (!this.rows.length && this.status !== 'loading') {
         X.put('rk-empty', T.rankingEmpty, { x: cx, y: PT ? 130 : 76, size: 's', align: 'center', cls: 'mono caps fit lime' });
       }
-      const top = PT ? 44 : 32, step = PT ? 18 : 11;
-      const x0 = PT ? 12 : 60, x1 = PT ? 168 : 260;
+      const top = PT ? 52 : 38, step = PT ? 34 : 19;
+      const x0 = PT ? 12 : 56, x1 = PT ? 168 : 264;
       const me = (TLC.runStats || {}).id;
-      this.rows.slice(0, 10).forEach((r, i) => {
+      this.rows.slice(0, 5).forEach((r, i) => {
         const y = top + i * step;
         if (t < 0.2 + i * 0.06) return;
         const mine = me && r.id === me;
         if (mine) { ctx.fillStyle = Math.floor(t * 3) % 2 ? C.red : '#5a1a1c'; ctx.fillRect(x0 - 4, y - 2, x1 - x0 + 8, step - 1); }
         else if (i % 2) { ctx.fillStyle = 'rgba(245,245,242,0.06)'; ctx.fillRect(x0 - 4, y - 2, x1 - x0 + 8, step - 1); }
         // the character's head
-        const hs = PT ? 14 : 9;
-        TLC.Avatar.drawPortrait(ctx, x0 + (PT ? 28 : 26), y - (PT ? 1 : 1.5), hs, 'happy', TLC.Player.look(r.c || 0));
+        const hs = PT ? 20 : 15;
+        TLC.Avatar.drawPortrait(ctx, x0 + (PT ? 28 : 30), y - 2, hs, 'happy', TLC.Player.look(r.c || 0));
         const cls = mine ? ' blk on-red' : '';
-        const sz = PT ? 's' : 'xs';
-        X.put('rk-o' + i, ORD[i], { x: x0, y: y + (PT ? 2 : 0), size: sz, cls: 'hud-num fit' + (mine ? '' : i < 3 ? ' red' : '') });
-        X.put('rk-n' + i, r.n || '???', { x: x0 + (PT ? 48 : 40), y: y + (PT ? 2 : 0), size: sz, cls: 'hud-num fit' + cls });
-        X.put('rk-s' + i, TLC.pad(r.s), { x: x1, y: y + (PT ? 2 : 0), size: sz, align: 'right', cls: 'hud-num fit' + cls });
+        const sz = 's';
+        X.put('rk-o' + i, ORD[i], { x: x0, y: y + 2, size: sz, cls: 'hud-num fit' + (mine ? '' : i < 3 ? ' red' : '') });
+        X.put('rk-n' + i, r.n || '???', { x: x0 + (PT ? 56 : 54), y: y + 2, size: sz, cls: 'hud-num fit' + cls });
+        X.put('rk-s' + i, TLC.pad(r.s), { x: x1, y: PT ? y + 14 : y + 2, size: sz, align: 'right', cls: 'hud-num fit' + cls });
       });
 
       // consent line next to SEND SCORE, or the confirmation once sent
-      const noteY = PT ? 232 : 144;
+      const noteY = PT ? 228 : 138;
       if (this.msg) X.put('rk-msg', this.msg, { x: cx, y: noteY, size: 'xs', align: 'center', cls: 'mono caps fit blk on-red' });
       else if (this.canSend()) X.put('rk-note', T.sendNote, { x: cx, y: noteY, size: 'xs', align: 'center', cls: 'mono fit lime' });
       this.buttons.forEach((b, i) => TLC.UI.drawButton(ctx, b, t, TLC.focus === i, TLC.UI.hit(b, TLC.Input.pointer)));

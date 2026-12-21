@@ -25,7 +25,7 @@ window.GAME_CONFIG = {
     look: {
       skin: "#f2b58a",
       hair: "#5a3a22", hairStyle: "spiky",
-      shirt: "#f4f2ec", tie: "#e52b2b", pants: "#2b2f3a", shoes: "#141414",
+      shirt: "#2f5fa8", tee: true, jacket: "#3a3f4b", pants: "#4f7fa8", shoes: "#f5f5f2",
       glasses: false
     },
 
@@ -108,9 +108,9 @@ window.GAME_CONFIG = {
     selectHint: "◀ ▶ CHOOSE",
     nextButton: "NEXT",
 
-    // Shared leaderboard (TOP 10 online; this browser only when offline)
-    rankingTitle: "TOP 10 SURVIVORS",
-    rankingButton: "TOP 10",
+    // Shared leaderboard (TOP 5 online; this browser only when offline)
+    rankingTitle: "TOP 5 SURVIVORS",
+    rankingButton: "TOP 5",
     rankingEmpty: "NO SURVIVORS YET.",
     rankingLoading: "LOADING…",
     rankingOffline: "OFFLINE · THIS DEVICE ONLY",
@@ -123,15 +123,15 @@ window.GAME_CONFIG = {
   /* ---------------- Playable characters ---------------- */
   // Picked on the "CHOOSE YOUR SURVIVOR" screen. Only the look changes, not the gameplay.
   // The first one has no "look": it is the colleague above (player.look and photo).
-  // Order: the colleague, the dev, the PM, the creative.
+  // Order: him (the colleague), her, the robot, the cat.
   characters: [
     {},
-    // the dev: hoodie, headphones, glasses, beard
-    { look: { skin: "#e0a27a", hair: "#2a2320", hairStyle: "short", shirt: "#4a5160", hoodie: true, headphones: "#e52b2b", glasses: true, beard: "#2a2320", pants: "#1d2028", shoes: "#f5f5f2" } },
-    // the PM: blazer, badge on a lanyard, long hair
-    { look: { skin: "#f2c09a", hair: "#d8a656", hairStyle: "long", shirt: "#f5f5f2", jacket: "#24406b", badge: "#e52b2b", pants: "#24406b", shoes: "#141414", earring: "#e8c25a" } },
-    // the creative: beanie, mustard tee, denim jacket
-    { look: { skin: "#7a4a32", hair: "#141414", hairStyle: "curly", shirt: "#e8b33a", jacket: "#4f7fa8", beanie: "#e52b2b", pants: "#1d2028", shoes: "#e52b2b" } }
+    // she: mustard tee, denim jacket, jeans, office badge
+    { look: { skin: "#f2c09a", hair: "#d8a656", hairStyle: "long", shirt: "#e8b33a", tee: true, jacket: "#4f7fa8", badge: "#e52b2b", pants: "#2b2f3a", shoes: "#f5f5f2", earring: "#e8c25a" } },
+    // invented: the office robot
+    { look: { skin: "#a9b2bc", hair: "#a9b2bc", hairStyle: "bald", shirt: "#c8ced6", tee: true, chestLight: "#e52b2b", antenna: "#e52b2b", pants: "#5b6470", shoes: "#3a3f4b" } },
+    // invented: the office cat, in a red hoodie
+    { look: { skin: "#e8933a", hair: "#e8933a", hairStyle: "bald", cat: true, shirt: "#e52b2b", hoodie: true, pants: "#4f7fa8", shoes: "#f5f5f2" } }
   ],
 
   /* ---------------- The four levels ---------------- */

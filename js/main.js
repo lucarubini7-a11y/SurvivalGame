@@ -50,7 +50,7 @@
 
   /* Local leaderboard: top 5 runs in this browser (localStorage). Nothing leaves the device. */
   TLC.Board = {
-    KEY: 'tlc-board', SIZE: 10,
+    KEY: 'tlc-board', SIZE: 5,
     list() {
       try { const l = JSON.parse(localStorage.getItem(this.KEY) || '[]'); if (Array.isArray(l)) return l.filter(e => e && typeof e.s === 'number').slice(0, this.SIZE); } catch (e) { /* ignore */ }
       return this.mem || [];

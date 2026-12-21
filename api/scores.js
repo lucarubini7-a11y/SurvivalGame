@@ -1,8 +1,8 @@
-/* Shared TOP 10 for The Last Colleague (Vercel Function, no dependencies).
+/* Shared TOP 5 for The Last Colleague (Vercel Function, no dependencies).
    Storage: Upstash Redis over its REST API. Connect "Upstash for Redis" to the
    Vercel project (Storage tab) and Vercel adds the keys below by itself.
 
-   GET  /api/scores            -> { top: [{ n, s, c, d, id }] }   best 10
+   GET  /api/scores            -> { top: [{ n, s, c, d, id }] }   best 5
    POST /api/scores {id,n,s,c} -> { ok, rank, top }               one send per run
 
    Stored per row: nickname (max 10), score, character number, date, run id.
@@ -11,8 +11,8 @@
 
 const URL_ = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
 const TOKEN = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
-const TOP = 'tlc:top10';
-const SIZE = 10;
+const TOP = 'tlc:top5';
+const SIZE = 5;
 const MAX_SCORE = 100000;     // far above any real run: anything higher is not a real score
 const CHARS = 4;              // characters on the select screen
 const PER_MINUTE = 30;        // sends per minute, for the whole game
