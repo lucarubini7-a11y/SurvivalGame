@@ -99,8 +99,30 @@ window.GAME_CONFIG = {
     signature: "— Your team",
     playAgain: "PLAY AGAIN",
     startOver: "START OVER",
+
+    // Character select (after SURVIVE)
+    selectTitle: "WHO ARE YOU?",
+    nameLabel: "YOUR NAME",
+    namePlaceholder: "TYPE NAME",
+    selectHint: "◀ ▶ CHOOSE",
+    nextButton: "NEXT",
+
+    // Local leaderboard (top 5 in this browser)
+    rankingTitle: "TOP 5 SURVIVORS",
+    rankingButton: "TOP 5",
+    rankingEmpty: "NO SURVIVORS YET.",
     paused: "Paused · tap to continue"
   },
+
+  /* ---------------- Playable characters ---------------- */
+  // Picked on the "WHO ARE YOU?" screen. Only the look changes, not the gameplay.
+  // The first one has no "look": it is the colleague above (player.look and photo).
+  characters: [
+    { label: "THE ORIGINAL" },
+    { label: "THE DEV",      look: { skin: "#e0a27a", hair: "#2a2320", hairStyle: "short", shirt: "#3a3f4b", pants: "#1d2028", shoes: "#f5f5f2", glasses: true } },
+    { label: "THE PM",       look: { skin: "#f2c09a", hair: "#c99a4b", hairStyle: "long",  shirt: "#2f6b8a", pants: "#2b2f3a", shoes: "#141414" } },
+    { label: "THE CREATIVE", look: { skin: "#6e4630", hair: "#141414", hairStyle: "curly", shirt: "#e8b33a", pants: "#1d2028", shoes: "#e52b2b" } }
+  ],
 
   /* ---------------- The four levels ---------------- */
   levels: [

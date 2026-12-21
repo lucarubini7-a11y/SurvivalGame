@@ -294,3 +294,30 @@ body.portrait #ui .fit { max-width: calc(172 * var(--u)); }
 #ui .ev-title { --pk: 0.62; }
 #ui .btn { --fs: 13; --pk: 0.5; }
 #ui .btn.big { --fs: 19; font-size: calc(var(--fs) * var(--pk) * var(--u)); }
+
+/* name field on the WHO ARE YOU? screen: a real input, so phones show their keyboard */
+#ui .name-field {
+  position: absolute;
+  left: calc(var(--x) * var(--u));
+  top: calc(var(--y) * var(--u));
+  width: calc(var(--w) * var(--u));
+  height: calc(var(--h) * var(--u));
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0 calc(3 * var(--u));
+  pointer-events: auto;
+  font-family: 'Press Start 2P', monospace;
+  font-size: max(16px, calc(8 * var(--u)));
+  text-align: center;
+  text-transform: uppercase;
+  color: var(--paper);
+  background: #111111;
+  border: calc(1 * var(--u)) solid var(--paper);
+  border-radius: 0;
+  outline: none;
+  caret-color: var(--red);
+  -webkit-appearance: none;
+  appearance: none;
+}
+#ui .name-field:focus { border-color: var(--red); box-shadow: 0 0 0 calc(1 * var(--u)) var(--red); }
+#ui .name-field::placeholder { color: rgba(245, 245, 242, 0.35); }

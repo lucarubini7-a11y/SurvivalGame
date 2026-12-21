@@ -8,7 +8,7 @@
     enter() {
       const T = TLC.config.text;
       this.t = 0;
-      this.buttons = [TLC.UI.button(T.startButton, 114, () => TLC.go('profile'), { x: 20, big: true, minW: 104 })];
+      this.buttons = [TLC.UI.button(T.startButton, 114, () => TLC.go('select'), { x: 20, big: true, minW: 104 })];
       this.onLayout();
       TLC.Audio.music('calm');
     },

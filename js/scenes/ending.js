@@ -15,10 +15,11 @@
       this.newHi = TLC.HiScore.submit(this.score);
       if (this.newHi) TLC.Audio.sfx.hiscore();
       this.hi = TLC.HiScore.get();
+      this.rank = TLC.Board.record();
       this.musicAt = 2.6;
       this.btns = [
-        TLC.UI.button(T.playAgain, 152, () => { TLC.newRun(); TLC.go('levelintro', { level: 0 }); }),
-        TLC.UI.button(T.startOver, 152, () => TLC.go('title'), { style: 'secondary' })
+        TLC.UI.button(T.rankingButton, 152, () => TLC.go('ranking', { rank: this.rank })),
+        TLC.UI.button(T.playAgain, 152, () => { TLC.newRun(); TLC.go('levelintro', { level: 0 }); }, { style: 'secondary' })
       ];
       this.onLayout();
     },
