@@ -128,8 +128,8 @@ window.GAME_CONFIG = {
     {},
     // she: blonde, mustard tee, denim jacket, office badge
     { look: { skin: "#f2c09a", hair: "#d8a656", hairStyle: "long", shirt: "#e8b33a", tee: true, jacket: "#4f7fa8", badge: "#e52b2b", pants: "#2b2f3a", shoes: "#f5f5f2", earring: "#e8c25a" } },
-    // he: streetwear, green hoodie, mustard beanie, beard
-    { look: { skin: "#a86b48", hair: "#1a1410", hairStyle: "short", beanie: "#e8b33a", shirt: "#3f7a52", hoodie: true, beard: "#2a1d16", pants: "#2b2f3a", shoes: "#e52b2b" } },
+    // he: streetwear, green hoodie, headphones, beard
+    { look: { skin: "#f0b98f", hair: "#2a1d16", hairStyle: "short", headphones: "#e52b2b", shirt: "#3f7a52", hoodie: true, beard: "#2a1d16", pants: "#2b2f3a", shoes: "#e52b2b" } },
     // she: red hair in a bun, glasses, red tee, black jeans
     { look: { skin: "#f5c9a8", hair: "#b8452a", hairStyle: "bun", glasses: true, shirt: "#141414", tee: true, jacket: "#e52b2b", pants: "#141414", shoes: "#f5f5f2", earring: "#f5f5f2" } }
   ],
