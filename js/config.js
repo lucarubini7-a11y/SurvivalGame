@@ -100,28 +100,38 @@ window.GAME_CONFIG = {
     playAgain: "PLAY AGAIN",
     startOver: "START OVER",
 
-    // Character select (after SURVIVE)
-    selectTitle: "WHO ARE YOU?",
+    // After SURVIVE: 1) your name, 2) your character
+    nameTitle: "WHAT'S YOUR NAME?",
+    selectTitle: "CHOOSE YOUR SURVIVOR",
     nameLabel: "YOUR NAME",
     namePlaceholder: "TYPE NAME",
     selectHint: "◀ ▶ CHOOSE",
     nextButton: "NEXT",
 
-    // Local leaderboard (top 5 in this browser)
-    rankingTitle: "TOP 5 SURVIVORS",
-    rankingButton: "TOP 5",
+    // Shared leaderboard (TOP 10 online; this browser only when offline)
+    rankingTitle: "TOP 10 SURVIVORS",
+    rankingButton: "TOP 10",
     rankingEmpty: "NO SURVIVORS YET.",
+    rankingLoading: "LOADING…",
+    rankingOffline: "OFFLINE · THIS DEVICE ONLY",
+    sendButton: "SEND SCORE",
+    sendNote: "Your name and score will be public.",
+    sendDone: "SCORE SENT!",
     paused: "Paused · tap to continue"
   },
 
   /* ---------------- Playable characters ---------------- */
-  // Picked on the "WHO ARE YOU?" screen. Only the look changes, not the gameplay.
+  // Picked on the "CHOOSE YOUR SURVIVOR" screen. Only the look changes, not the gameplay.
   // The first one has no "look": it is the colleague above (player.look and photo).
+  // Order: the colleague, the dev, the PM, the creative.
   characters: [
-    { label: "THE ORIGINAL" },
-    { label: "THE DEV",      look: { skin: "#e0a27a", hair: "#2a2320", hairStyle: "short", shirt: "#3a3f4b", pants: "#1d2028", shoes: "#f5f5f2", glasses: true } },
-    { label: "THE PM",       look: { skin: "#f2c09a", hair: "#c99a4b", hairStyle: "long",  shirt: "#2f6b8a", pants: "#2b2f3a", shoes: "#141414" } },
-    { label: "THE CREATIVE", look: { skin: "#6e4630", hair: "#141414", hairStyle: "curly", shirt: "#e8b33a", pants: "#1d2028", shoes: "#e52b2b" } }
+    {},
+    // the dev: hoodie, headphones, glasses, beard
+    { look: { skin: "#e0a27a", hair: "#2a2320", hairStyle: "short", shirt: "#4a5160", hoodie: true, headphones: "#e52b2b", glasses: true, beard: "#2a2320", pants: "#1d2028", shoes: "#f5f5f2" } },
+    // the PM: blazer, badge on a lanyard, long hair
+    { look: { skin: "#f2c09a", hair: "#d8a656", hairStyle: "long", shirt: "#f5f5f2", jacket: "#24406b", badge: "#e52b2b", pants: "#24406b", shoes: "#141414", earring: "#e8c25a" } },
+    // the creative: beanie, mustard tee, denim jacket
+    { look: { skin: "#7a4a32", hair: "#141414", hairStyle: "curly", shirt: "#e8b33a", jacket: "#4f7fa8", beanie: "#e52b2b", pants: "#1d2028", shoes: "#e52b2b" } }
   ],
 
   /* ---------------- The four levels ---------------- */

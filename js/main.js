@@ -21,6 +21,7 @@
     char: 0,
     defaultName: TLC.config.player.name,
     load() {
+      TLC.config.player.name = this.defaultName = this.clean(this.defaultName) || 'ALEX';
       try {
         const d = JSON.parse(localStorage.getItem(this.KEY) || 'null');
         if (d && !urlName) { if (d.name) TLC.config.player.name = TLC.Player.clean(d.name) || this.defaultName; }
@@ -49,7 +50,7 @@
 
   /* Local leaderboard: top 5 runs in this browser (localStorage). Nothing leaves the device. */
   TLC.Board = {
-    KEY: 'tlc-board', SIZE: 5,
+    KEY: 'tlc-board', SIZE: 10,
     list() {
       try { const l = JSON.parse(localStorage.getItem(this.KEY) || '[]'); if (Array.isArray(l)) return l.filter(e => e && typeof e.s === 'number').slice(0, this.SIZE); } catch (e) { /* ignore */ }
       return this.mem || [];
@@ -71,6 +72,28 @@
     record() {
       const S = TLC.runStats || {};
       return this.submit(S.id, TLC.config.player.name, Math.floor(S.score || 0), TLC.Player.char);
+    }
+  };
+  /* Shared online TOP 10 (api/scores, a Vercel Function). Only nickname, score,
+     character and date are sent, and only when the player presses SEND SCORE. */
+  TLC.Online = {
+    URL: 'api/scores',
+    async get() {
+      const r = await fetch(this.URL, { cache: 'no-store' });
+      if (!r.ok) throw new Error('offline');
+      const d = await r.json();
+      return Array.isArray(d.top) ? d.top : [];
+    },
+    async send() {
+      const S = TLC.runStats || {};
+      const r = await fetch(this.URL, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id: S.id, n: TLC.config.player.name, s: Math.floor(S.score || 0), c: TLC.Player.char })
+      });
+      const d = await r.json().catch(() => ({}));
+      if (r.ok || r.status === 409) { S.sent = true; }
+      if (!r.ok) throw new Error(d.error || 'offline');
+      return d.top || [];
     }
   };
   TLC.newRun = () => { TLC.runStats = { id: Date.now().toString(36) + Math.floor(Math.random() * 1e4), time: 0, coffees: 0, hits: 0, stomps: 0, checkpoint: 0, score: 0, items: 0, secrets: 0, levelStart: -1, scoreAtStart: 0 }; };

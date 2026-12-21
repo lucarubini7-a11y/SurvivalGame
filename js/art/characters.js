@@ -127,8 +127,12 @@
     const hip = [0, HIP_Y];
     const sh = rot(0, -TORSO, r.lean); sh[0] += hip[0]; sh[1] += hip[1];
 
+    // sleeves: the jacket's colour when there is one
+    const sleeve = o.jacket || shirt, sleeve2 = A.shade(sleeve, -0.22);
+    // hood, behind the head
+    if (o.hoodie && !zombie) { const hp = rot(0, -TORSO - 1, r.lean); A.ellipse(g, hp[0] + hip[0] - 2.4, hp[1] + hip[1] - 1.5, 4.6, 3.2, shirt2); }
     // back limbs (darker)
-    arm(g, [sh[0] - 0.6, sh[1] + 1], r.arms[0], shirt2, skin2, outline, r.items && r.items[0]);
+    arm(g, [sh[0] - 0.6, sh[1] + 1], r.arms[0], sleeve2, skin2, outline, r.items && r.items[0]);
     leg(g, [hip[0] - 0.8, hip[1]], r.legs[0], pants2, shoes, outline);
 
     // torso
@@ -143,6 +147,12 @@
       A.ellipse(g, 1.5, -8, 1.8, 1.2, 'rgba(110,20,20,0.55)');
       A.ellipse(g, -2.6, -4.5, 1, 0.8, 'rgba(110,20,20,0.45)');
     }
+    if (o.hoodie && !zombie) {
+      // kangaroo pocket and drawstrings
+      A.box(g, -2.6, -5.6, 7, 3.8, 1.2, shirt2, null, 0);
+      g.strokeStyle = A.shade(shirt, 0.45); g.lineWidth = 0.6; g.beginPath();
+      g.moveTo(0, -TORSO); g.lineTo(-0.2, -TORSO + 4.5); g.moveTo(2.4, -TORSO); g.lineTo(2.6, -TORSO + 4.5); g.stroke();
+    }
     if (o.tie) {
       g.save(); g.rotate(zombie ? 0.35 : 0);
       A.poly(g, [[1, -TORSO - 0.8], [2.6, -TORSO - 0.8], [2.4, -TORSO + 1], [3.1, -5], [1.8, -3.4], [0.7, -5], [1.3, -TORSO + 1]], o.tie, outline, 0.6);
@@ -153,7 +163,16 @@
       A.box(g, -1.6, -6.2, 3.4, 4, 0.5, '#f5f5f2', outline, 0.5);
     }
     // collar
-    g.fillStyle = A.shade(shirt, 0.25); g.beginPath(); g.moveTo(-2.6, -TORSO - 1); g.lineTo(0.6, -TORSO + 1.6); g.lineTo(3.6, -TORSO - 1); g.closePath(); g.fill();
+    if (!o.hoodie) { g.fillStyle = A.shade(shirt, 0.25); g.beginPath(); g.moveTo(-2.6, -TORSO - 1); g.lineTo(0.6, -TORSO + 1.6); g.lineTo(3.6, -TORSO - 1); g.closePath(); g.fill(); }
+    if (o.jacket) {
+      // open jacket over the shirt: back panel and front panel with a lapel
+      A.poly(g, [[-5.2, -TORSO - 0.6], [-2.6, -TORSO - 0.6], [-1.8, -TORSO + 3], [-2.8, 1.6], [-5.2, 1.6]], A.shade(o.jacket, -0.12), outline, 0.6);
+      A.poly(g, [[5.2, -TORSO - 0.6], [4, -TORSO - 0.6], [3, -TORSO + 3], [4, 1.6], [5.2, 1.6]], o.jacket, outline, 0.6);
+    }
+    if (o.badge && !zombie) {
+      g.strokeStyle = o.badge; g.lineWidth = 0.7; g.beginPath(); g.moveTo(-1.6, -TORSO - 0.6); g.lineTo(0.6, -5.4); g.lineTo(3, -TORSO - 0.6); g.stroke();
+      A.box(g, -0.8, -5.6, 2.8, 3.4, 0.4, '#f5f5f2', outline, 0.4);
+    }
     g.restore();
 
     // front leg
@@ -181,7 +200,27 @@
         g.strokeStyle = outline; g.lineWidth = 0.7;
         g.beginPath(); g.arc(0.6, -0.8, 1.9, 0, Math.PI * 2); g.moveTo(5.8, -0.8); g.arc(3.9, -0.8, 1.9, 0, Math.PI * 2); g.moveTo(2.5, -0.8); g.lineTo(2, -0.8); g.stroke();
       }
-      hair(g, o.hairStyle || 'short', o.hair || '#3b2a20', outline, zombie);
+      if (o.beard && !zombie) {
+        g.fillStyle = o.beard; g.beginPath();
+        g.moveTo(-4.6, 0.6); g.quadraticCurveTo(-4, 6.8, 1.6, 6.6); g.quadraticCurveTo(6.4, 6.4, 6.3, 1.4);
+        g.quadraticCurveTo(5.4, 3.2, 4.4, 3); g.quadraticCurveTo(2.6, 1.4, 0.8, 3); g.quadraticCurveTo(-1.6, 3, -2.6, 0.6); g.closePath(); g.fill();
+        // keep the smile readable
+        g.strokeStyle = A.shade(skin, -0.45); g.lineWidth = 0.6; g.beginPath(); g.moveTo(1.4, 4.4); g.lineTo(3.6, 4.4); g.stroke();
+      }
+      if (!o.beanie || zombie) hair(g, o.hairStyle || 'short', o.hair || '#3b2a20', outline, zombie);
+      else {
+        // hair peeking out, then the beanie with a folded band and a pom-pom
+        hair(g, 'short', o.hair || '#3b2a20', outline, zombie);
+        A.box(g, -6.6, -9.6, 13.6, 7.4, 4.5, o.beanie, outline, 0.8);
+        A.box(g, -7, -4.2, 14.4, 2.6, 0.8, A.shade(o.beanie, -0.18), outline, 0.8);
+        A.circle(g, 0.2, -10, 1.6, A.shade(o.beanie, 0.3), outline, 0.6);
+      }
+      if (o.headphones && !zombie) {
+        g.strokeStyle = outline; g.lineWidth = 1.6; g.beginPath(); g.arc(-0.8, -0.6, 7.4, Math.PI * 1.05, Math.PI * 1.75); g.stroke();
+        g.strokeStyle = o.headphones; g.lineWidth = 0.9; g.beginPath(); g.arc(-0.8, -0.6, 7.4, Math.PI * 1.05, Math.PI * 1.75); g.stroke();
+        A.box(g, -6.4, -1.6, 3.6, 5, 1.2, o.headphones, outline, 0.6);
+      }
+      if (o.earring && !zombie) A.circle(g, -4.2, 3, 0.8, o.earring, outline, 0.3);
       if (zombie) { A.ellipse(g, -2.5, -3.6, 1.2, 0.9, skin2); }
     }
     if (r.sweat) {
@@ -193,7 +232,7 @@
     g.restore();
 
     // front arm (on top)
-    arm(g, [sh[0] + 0.6, sh[1] + 1], r.arms[1], shirt, skin, outline, r.items && r.items[1]);
+    arm(g, [sh[0] + 0.6, sh[1] + 1], r.arms[1], sleeve, skin, outline, r.items && r.items[1]);
     g.restore();
   }
 
