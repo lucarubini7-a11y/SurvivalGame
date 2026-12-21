@@ -123,15 +123,15 @@ window.GAME_CONFIG = {
   /* ---------------- Playable characters ---------------- */
   // Picked on the "CHOOSE YOUR SURVIVOR" screen. Only the look changes, not the gameplay.
   // The first one has no "look": it is the colleague above (player.look and photo).
-  // Order: him (the colleague), her, the robot, the cat.
+  // Order: him (the colleague), her, him, her: four different styles.
   characters: [
     {},
-    // she: mustard tee, denim jacket, jeans, office badge
+    // she: blonde, mustard tee, denim jacket, office badge
     { look: { skin: "#f2c09a", hair: "#d8a656", hairStyle: "long", shirt: "#e8b33a", tee: true, jacket: "#4f7fa8", badge: "#e52b2b", pants: "#2b2f3a", shoes: "#f5f5f2", earring: "#e8c25a" } },
-    // invented: the office robot
-    { look: { skin: "#d9dde2", hair: "#d9dde2", hairStyle: "bald", robot: "#e52b2b", shirt: "#d9dde2", tee: true, chestLight: "#e52b2b", pants: "#6b7480", shoes: "#3a3f4b" } },
-    // invented: the office cat, in a red hoodie
-    { look: { skin: "#e8933a", hair: "#e8933a", hairStyle: "bald", cat: true, shirt: "#e52b2b", hoodie: true, pants: "#4f7fa8", shoes: "#f5f5f2" } }
+    // he: streetwear, green hoodie, mustard beanie, beard
+    { look: { skin: "#a86b48", hair: "#1a1410", hairStyle: "short", beanie: "#e8b33a", shirt: "#3f7a52", hoodie: true, beard: "#2a1d16", pants: "#2b2f3a", shoes: "#e52b2b" } },
+    // she: red hair in a bun, glasses, red tee, black jeans
+    { look: { skin: "#f5c9a8", hair: "#b8452a", hairStyle: "bun", glasses: true, shirt: "#141414", tee: true, jacket: "#e52b2b", pants: "#141414", shoes: "#f5f5f2", earring: "#f5f5f2" } }
   ],
 
   /* ---------------- The four levels ---------------- */
