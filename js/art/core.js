@@ -121,11 +121,12 @@
       });
     },
     /** Draws the portrait in a w x w square: the photo, or the illustrated head. */
-    drawPortrait(g, x, y, w, mood = 'panic') {
+    drawPortrait(g, x, y, w, mood = 'panic', look) {
+      look = look || TLC.playerLook();
       g.save();
       A.rr(g, x, y, w, w, 2); g.clip();
-      if (this.face) {
-        g.drawImage(this.face, x, y, w, w);
+      if (look.face) {
+        g.drawImage(look.face, x, y, w, w);
       } else {
         const bg = g.createLinearGradient(x, y, x, y + w);
         bg.addColorStop(0, C.red); bg.addColorStop(1, C.red2);
@@ -133,7 +134,7 @@
         const sc = w / 22;
         g.translate(x + w / 2 - 0.6 * sc, y + w * 0.5 + 35 * sc);
         g.scale(sc, sc);
-        TLC.drawHuman(g, 0, 0, Object.assign({}, TLC.playerLook(), { face: null, pose: 'idle', mood, t: 0 }));
+        TLC.drawHuman(g, 0, 0, Object.assign({}, look, { face: null, pose: 'idle', mood, t: 0 }));
       }
       g.restore();
     }

@@ -25,7 +25,7 @@ window.GAME_CONFIG = {
     look: {
       skin: "#f2b58a",
       hair: "#5a3a22", hairStyle: "spiky",
-      shirt: "#f4f2ec", tie: "#e52b2b", pants: "#2b2f3a", shoes: "#141414",
+      shirt: "#2f5fa8", tee: true, jacket: "#3a3f4b", pants: "#4f7fa8", shoes: "#f5f5f2",
       glasses: false
     },
 
@@ -99,8 +99,40 @@ window.GAME_CONFIG = {
     signature: "— Your team",
     playAgain: "PLAY AGAIN",
     startOver: "START OVER",
+
+    // After SURVIVE: 1) your name, 2) your character
+    nameTitle: "WHAT'S YOUR NAME?",
+    selectTitle: "CHOOSE YOUR SURVIVOR",
+    nameLabel: "YOUR NAME",
+    namePlaceholder: "TYPE NAME",
+    selectHint: "◀ ▶ CHOOSE",
+    nextButton: "NEXT",
+
+    // Shared leaderboard (TOP 5 online; this browser only when offline)
+    rankingTitle: "TOP 5 SURVIVORS",
+    rankingButton: "TOP 5",
+    rankingEmpty: "NO SURVIVORS YET.",
+    rankingLoading: "LOADING…",
+    rankingOffline: "OFFLINE · THIS DEVICE ONLY",
+    sendButton: "SEND SCORE",
+    sendNote: "Your name and score will be public.",
+    sendDone: "SCORE SENT!",
     paused: "Paused · tap to continue"
   },
+
+  /* ---------------- Playable characters ---------------- */
+  // Picked on the "CHOOSE YOUR SURVIVOR" screen. Only the look changes, not the gameplay.
+  // The first one has no "look": it is the colleague above (player.look and photo).
+  // Order: him (the colleague), her, him, her: four different styles.
+  characters: [
+    {},
+    // she: blonde, mustard tee, denim jacket, office badge
+    { look: { skin: "#f2c09a", hair: "#d8a656", hairStyle: "long", shirt: "#e8b33a", tee: true, jacket: "#4f7fa8", badge: "#e52b2b", pants: "#2b2f3a", shoes: "#f5f5f2", earring: "#e8c25a" } },
+    // he: streetwear, green hoodie, headphones, beard
+    { look: { skin: "#f0b98f", hair: "#2a1d16", hairStyle: "short", headphones: "#e52b2b", shirt: "#3f7a52", hoodie: true, beard: "#2a1d16", pants: "#2b2f3a", shoes: "#e52b2b" } },
+    // she: red hair in a bun, glasses, red tee, black jeans
+    { look: { skin: "#f5c9a8", hair: "#b8452a", hairStyle: "bun", glasses: true, shirt: "#141414", tee: true, jacket: "#e52b2b", pants: "#141414", shoes: "#f5f5f2", earring: "#f5f5f2" } }
+  ],
 
   /* ---------------- The four levels ---------------- */
   levels: [

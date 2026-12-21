@@ -14,8 +14,89 @@
     if (n) TLC.config.player.name = n.slice(0, 24);
     TLC.debug = qs.has('debug');
   } catch (e) { /* ignore */ }
-  TLC.playerLook = () => Object.assign({}, TLC.config.player.look, { face: TLC.Avatar.face });
-  TLC.newRun = () => { TLC.runStats = { time: 0, coffees: 0, hits: 0, stomps: 0, checkpoint: 0, score: 0, items: 0, secrets: 0, levelStart: -1, scoreAtStart: 0 }; };
+  /* Who is playing: the name typed in and the character picked (kept in this browser only).
+     Character 0 is the colleague from config.player (with the photo, if any). */
+  TLC.Player = {
+    KEY: 'tlc-player',
+    char: 0,
+    defaultName: TLC.config.player.name,
+    load() {
+      TLC.config.player.name = this.defaultName = this.clean(this.defaultName) || 'ALEX';
+      try {
+        const d = JSON.parse(localStorage.getItem(this.KEY) || 'null');
+        if (d && !urlName) { if (d.name) TLC.config.player.name = TLC.Player.clean(d.name) || this.defaultName; }
+        if (d && d.char >= 0 && d.char < TLC.config.characters.length) this.char = d.char;
+      } catch (e) { /* ignore */ }
+    },
+    set(name, char) {
+      TLC.config.player.name = this.clean(name) || this.defaultName;
+      this.char = Math.max(0, Math.min(TLC.config.characters.length - 1, char | 0));
+      try { localStorage.setItem(this.KEY, JSON.stringify({ name: TLC.config.player.name, char: this.char })); } catch (e) { /* private mode */ }
+    },
+    /** Uppercase letters, digits, space . ' - only (what the pixel font can draw). Max 10. */
+    clean(n) {
+      return String(n || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase()
+        .replace(/[^A-Z0-9 .'-]/g, '').replace(/\s+/g, ' ').trim().slice(0, 10);
+    },
+    look(i) {
+      const ch = TLC.config.characters[i] || {};
+      return ch.look ? Object.assign({ face: null }, ch.look) : Object.assign({}, TLC.config.player.look, { face: TLC.Avatar.face });
+    }
+  };
+  let urlName = false;
+  try { urlName = !!new URLSearchParams(location.search).get('name'); } catch (e) { /* ignore */ }
+  TLC.Player.load();
+  TLC.playerLook = () => TLC.Player.look(TLC.Player.char);
+
+  /* Local leaderboard: top 5 runs in this browser (localStorage). Nothing leaves the device. */
+  TLC.Board = {
+    KEY: 'tlc-board', SIZE: 5,
+    list() {
+      try { const l = JSON.parse(localStorage.getItem(this.KEY) || '[]'); if (Array.isArray(l)) return l.filter(e => e && typeof e.s === 'number').slice(0, this.SIZE); } catch (e) { /* ignore */ }
+      return this.mem || [];
+    },
+    /** Records this run's best score (one row per run). Returns its rank (0-based) or -1. */
+    submit(run, name, score, char) {
+      if (!score) return -1;
+      let l = this.list();
+      const row = l.find(e => e.id === run);
+      if (row) { if (score <= row.s) return l.indexOf(row); Object.assign(row, { s: score, n: name, c: char }); }
+      else l.push({ id: run, n: name, s: score, c: char });
+      l.sort((a, b) => b.s - a.s);
+      l = l.slice(0, this.SIZE);
+      this.mem = l;
+      try { localStorage.setItem(this.KEY, JSON.stringify(l)); } catch (e) { /* memory only */ }
+      return l.findIndex(e => e.id === run);
+    },
+    /** Submit the current run. */
+    record() {
+      const S = TLC.runStats || {};
+      return this.submit(S.id, TLC.config.player.name, Math.floor(S.score || 0), TLC.Player.char);
+    }
+  };
+  /* Shared online TOP 10 (api/scores, a Vercel Function). Only nickname, score,
+     character and date are sent, and only when the player presses SEND SCORE. */
+  TLC.Online = {
+    URL: 'api/scores',
+    async get() {
+      const r = await fetch(this.URL, { cache: 'no-store' });
+      if (!r.ok) throw new Error('offline');
+      const d = await r.json();
+      return Array.isArray(d.top) ? d.top : [];
+    },
+    async send() {
+      const S = TLC.runStats || {};
+      const r = await fetch(this.URL, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id: S.id, n: TLC.config.player.name, s: Math.floor(S.score || 0), c: TLC.Player.char })
+      });
+      const d = await r.json().catch(() => ({}));
+      if (r.ok || r.status === 409) { S.sent = true; }
+      if (!r.ok) throw new Error(d.error || 'offline');
+      return d.top || [];
+    }
+  };
+  TLC.newRun = () => { TLC.runStats = { id: Date.now().toString(36) + Math.floor(Math.random() * 1e4), time: 0, coffees: 0, hits: 0, stomps: 0, checkpoint: 0, score: 0, items: 0, secrets: 0, levelStart: -1, scoreAtStart: 0 }; };
   // arcade high score: kept only in this browser (localStorage), never sent anywhere
   TLC.HiScore = {
     KEY: 'tlc-hiscore',
@@ -264,6 +345,9 @@
   /* ---------------- responsive scaling ---------------- */
   const stage = document.getElementById('stage');
   function resize() {
+    // while the on-screen keyboard is up (name field), keep the layout as it is
+    const ae = document.activeElement;
+    if (ae && ae.tagName === 'INPUT' && buf.width) return;
     const vw = window.visualViewport ? window.visualViewport.width : window.innerWidth;
     const vh = window.visualViewport ? window.visualViewport.height : window.innerHeight;
     const portrait = vh > vw * 1.05;
@@ -289,6 +373,7 @@
     }
   }
   window.addEventListener('resize', resize);
+  document.addEventListener('focusout', () => setTimeout(resize, 50));
   if (window.visualViewport) window.visualViewport.addEventListener('resize', resize);
   resize();
 

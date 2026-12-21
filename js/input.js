@@ -36,8 +36,11 @@
       };
       const zoneAt = p => this.zones.find(z => (p.x - z.x) ** 2 + (p.y - z.y) ** 2 <= z.r * z.r);
 
+      const isField = el => el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA');
       window.addEventListener('pointerdown', e => {
         if (e.button !== undefined && e.button > 0) return;
+        if (isField(e.target)) return;                       // let the name field take focus
+        if (isField(document.activeElement)) document.activeElement.blur();
         e.preventDefault();
         const p = toGame(e);
         this.pointer = p;
@@ -71,6 +74,12 @@
       window.addEventListener('contextmenu', e => e.preventDefault());
 
       window.addEventListener('keydown', e => {
+        // typing in a text field (the name): keys are letters, not game controls.
+        // Enter or Escape closes the field.
+        if (isField(e.target)) {
+          if (e.code === 'Enter' || e.code === 'NumpadEnter' || e.code === 'Escape') { e.preventDefault(); e.target.blur(); }
+          return;
+        }
         const c = KEYMAP[e.code];
         if (c || MENU_KEYS.includes(e.code) || e.code === 'Tab') e.preventDefault();
         if (e.code === 'KeyM') return h.mute();
@@ -81,6 +90,7 @@
         if (c && !e.repeat) { keySrc[c] = (keySrc[c] || 0) + 1; set(c, true); }
       });
       window.addEventListener('keyup', e => {
+        if (isField(e.target)) return;
         const c = KEYMAP[e.code];
         if (MENU_KEYS.includes(e.code)) h.release();
         if (!c) return;

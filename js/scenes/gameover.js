@@ -18,6 +18,7 @@
       this.score = (TLC.runStats || {}).score || 0;
       this.newHi = TLC.HiScore.submit(this.score);
       if (this.newHi) TLC.Audio.sfx.hiscore();
+      TLC.Board.record();   // the run's best so far goes on the TOP 5, even if you give up here
       TLC.shake(4, 0.35);
     },
     onAction() { if (this.t < 2) this.t = 2; },
