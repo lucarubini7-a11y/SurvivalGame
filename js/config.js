@@ -129,7 +129,7 @@ window.GAME_CONFIG = {
     // she: mustard tee, denim jacket, jeans, office badge
     { look: { skin: "#f2c09a", hair: "#d8a656", hairStyle: "long", shirt: "#e8b33a", tee: true, jacket: "#4f7fa8", badge: "#e52b2b", pants: "#2b2f3a", shoes: "#f5f5f2", earring: "#e8c25a" } },
     // invented: the office robot
-    { look: { skin: "#a9b2bc", hair: "#a9b2bc", hairStyle: "bald", shirt: "#c8ced6", tee: true, chestLight: "#e52b2b", antenna: "#e52b2b", pants: "#5b6470", shoes: "#3a3f4b" } },
+    { look: { skin: "#d9dde2", hair: "#d9dde2", hairStyle: "bald", robot: "#e52b2b", shirt: "#d9dde2", tee: true, chestLight: "#e52b2b", pants: "#6b7480", shoes: "#3a3f4b" } },
     // invented: the office cat, in a red hoodie
     { look: { skin: "#e8933a", hair: "#e8933a", hairStyle: "bald", cat: true, shirt: "#e52b2b", hoodie: true, pants: "#4f7fa8", shoes: "#f5f5f2" } }
   ],

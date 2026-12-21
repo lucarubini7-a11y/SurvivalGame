@@ -129,14 +129,6 @@
 
     // sleeves: the jacket's colour when there is one
     const sleeve = o.jacket || shirt, sleeve2 = A.shade(sleeve, -0.22);
-    // cat tail, behind everything: it sways a little
-    if (o.cat && !zombie) {
-      const sw = Math.sin((o.t || 0) * 3) * 1.5;
-      g.save(); g.lineCap = 'round';
-      g.strokeStyle = outline; g.lineWidth = 3.4; g.beginPath(); g.moveTo(-3.6, HIP_Y - 1); g.quadraticCurveTo(-11, HIP_Y - 2, -9 + sw, HIP_Y - 11); g.stroke();
-      g.strokeStyle = skin; g.lineWidth = 2; g.stroke();
-      g.restore();
-    }
     // hood, behind the head
     if (o.hoodie && !zombie) { const hp = rot(0, -TORSO - 1, r.lean); A.ellipse(g, hp[0] + hip[0] - 2.4, hp[1] + hip[1] - 1.5, 4.6, 3.2, shirt2); }
     // back limbs (darker)
@@ -202,6 +194,20 @@
       g.drawImage(o.face, -6.2, -7, 14, 14);
       g.restore();
       A.circle(g, 0.8, 0, 7, null, outline, 1.1);
+    } else if (o.robot && !zombie) {
+      // retro robot head: square, dark visor with a scanning red eye, grille, antenna, ear bolts
+      g.strokeStyle = outline; g.lineWidth = 0.9; g.beginPath(); g.moveTo(0.6, -7.4); g.lineTo(0.6, -10.6); g.stroke();
+      A.circle(g, 0.6, -11.2, 1.5, o.robot, outline, 0.6);
+      A.box(g, -6.6, -7.4, 14, 13.4, 2, skin, outline, 1);
+      A.box(g, -7.8, -2, 2, 4.4, 0.6, A.shade(skin, -0.25), outline, 0.6);
+      A.box(g, -5, -4.6, 11.8, 5, 1.4, '#141414', outline, 0.6);
+      const sx = Math.sin((o.t || 0) * 2.4) * 2.6;
+      A.box(g, -0.4 + sx, -3.2, 3.6, 2.2, 0.8, o.robot);
+      A.box(g, 3.6 + sx * 0.6, -3.2, 2.4, 2.2, 0.8, A.shade(o.robot, -0.3));
+      g.strokeStyle = A.shade(skin, -0.4); g.lineWidth = 0.7; g.beginPath();
+      for (let k = 0; k < 4; k++) { g.moveTo(-0.6 + k * 1.7, 2); g.lineTo(-0.6 + k * 1.7, 4.4); }
+      g.stroke();
+      g.fillStyle = 'rgba(255,255,255,0.35)'; g.fillRect(-5.4, -6.6, 6, 1);
     } else {
       A.box(g, -6, -6.6, 12.4, 12.8, 5.6, skin, outline, 1);
       // ear
@@ -247,13 +253,6 @@
         A.poly(g, [[1.6, -6.8], [5.2, -10.6], [6.2, -4.4]], skin, outline, 0.8);
         A.poly(g, [[-4.6, -6], [-4.2, -9], [-2.4, -6.8]], '#f19aa8');
         A.poly(g, [[2.8, -7], [4.9, -9.2], [5.4, -5.8]], '#f19aa8');
-      }
-      if (o.antenna && !zombie) {
-        g.strokeStyle = outline; g.lineWidth = 0.8; g.beginPath(); g.moveTo(0, -6.4); g.lineTo(0, -10.4); g.stroke();
-        A.circle(g, 0, -11, 1.5, Math.sin((o.t || 0) * 4) > 0 ? o.antenna : A.shade(o.antenna, -0.35), outline, 0.6);
-        // ear bolt and a seam across the head
-        A.circle(g, -4.2, 0.6, 1.6, A.shade(skin, -0.25), outline, 0.6);
-        g.strokeStyle = A.shade(skin, -0.3); g.lineWidth = 0.5; g.beginPath(); g.moveTo(-5.6, -3.4); g.lineTo(6, -3.4); g.stroke();
       }
       if (o.earring && !zombie) A.circle(g, -4.2, 3, 0.8, o.earring, outline, 0.3);
       if (zombie) { A.ellipse(g, -2.5, -3.6, 1.2, 0.9, skin2); }
